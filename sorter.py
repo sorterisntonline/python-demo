@@ -54,24 +54,25 @@ def get_vote_weight(letter1, letter2):
     """
     Calculate vote weight based on alphabetical distance.
     Returns value between 0-100 where:
-    - 0 means letter1 (left) wins completely
-    - 100 means letter2 (right) wins completely
+    - 0 means letter1 (left) wins completely (only when letter1='A' and letter2='Z')
+    - 100 means letter2 (right) wins completely (only when letter1='Z' and letter2='A')
     
     The weight is scaled based on the full alphabet range (A-Z),
-    only reaching 0 or 100 when comparing A with Z.
+    reaching 0 or 100 only when comparing A with Z.
     """
-    max_dist = ord('Z') - ord('A')  # Maximum possible distance (25)
-    dist = abs(ord(letter1) - ord(letter2))
+    # Get absolute positions in alphabet (0-25)
+    pos1 = ord(letter1) - ord('A')
+    pos2 = ord(letter2) - ord('A')
     
-    # Base weight starts at 50 (neutral)
-    # Scale adjustment based on full alphabet range
-    base_weight = 50
-    adjustment = (dist / max_dist) * 50  # This will only reach 50 when dist = max_dist
+    # Calculate distance and direction
+    dist = abs(pos1 - pos2)
+    max_dist = ord('Z') - ord('A')  # 25
     
-    if ord(letter1) < ord(letter2):
-        return base_weight - adjustment
-    else:
-        return base_weight + adjustment
+    # Calculate weight: 50 ± (dist/max_dist * 50)
+    # This ensures only A vs Z gets 0 or 100
+    weight = 50 + (dist / max_dist * 50) * (-1 if pos1 < pos2 else 1)
+    
+    return weight
 
 
 def generate_letter_comparisons(letters, num_comparisons=100):
