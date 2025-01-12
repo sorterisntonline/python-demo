@@ -112,28 +112,6 @@ def generate_letter_comparisons(letters):
     
     return comparison_matrix
 
-def rank_letters(letters):
-    """
-    Rank a list of letters using pairwise comparisons and rank centrality.
-    
-    Args:
-        letters: List of letters to rank
-    
-    Returns:
-        ranked_letters: List of (letter, score) tuples sorted by score
-    """
-    # Generate comparison matrix
-    comparison_matrix = generate_letter_comparisons(letters)
-    
-    # Get ranking scores using rank centrality
-    scores = rank_centrality(comparison_matrix)
-    
-    # Create letter-score pairs and sort
-    letter_scores = list(zip(letters, scores))
-    ranked_letters = sorted(letter_scores, key=lambda x: x[1], reverse=True)
-    
-    return ranked_letters
-
 # Example usage
 if __name__ == "__main__":
     # Test all letter combinations from 2 to 26 letters
