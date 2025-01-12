@@ -74,14 +74,13 @@ def get_vote_weight(letter1, letter2):
         return base_weight + adjustment
 
 
-def generate_letter_comparisons(letters, num_comparisons=100):
+def generate_letter_comparisons(letters):
     """
     Generate pairwise comparisons between letters, ensuring a connected graph.
     Each comparison connects a new letter to one already in the graph.
     
     Args:
         letters: List of letters to compare
-        num_comparisons: Number of random comparisons to generate
     
     Returns:
         comparison_matrix: n x n matrix where entry (i,j) represents number of times i won against j
@@ -145,7 +144,7 @@ if __name__ == "__main__":
         # Test with n-1 votes where n is number of letters
         num_votes = num_letters - 1
         print(f"With {num_votes} votes:")
-        comparison_matrix = generate_letter_comparisons(test_letters, num_comparisons=num_votes)
+        comparison_matrix = generate_letter_comparisons(test_letters)
         scores = rank_centrality(comparison_matrix)
         
         # Create letter-score pairs and sort
