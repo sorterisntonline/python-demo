@@ -1,14 +1,15 @@
 import numpy as np
 import matplotlib.pyplot as plt
-
+import sys
 
 from evaluate_rankings import evaluate_all_rankings_minimal_votes, evaluate_ranking_convergence
 from evaluate_rankings import MULTIPLICATIVE_NOISE, ADDITIVE_NOISE, TOL
 
-PARADIGM = ["minimal_votes", "convergence_times"][1]
+PARADIGM = ["minimal_votes", "convergence_times"][int(sys.argv[1])]
+MAX_ALPHABET_SIZE = int(sys.argv[2]) or 26
 
 if __name__ == "__main__" and PARADIGM == "minimal_votes":
-    letter_counts = range(3, 27)
+    letter_counts = range(3, MAX_ALPHABET_SIZE)
     v1_means, v2_means, v3_means, v4_means = [], [], [], []
     v1_stds, v2_stds, v3_stds, v4_stds = [], [], [], []
     
@@ -79,13 +80,16 @@ def std_or_nan(values, threshold= 0.3):
     return np.nanstd(values)
 
 if __name__ == "__main__" and PARADIGM == "convergence_times":
-    letter_counts = range(3, 26)
+    letter_counts = range(3, MAX_ALPHABET_SIZE)
     v1_means, v2_means, v3_means, v4_means = [], [], [], []
     v1_stds, v2_stds, v3_stds, v4_stds = [], [], [], []
     
     for num_letters in letter_counts:
         v1_counts, v2_counts, v3_counts, v4_counts = evaluate_ranking_convergence(
             num_trials=10, num_letters=num_letters)
+        
+        if np.isnan(v2_counts).sum() > len(v2_counts) * 0.3:
+            print("rank centrality 2 vote counts: " + str(v2_counts))
         
         # Calculate means and standard deviations 
         # nan will occur when convergence failed, invalidating whole mean/std, so plt will not plot this point as desired

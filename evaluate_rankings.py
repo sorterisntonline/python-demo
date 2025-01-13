@@ -8,8 +8,8 @@ from scipy.stats import kendalltau
 from get_vote import get_vote_weight
 from ranking_algos import rank_centrality, rank_centrality_v2, rank_pagerank, rank_hybrid
 
-MULTIPLICATIVE_NOISE = 0.00
-ADDITIVE_NOISE = 0.05
+MULTIPLICATIVE_NOISE = 0.05
+ADDITIVE_NOISE = 0.03
 
 #acceptable Kendalls Tau score for convergence tests
 TOL = 0.9
@@ -152,7 +152,7 @@ def evaluate_ranking_convergence(num_trials, num_letters):
 
         tau_v1 = 0
         votes_v1 = num_letters - 1
-        v1_matrix = comparison_matrix
+        v1_matrix = comparison_matrix.copy()
         scores_v1 = rank_centrality(v1_matrix)
         # don't keep voting if every possible vote made, else vote until ranking converges
         while tau_v1 < TOL and v1_matrix.size - np.count_nonzero(v1_matrix) > num_letters:
@@ -162,28 +162,30 @@ def evaluate_ranking_convergence(num_trials, num_letters):
             v1_matrix = add_pair(test_letters, pred_ranking_v1, v1_matrix)
             scores_v1 = rank_centrality(v1_matrix)
             votes_v1 += 1
-        if tau_v1 < TOL: votes_v1 = float('nan')
+        if tau_v1 < TOL:
+            votes_v1 = float('nan')
         v1_convergence_times.append(votes_v1)
         
         tau_v2 = 0
         votes_v2 = num_letters - 1
-        v2_matrix = comparison_matrix
+        v2_matrix = comparison_matrix.copy()
         scores_v2 = rank_centrality(v2_matrix)
         # don't keep voting if every possible vote made, else vote until ranking converges
         while tau_v2 < TOL and v2_matrix.size - np.count_nonzero(v2_matrix) > num_letters:
             pred_ranking_v2 = [letter for letter, _ in 
-                            sorted(zip(test_letters, scores_v2), key=lambda x: x[1], reverse=True)]
+                            reversed(sorted(zip(test_letters, scores_v2), key=lambda x: x[1], reverse=True))]
             tau_v2, _ = kendalltau(true_ranking, pred_ranking_v2)
             v2_matrix = add_pair(test_letters, pred_ranking_v2, v2_matrix)
             scores_v2 = rank_centrality_v2(v2_matrix)
             votes_v2 += 1
         if tau_v2 < TOL:
             votes_v2 = float('nan')
+        # print('v2 vote matrix: ', v2_matrix, ' tau value: ', tau_v2,'\n\n\n')
         v2_convergence_times.append(votes_v2)
         
         tau_v3 = 0
         votes_v3 = num_letters - 1
-        v3_matrix = comparison_matrix
+        v3_matrix = comparison_matrix.copy()
         scores_v3 = rank_pagerank(v3_matrix)
         # don't keep voting if every possible vote made, else vote until ranking converges
         while tau_v3 < TOL and v3_matrix.size - np.count_nonzero(v3_matrix) > num_letters:
@@ -200,7 +202,7 @@ def evaluate_ranking_convergence(num_trials, num_letters):
         # New hybrid method
         tau_v4 = 0
         votes_v4 = num_letters - 1
-        v4_matrix = comparison_matrix
+        v4_matrix = comparison_matrix.copy()
         scores_v4 = rank_hybrid(v4_matrix)
         # don't keep voting if every possible vote made, else vote until ranking converges
         while tau_v4 < TOL and v4_matrix.size - np.count_nonzero(v4_matrix) > num_letters:
