@@ -115,7 +115,7 @@ if __name__ == "__main__" and PARADIGM == "convergence_times":
                      np.array(v1_means) + np.array(v1_stds), 
                      alpha=0.2, color='b')
     
-    plt.plot(letter_counts, v2_means, 'r-', label='Rank Centrality V2')
+    plt.plot(letter_counts, v2_means, 'r-', label='Rank Centrality V2 (100 iterations now)')
     plt.fill_between(letter_counts, 
                      np.array(v2_means) - np.array(v2_stds), 
                      np.array(v2_means) + np.array(v2_stds), 

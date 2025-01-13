@@ -51,7 +51,7 @@ def rank_centrality(comparison_matrix, max_iter=100, tol=1e-8):
 
 
 # exactly what we have in rust right now
-def rank_centrality_v2(comparison_matrix, max_iter=10):
+def rank_centrality_v2(comparison_matrix, max_iter=100):
     """
     Alternative ranking implementation that works with raw weights directly.
     
