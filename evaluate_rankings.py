@@ -8,11 +8,11 @@ from scipy.stats import kendalltau
 from get_vote import get_vote_weight
 from ranking_algos import rank_centrality, rank_centrality_v2, rank_pagerank, rank_hybrid
 
-MULTIPLICATIVE_NOISE = 0.05
+MULTIPLICATIVE_NOISE = 0.15
 ADDITIVE_NOISE = 0.03
 
 #acceptable Kendalls Tau score for convergence tests
-TOL = 0.9
+TOL = 0.96
 
 
 def generate_initial_comparisons(letters):
@@ -142,8 +142,8 @@ def evaluate_ranking_convergence(num_trials, num_letters):
     
     v1_convergence_times = []
     v2_convergence_times = []
-    v3_convergence_times = []
-    v4_convergence_times = []  
+    # v3_convergence_times = []
+    # v4_convergence_times = []  
     
     for _ in range(num_trials):
         comparison_matrix = generate_initial_comparisons(test_letters)
@@ -183,38 +183,38 @@ def evaluate_ranking_convergence(num_trials, num_letters):
         # print('v2 vote matrix: ', v2_matrix, ' tau value: ', tau_v2,'\n\n\n')
         v2_convergence_times.append(votes_v2)
         
-        tau_v3 = 0
-        votes_v3 = num_letters - 1
-        v3_matrix = comparison_matrix.copy()
-        scores_v3 = rank_pagerank(v3_matrix)
-        # don't keep voting if every possible vote made, else vote until ranking converges
-        while tau_v3 < TOL and v3_matrix.size - np.count_nonzero(v3_matrix) > num_letters:
-            pred_ranking_v3 = [letter for letter, _ in 
-                            sorted(zip(test_letters, scores_v3), key=lambda x: x[1], reverse=True)]
-            tau_v3, _ = kendalltau(true_ranking, pred_ranking_v3)
-            v3_matrix = add_pair(test_letters, pred_ranking_v3, v3_matrix)
-            scores_v3 = rank_pagerank(v3_matrix)
-            votes_v3 += 1
-        if tau_v3 < TOL:
-            votes_v3 = float('nan')
-        v3_convergence_times.append(votes_v3)
+        # tau_v3 = 0
+        # votes_v3 = num_letters - 1
+        # v3_matrix = comparison_matrix.copy()
+        # scores_v3 = rank_pagerank(v3_matrix)
+        # # don't keep voting if every possible vote made, else vote until ranking converges
+        # while tau_v3 < TOL and v3_matrix.size - np.count_nonzero(v3_matrix) > num_letters:
+        #     pred_ranking_v3 = [letter for letter, _ in 
+        #                     sorted(zip(test_letters, scores_v3), key=lambda x: x[1], reverse=True)]
+        #     tau_v3, _ = kendalltau(true_ranking, pred_ranking_v3)
+        #     v3_matrix = add_pair(test_letters, pred_ranking_v3, v3_matrix)
+        #     scores_v3 = rank_pagerank(v3_matrix)
+        #     votes_v3 += 1
+        # if tau_v3 < TOL:
+        #     votes_v3 = float('nan')
+        # v3_convergence_times.append(votes_v3)
         
-        # New hybrid method
-        tau_v4 = 0
-        votes_v4 = num_letters - 1
-        v4_matrix = comparison_matrix.copy()
-        scores_v4 = rank_hybrid(v4_matrix)
-        # don't keep voting if every possible vote made, else vote until ranking converges
-        while tau_v4 < TOL and v4_matrix.size - np.count_nonzero(v4_matrix) > num_letters:
-            pred_ranking_v4 = [letter for letter, _ in 
-                            sorted(zip(test_letters, scores_v4), key=lambda x: x[1], reverse=True)]
-            tau_v4, _ = kendalltau(true_ranking, pred_ranking_v4)
-            v4_matrix = add_pair(test_letters, pred_ranking_v4, v4_matrix)
-            scores_v4 = rank_hybrid(v4_matrix)
-            votes_v4 += 1
-        if tau_v4 < TOL:
-            votes_v4 = float('nan')
-        v4_convergence_times.append(votes_v4)
+        # # New hybrid method
+        # tau_v4 = 0
+        # votes_v4 = num_letters - 1
+        # v4_matrix = comparison_matrix.copy()
+        # scores_v4 = rank_hybrid(v4_matrix)
+        # # don't keep voting if every possible vote made, else vote until ranking converges
+        # while tau_v4 < TOL and v4_matrix.size - np.count_nonzero(v4_matrix) > num_letters:
+        #     pred_ranking_v4 = [letter for letter, _ in 
+        #                     sorted(zip(test_letters, scores_v4), key=lambda x: x[1], reverse=True)]
+        #     tau_v4, _ = kendalltau(true_ranking, pred_ranking_v4)
+        #     v4_matrix = add_pair(test_letters, pred_ranking_v4, v4_matrix)
+        #     scores_v4 = rank_hybrid(v4_matrix)
+        #     votes_v4 += 1
+        # if tau_v4 < TOL:
+        #     votes_v4 = float('nan')
+        # v4_convergence_times.append(votes_v4)
     
-    return v1_convergence_times, v2_convergence_times, v3_convergence_times, v4_convergence_times
+    return v1_convergence_times, v2_convergence_times#, v3_convergence_times, v4_convergence_times
 

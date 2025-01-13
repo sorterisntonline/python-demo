@@ -5,6 +5,14 @@ import sys
 from evaluate_rankings import evaluate_all_rankings_minimal_votes, evaluate_ranking_convergence
 from evaluate_rankings import MULTIPLICATIVE_NOISE, ADDITIVE_NOISE, TOL
 
+## TODO: make print statements and string formatting smarter for ones Nate made because he was sleepy
+## TODO: make vote weights relative to num_letters, not 26 letter alphabet in get_vote.py
+## TODO: add sys args for all hyper parameters including which models to test
+## TODO: while doing above make it loop through models instead of ugly boilerplate this has rn
+## TODO: minimal votes test currently broken because of above
+
+## TODO LONGTERM: use rust ranking algos and pair choosing, not recreations in python
+
 PARADIGM = ["minimal_votes", "convergence_times"][int(sys.argv[1])]
 MAX_ALPHABET_SIZE = int(sys.argv[2]) or 26
 
@@ -85,7 +93,7 @@ if __name__ == "__main__" and PARADIGM == "convergence_times":
     v1_stds, v2_stds, v3_stds, v4_stds = [], [], [], []
     
     for num_letters in letter_counts:
-        v1_counts, v2_counts, v3_counts, v4_counts = evaluate_ranking_convergence(
+        v1_counts, v2_counts = evaluate_ranking_convergence(
             num_trials=10, num_letters=num_letters)
         
         if np.isnan(v2_counts).sum() > len(v2_counts) * 0.3:
@@ -95,16 +103,15 @@ if __name__ == "__main__" and PARADIGM == "convergence_times":
         # nan will occur when convergence failed, invalidating whole mean/std, so plt will not plot this point as desired
         v1_means.append(mean_or_nan(v1_counts))
         v2_means.append(mean_or_nan(v2_counts))
-        v3_means.append(mean_or_nan(v3_counts))
-        v4_means.append(mean_or_nan(v4_counts))
+        # v3_means.append(mean_or_nan(v3_counts))
+        # v4_means.append(mean_or_nan(v4_counts))
         v1_stds.append(std_or_nan(v1_counts))
         v2_stds.append(std_or_nan(v2_counts))
-        v3_stds.append(std_or_nan(v3_counts))
-        v4_stds.append(std_or_nan(v4_counts))
+        # v3_stds.append(std_or_nan(v3_counts))
+        # v4_stds.append(std_or_nan(v4_counts))
         
         print(f"Letters: {num_letters}, V1: {v1_means[-1]:.4f}, "
-              f"V2: {v2_means[-1]:.4f}, V3: {v3_means[-1]:.4f}, "
-              f"V4: {v4_means[-1]:.4f}")
+              f"V2: {v2_means[-1]:.4f}")
     
     # Update plot
     plt.figure(figsize=(10, 6))
@@ -121,17 +128,17 @@ if __name__ == "__main__" and PARADIGM == "convergence_times":
                      np.array(v2_means) + np.array(v2_stds), 
                      alpha=0.2, color='r')
     
-    plt.plot(letter_counts, v3_means, 'g-', label='PageRank')
-    plt.fill_between(letter_counts, 
-                     np.array(v3_means) - np.array(v3_stds), 
-                     np.array(v3_means) + np.array(v3_stds), 
-                     alpha=0.2, color='g')
+    # plt.plot(letter_counts, v3_means, 'g-', label='PageRank')
+    # plt.fill_between(letter_counts, 
+    #                  np.array(v3_means) - np.array(v3_stds), 
+    #                  np.array(v3_means) + np.array(v3_stds), 
+    #                  alpha=0.2, color='g')
     
-    plt.plot(letter_counts, v4_means, 'm-', label='Hybrid')
-    plt.fill_between(letter_counts, 
-                     np.array(v4_means) - np.array(v4_stds), 
-                     np.array(v4_means) + np.array(v4_stds), 
-                     alpha=0.2, color='m')
+    # plt.plot(letter_counts, v4_means, 'm-', label='Hybrid')
+    # plt.fill_between(letter_counts, 
+    #                  np.array(v4_means) - np.array(v4_stds), 
+    #                  np.array(v4_means) + np.array(v4_stds), 
+    #                  alpha=0.2, color='m')
     
     plt.xlabel('Number of Letters')
     plt.ylabel('Number of votes to converge to Kendalls Tau of' + str(TOL))
