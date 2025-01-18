@@ -176,7 +176,7 @@ def run_test(n, extra_comparisons):
     
     # Sort by centrality score and print comparison
     for i in sorted(range(n), key=lambda i: scores_centrality[i], reverse=True):
-        print(f'{i}: {scores_centrality[i]:.4f} | {scores_tommy[i]:.4f}')
+        print(f'{i}: {scores_centrality[i] * n:.4f} | {scores_tommy[i]:.4f}')
     
     print(f'Iterations - Centrality: {total_iters_centrality}, Tommy: {total_iters_tommy}')
     print(f'Kendall Tau vs true ranking:')
@@ -196,4 +196,75 @@ if __name__ == '__main__':
     for _ in range(iters):
         run_test(n, extra_comparisons)
     print(f'Total iterations: {total_iters_centrality + total_iters_tommy}')
+
+    # Test specific case with equal preferences
+    print("\nTesting specific case: A=B (2 votes), B=C (1 vote)")
+    print("This demonstrates importance of normalization")
+
+    # Create custom comparison matrix for the specific case
+    custom_matrix = np.zeros((3, 3))
+    # A vs B (50:50) with weight of 2
+    custom_matrix[0, 1] = 100  # A->B
+    custom_matrix[1, 0] = 100  # B->A
+    # B vs C (50:50) with weight of 1
+    custom_matrix[1, 2] = 50   # B->C
+    custom_matrix[2, 1] = 50   # C->B
+
+    # Get rankings from both methods
+    scores_centrality = rank_centrality(custom_matrix)
+    scores_tommy = rank_tommy(custom_matrix)
+
+    print("\nResults:")
+    print("Item: Centrality Score | Tommy Score")
+    print("-" * 40)
+    items = ['A', 'B', 'C']
+    for i in range(3):
+        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f}')
+
+
+    print("\nTesting specific case: 3 items with 70:30 votes")
+    print("A beats B (70:30), B beats C (70:30)")
+    
+    # Create custom comparison matrix for the specific case
+    custom_matrix = np.zeros((3, 3))
+    # A vs B (70:30)
+    custom_matrix[0, 1] = 70
+    custom_matrix[1, 0] = 30
+    # B vs C (70:30)
+    custom_matrix[1, 2] = 7000
+    custom_matrix[2, 1] = 3000
+    
+    # Get rankings from both methods
+    scores_centrality = rank_centrality(custom_matrix)
+    scores_tommy = rank_tommy(custom_matrix)
+    
+    print("\nResults:")
+    print("Item: Centrality Score | Tommy Score")
+    print("-" * 40)
+    items = ['A', 'B', 'C']
+    for i in range(3):
+        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f}')
+
+    print("\nTesting specific case: A=B (10000:10000), C>B (2:1)")
+    print("This demonstrates another normalization case")
+    
+    # Create custom comparison matrix for the specific case
+    custom_matrix = np.zeros((3, 3))
+    # A vs B (50:50) with weight of 10000 each
+    custom_matrix[0, 1] = 10000  # A->B
+    custom_matrix[1, 0] = 10000  # B->A
+    # C vs B (2:1)
+    custom_matrix[2, 1] = 2   # C->B
+    custom_matrix[1, 2] = 1   # B->C
+    
+    # Get rankings from both methods
+    scores_centrality = rank_centrality(custom_matrix)
+    scores_tommy = rank_tommy(custom_matrix)
+    
+    print("\nResults:")
+    print("Item: Centrality Score | Tommy Score")
+    print("-" * 40)
+    items = ['A', 'B', 'C']
+    for i in range(3):
+        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f}')
 
