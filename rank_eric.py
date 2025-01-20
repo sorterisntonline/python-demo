@@ -183,25 +183,11 @@ def run_test(n, extra_comparisons):
     print(f'  Centrality: tau={tau_centrality:.4f} (p-value: {p_centrality:.4f})')
     print(f'  Tommy: tau={tau_tommy:.4f} (p-value: {p_tommy:.4f})')
 
-# Example usage
-if __name__ == '__main__':
-    if not len(sys.argv) in range(2, 5):
-        print(f'Usage: {sys.argv[0]} num_items [extra_comparisons [iters]]')
-        sys.exit(-1)
-
-    n = int(sys.argv[1])
-    extra_comparisons = int(sys.argv[2]) if len(sys.argv) > 2 else 0
-    iters = int(sys.argv[3]) if len(sys.argv) > 3 else 1
-    
-    for _ in range(iters):
-        run_test(n, extra_comparisons)
-    print(f'Total iterations: {total_iters_centrality + total_iters_tommy}')
-
-    # Test specific case with equal preferences
+def test_equal_preferences():
+    """Test case: A=B (2 votes), B=C (1 vote)"""
     print("\nTesting specific case: A=B (2 votes), B=C (1 vote)")
     print("This demonstrates importance of normalization")
 
-    # Create custom comparison matrix for the specific case
     custom_matrix = np.zeros((3, 3))
     # A vs B (50:50) with weight of 2
     custom_matrix[0, 1] = 100  # A->B
@@ -210,54 +196,54 @@ if __name__ == '__main__':
     custom_matrix[1, 2] = 50   # B->C
     custom_matrix[2, 1] = 50   # C->B
 
-    # Get rankings from both methods
-    scores_centrality = rank_centrality(custom_matrix)
-    scores_tommy = rank_tommy(custom_matrix)
+    print_comparison_results(custom_matrix)
 
-    print("\nResults:")
-    print("Item: Centrality Score | Tommy Score")
-    print("-" * 40)
-    items = ['A', 'B', 'C']
-    for i in range(3):
-        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f}')
-
-
+def test_70_30_votes():
+    """Test case: A beats B (70:30), B beats C (70:30)"""
     print("\nTesting specific case: 3 items with 70:30 votes")
     print("A beats B (70:30), B beats C (70:30)")
     
-    # Create custom comparison matrix for the specific case
     custom_matrix = np.zeros((3, 3))
-    # A vs B (70:30)
     custom_matrix[0, 1] = 70
     custom_matrix[1, 0] = 30
-    # B vs C (70:30)
     custom_matrix[1, 2] = 7000
     custom_matrix[2, 1] = 3000
     
-    # Get rankings from both methods
-    scores_centrality = rank_centrality(custom_matrix)
-    scores_tommy = rank_tommy(custom_matrix)
-    
-    print("\nResults:")
-    print("Item: Centrality Score | Tommy Score")
-    print("-" * 40)
-    items = ['A', 'B', 'C']
-    for i in range(3):
-        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f}')
+    print_comparison_results(custom_matrix)
 
+def test_high_weight_normalization():
+    """Test case: A=B (10000:10000), C>B (2:1)"""
     print("\nTesting specific case: A=B (10000:10000), C>B (2:1)")
     print("This demonstrates another normalization case")
     
-    # Create custom comparison matrix for the specific case
     custom_matrix = np.zeros((3, 3))
-    # A vs B (50:50) with weight of 10000 each
     custom_matrix[0, 1] = 10000  # A->B
     custom_matrix[1, 0] = 10000  # B->A
-    # C vs B (2:1)
-    custom_matrix[2, 1] = 2   # C->B
-    custom_matrix[1, 2] = 1   # B->C
+    custom_matrix[2, 1] = 2      # C->B
+    custom_matrix[1, 2] = 1      # B->C
     
-    # Get rankings from both methods
+    print_comparison_results(custom_matrix)
+
+def test_raw_counts():
+    """Test case with raw weights that don't sum to 1 for pairs"""
+    print("\nTest with raw counts (not probabilities):")
+    print("A vs B: 100:20")
+    print("B vs C: 50:10")
+    print("C vs A: 30:15")
+    
+    custom_matrix = np.zeros((3, 3))
+    custom_matrix[0, 1] = 100  # A->B
+    custom_matrix[1, 0] = 20   # B->A
+    custom_matrix[1, 2] = 50   # B->C
+    custom_matrix[2, 1] = 10   # C->B
+    custom_matrix[2, 0] = 30   # C->A
+    custom_matrix[0, 2] = 15   # A->C
+    
+    print_comparison_results(custom_matrix)
+    print_implied_probabilities(custom_matrix)
+
+def print_comparison_results(custom_matrix):
+    """Helper function to print results from both ranking methods"""
     scores_centrality = rank_centrality(custom_matrix)
     scores_tommy = rank_tommy(custom_matrix)
     
@@ -268,3 +254,82 @@ if __name__ == '__main__':
     for i in range(3):
         print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f}')
 
+def print_implied_probabilities(custom_matrix):
+    """Helper function to print implied probabilities used by rank_centrality"""
+    print("\nImplied probabilities used by rank_centrality:")
+    items = ['A', 'B', 'C']
+    for i, item1 in enumerate(items):
+        for j, item2 in enumerate(items):
+            if i < j:
+                prob = custom_matrix[i,j] / (custom_matrix[i,j] + custom_matrix[j,i])
+                print(f"{item1} vs {item2}: {prob:.2f}:{1-prob:.2f}")
+
+def test_extreme_cycle():
+    """
+    Test case with a cycle where each win is progressively more dominant:
+    A beats B with 100:1    (very strong)
+    B beats C with 1000:1   (stronger)
+    C beats A with 10000:1  (strongest)
+    
+    This creates an interesting tension - each next item in the cycle
+    beats its predecessor more convincingly than the last.
+    """
+    custom_matrix = np.zeros((3, 3))
+    
+    # A vs B (100:1)
+    custom_matrix[0, 1] = 100  # A->B
+    custom_matrix[1, 0] = 1    # B->A
+    
+    # B vs C (1000:1)
+    custom_matrix[1, 2] = 1000  # B->C
+    custom_matrix[2, 1] = 1     # C->B
+    
+    # C vs A (10000:1)
+    custom_matrix[2, 0] = 10000  # C->A
+    custom_matrix[0, 2] = 1      # A->C
+    
+    # Get rankings from both methods
+    scores_centrality = rank_centrality(custom_matrix)
+    scores_tommy = rank_tommy(custom_matrix)
+    
+    print("\nTest with extreme cycle:")
+    print("A beats B: 100:1   (99% preference)")
+    print("B beats C: 1000:1  (99.9% preference)")
+    print("C beats A: 10000:1 (99.99% preference)")
+    print("\nResults:")
+    print("Item: Centrality Score | Tommy Score")
+    print("-" * 40)
+    items = ['A', 'B', 'C']
+    for i in range(3):
+        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f}')
+
+    # Print the implied probabilities that rank_centrality uses
+    print("\nImplied probabilities used by rank_centrality:")
+    for i, item1 in enumerate(items):
+        for j, item2 in enumerate(items):
+            if i < j:
+                prob = custom_matrix[i,j] / (custom_matrix[i,j] + custom_matrix[j,i])
+                print(f"{item1} vs {item2}: {prob:.4f}:{1-prob:.4f}")
+
+    # Calculate total outgoing weight for each node
+    print("\nTotal outgoing weights (used by rank_tommy):")
+    for i, item in enumerate(items):
+        weight = sum(custom_matrix[i,:])
+        print(f"{item}: {weight:.0f}")
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1:
+        n = int(sys.argv[1])
+        extra_comparisons = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+        iters = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+        
+        for _ in range(iters):
+            run_test(n, extra_comparisons)
+        print(f'Total iterations: {total_iters_centrality + total_iters_tommy}')
+    else:
+        # Run all test cases
+        test_equal_preferences()
+        test_70_30_votes()
+        test_high_weight_normalization()
+        test_raw_counts()
+        test_extreme_cycle()
