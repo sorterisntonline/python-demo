@@ -2,6 +2,58 @@
 import numpy as np
 import scipy, random, itertools, sys
 
+def rank_flow(comparison_matrix, tol=1e-8, max_iter=100000):
+    """
+    Ranking implementation that normalizes by total flow (in + out) through each node.
+    
+    Args:
+        comparison_matrix: n x n matrix where entry (i,j) is raw weight
+        tol: iteration stops when sum(abs(scores - prev_scores)) < tol
+        max_iter: maximum number of iterations to run
+    
+    Returns:
+        scores: list of ranking scores for each item
+    """
+    n = len(comparison_matrix)
+    
+    # Calculate total outgoing flow for each node
+    out_flow = np.sum(comparison_matrix, axis=1)
+    # Calculate total incoming flow for each node
+    in_flow = np.sum(comparison_matrix, axis=0)
+    # Total flow is sum of both
+    total_flow = out_flow + in_flow
+    max_flow = np.max(total_flow)
+    
+    # Initialize scores
+    prev_scores = np.ones(n, dtype=np.float32)
+    
+    # Perform iterations
+    for iter in range(max_iter):
+        new_scores = np.zeros(n, dtype=np.float32)
+        
+        for i in range(n):
+            current_score = prev_scores[i]
+            
+            # Calculate total weight distributed from this node
+            distributed_weight = 0
+            for j in range(n):
+                if j != i and comparison_matrix[i, j] > 0:
+                    weight = comparison_matrix[i, j] / max_flow
+                    new_scores[j] += current_score * weight
+                    distributed_weight += weight
+            
+            # Keep remaining weight as self-loop
+            new_scores[i] += current_score * (1 - distributed_weight)
+        
+        if np.sum(np.abs(new_scores - prev_scores)) < tol:
+            break
+            
+        prev_scores = new_scores
+    
+    global total_iters_flow
+    total_iters_flow += iter + 1
+    return prev_scores
+
 def rank_tommy(comparison_matrix, tol=1e-8, max_iter=100000):
     """
     Alternative ranking implementation that works with raw weights directly.
@@ -55,9 +107,10 @@ def rank_tommy(comparison_matrix, tol=1e-8, max_iter=100000):
 
 
 # For analysis purposes we track the number of iterations until convergence.
-global total_iters_centrality, total_iters_tommy
+global total_iters_centrality, total_iters_tommy, total_iters_flow
 total_iters_centrality = 0
 total_iters_tommy = 0
+total_iters_flow = 0
 
 def rank_centrality(A, tol=1e-8, max_iters=100000):
     """
@@ -155,13 +208,27 @@ def make_comparison_matrix(n, extra_comparisons=0):
 
     return result
 
+def print_comparison_results(custom_matrix):
+    """Helper function to print results from all ranking methods"""
+    scores_centrality = rank_centrality(custom_matrix)
+    scores_tommy = rank_tommy(custom_matrix)
+    scores_flow = rank_flow(custom_matrix)
+    
+    print("\nResults:")
+    print("Item: Centrality Score | Tommy Score | Flow Score")
+    print("-" * 60)
+    items = ['A', 'B', 'C']
+    for i in range(3):
+        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f} | {scores_flow[i]:.4f}')
+
 def run_test(n, extra_comparisons):
-    # Generate comparison matrix once to use for both methods
+    # Generate comparison matrix once to use for all methods
     comparison_matrix = make_comparison_matrix(n, extra_comparisons)
     
-    # Get rankings from both methods
+    # Get rankings from all methods
     scores_centrality = rank_centrality(comparison_matrix)
     scores_tommy = rank_tommy(comparison_matrix)
+    scores_flow = rank_flow(comparison_matrix)
     
     # True ranking is just the indices in reverse order (n-1 should be highest ranked)
     true_ranking = np.arange(n)[::-1]
@@ -169,19 +236,21 @@ def run_test(n, extra_comparisons):
     # Calculate Kendall Tau correlation with true ranking
     tau_centrality, p_centrality = scipy.stats.kendalltau(scores_centrality, true_ranking)
     tau_tommy, p_tommy = scipy.stats.kendalltau(scores_tommy, true_ranking)
+    tau_flow, p_flow = scipy.stats.kendalltau(scores_flow, true_ranking)
     
-    print("Comparing rankings (Centrality vs Tommy):")
-    print("Index: Centrality Score | Tommy Score")
-    print("-" * 50)
+    print("Comparing rankings (Centrality vs Tommy vs Flow):")
+    print("Index: Centrality Score | Tommy Score | Flow Score")
+    print("-" * 70)
     
     # Sort by centrality score and print comparison
     for i in sorted(range(n), key=lambda i: scores_centrality[i], reverse=True):
-        print(f'{i}: {scores_centrality[i] * n:.4f} | {scores_tommy[i]:.4f}')
+        print(f'{i}: {scores_centrality[i] * n:.4f} | {scores_tommy[i]:.4f} | {scores_flow[i]:.4f}')
     
-    print(f'Iterations - Centrality: {total_iters_centrality}, Tommy: {total_iters_tommy}')
+    print(f'Iterations - Centrality: {total_iters_centrality}, Tommy: {total_iters_tommy}, Flow: {total_iters_flow}')
     print(f'Kendall Tau vs true ranking:')
     print(f'  Centrality: tau={tau_centrality:.4f} (p-value: {p_centrality:.4f})')
     print(f'  Tommy: tau={tau_tommy:.4f} (p-value: {p_tommy:.4f})')
+    print(f'  Flow: tau={tau_flow:.4f} (p-value: {p_flow:.4f})')
 
 def test_equal_preferences():
     """Test case: A=B (2 votes), B=C (1 vote)"""
@@ -242,18 +311,6 @@ def test_raw_counts():
     print_comparison_results(custom_matrix)
     print_implied_probabilities(custom_matrix)
 
-def print_comparison_results(custom_matrix):
-    """Helper function to print results from both ranking methods"""
-    scores_centrality = rank_centrality(custom_matrix)
-    scores_tommy = rank_tommy(custom_matrix)
-    
-    print("\nResults:")
-    print("Item: Centrality Score | Tommy Score")
-    print("-" * 40)
-    items = ['A', 'B', 'C']
-    for i in range(3):
-        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f}')
-
 def print_implied_probabilities(custom_matrix):
     """Helper function to print implied probabilities used by rank_centrality"""
     print("\nImplied probabilities used by rank_centrality:")
@@ -288,20 +345,21 @@ def test_extreme_cycle():
     custom_matrix[2, 0] = 10000  # C->A
     custom_matrix[0, 2] = 1      # A->C
     
-    # Get rankings from both methods
+    # Get rankings from all methods
     scores_centrality = rank_centrality(custom_matrix)
     scores_tommy = rank_tommy(custom_matrix)
+    scores_flow = rank_flow(custom_matrix)
     
     print("\nTest with extreme cycle:")
     print("A beats B: 100:1   (99% preference)")
     print("B beats C: 1000:1  (99.9% preference)")
     print("C beats A: 10000:1 (99.99% preference)")
     print("\nResults:")
-    print("Item: Centrality Score | Tommy Score")
-    print("-" * 40)
+    print("Item: Centrality Score | Tommy Score | Flow Score")
+    print("-" * 60)
     items = ['A', 'B', 'C']
     for i in range(3):
-        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f}')
+        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f} | {scores_flow[i]:.4f}')
 
     # Print the implied probabilities that rank_centrality uses
     print("\nImplied probabilities used by rank_centrality:")
