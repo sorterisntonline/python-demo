@@ -2,57 +2,66 @@
 import numpy as np
 import scipy, random, itertools, sys
 
-def rank_flow(comparison_matrix, tol=1e-8, max_iter=100000):
+def rank_flow(A, tol=1e-8, max_iters=100000):
     """
-    Ranking implementation that normalizes by total flow (in + out) through each node.
-    
-    Args:
-        comparison_matrix: n x n matrix where entry (i,j) is raw weight
-        tol: iteration stops when sum(abs(scores - prev_scores)) < tol
-        max_iter: maximum number of iterations to run
-    
-    Returns:
-        scores: list of ranking scores for each item
+    A "weighted rank centrality" approach that:
+      1) Respects the fraction of i->j vs j->i so that cycles don't explode.
+      2) Weights each matchup by its total number of votes so that large vote
+         counts carry more influence than tiny ones.
+
+    A is an n x n matrix, where A[i, j] is the (raw) number of times i beat j.
     """
-    n = len(comparison_matrix)
+    n = A.shape[0]
     
-    # Calculate total outgoing flow for each node
-    out_flow = np.sum(comparison_matrix, axis=1)
-    # Calculate total incoming flow for each node
-    in_flow = np.sum(comparison_matrix, axis=0)
-    # Total flow is sum of both
-    total_flow = out_flow + in_flow
-    max_flow = np.max(total_flow)
+    # ------------------------------------------------------------------
+    # 1) Build W[i, j] that respects the fraction AND the total weight.
+    #    A simple approach is just W[i, j] = A[i, j].
+    #    Or, to be more explicit,   W[i,j] = (A[i,j] + A[j,i]) * [A[i,j] / (A[i,j] + A[j,i])]
+    #    which equals A[i,j] anyway. But we keep the logic clear in code:
+    # ------------------------------------------------------------------
+    W = np.zeros_like(A, dtype=float)
+    for i, j in itertools.product(range(n), range(n)):
+        if i == j:
+            continue
+        total_ij = A[i,j] + A[j,i]
+        # If no comparisons, skip. If total_ij=0, W[i,j] remains 0
+        if total_ij > 0:
+            frac_ij = A[i,j] / total_ij   # "probability" i beats j
+            W[i,j] = total_ij * frac_ij   # effectively = A[i,j]
     
-    # Initialize scores
-    prev_scores = np.ones(n, dtype=np.float32)
-    
-    # Perform iterations
-    for iter in range(max_iter):
-        new_scores = np.zeros(n, dtype=np.float32)
-        
-        for i in range(n):
-            current_score = prev_scores[i]
-            
-            # Calculate total weight distributed from this node
-            distributed_weight = 0
-            for j in range(n):
-                if j != i and comparison_matrix[i, j] > 0:
-                    weight = comparison_matrix[i, j] / max_flow
-                    new_scores[j] += current_score * weight
-                    distributed_weight += weight
-            
-            # Keep remaining weight as self-loop
-            new_scores[i] += current_score * (1 - distributed_weight)
-        
-        if np.sum(np.abs(new_scores - prev_scores)) < tol:
+    # ------------------------------------------------------------------
+    # 2) Construct transition matrix P from W
+    #    We do row-scaling the same way standard rank_centrality does.
+    #    Let row i sum = sum_{k != i} W[i, k]. We pick a global max row-sum
+    #    so that 1 - sum_{k != i}(W[i,k]/w_max) stays >= 0 on the diagonal.
+    # ------------------------------------------------------------------
+    w_max = max(
+        sum(W[i, k] for k in range(n) if k != i)
+        for i in range(n)
+    )
+    if w_max <= 1e-12:
+        # Edge case: no comparisons at all
+        return np.ones(n) / n
+
+    P = W / w_max
+    # Add diagonal entries to ensure each row sums to 1
+    for i in range(n):
+        row_sum_off_diag = np.sum(P[i, :]) - P[i, i]
+        P[i, i] = 1.0 - row_sum_off_diag
+
+    # ------------------------------------------------------------------
+    # 3) Power iteration to find stationary distribution
+    # ------------------------------------------------------------------
+    prev_scores = np.ones(n) / n
+    for iteration in range(max_iters):
+        scores = prev_scores @ P
+        if np.sum(np.abs(scores - prev_scores)) < tol:
             break
-            
-        prev_scores = new_scores
-    
+        prev_scores = scores
+
     global total_iters_flow
-    total_iters_flow += iter + 1
-    return prev_scores
+    total_iters_flow += iteration + 1
+    return scores
 
 def rank_tommy(comparison_matrix, tol=1e-8, max_iter=100000):
     """
@@ -219,7 +228,7 @@ def print_comparison_results(custom_matrix):
     print("-" * 60)
     items = ['A', 'B', 'C']
     for i in range(3):
-        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f} | {scores_flow[i]:.4f}')
+        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f} | {scores_flow[i] * 3:.4f}')
 
 def run_test(n, extra_comparisons):
     # Generate comparison matrix once to use for all methods
@@ -244,7 +253,7 @@ def run_test(n, extra_comparisons):
     
     # Sort by centrality score and print comparison
     for i in sorted(range(n), key=lambda i: scores_centrality[i], reverse=True):
-        print(f'{i}: {scores_centrality[i] * n:.4f} | {scores_tommy[i]:.4f} | {scores_flow[i]:.4f}')
+        print(f'{i}: {scores_centrality[i] * n:.4f} | {scores_tommy[i]:.4f} | {scores_flow[i] * n:.4f}')
     
     print(f'Iterations - Centrality: {total_iters_centrality}, Tommy: {total_iters_tommy}, Flow: {total_iters_flow}')
     print(f'Kendall Tau vs true ranking:')
@@ -359,7 +368,7 @@ def test_extreme_cycle():
     print("-" * 60)
     items = ['A', 'B', 'C']
     for i in range(3):
-        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f} | {scores_flow[i]:.4f}')
+        print(f'{items[i]}: {scores_centrality[i]*3:.4f} | {scores_tommy[i]:.4f} | {scores_flow[i] * 3:.4f}')
 
     # Print the implied probabilities that rank_centrality uses
     print("\nImplied probabilities used by rank_centrality:")
