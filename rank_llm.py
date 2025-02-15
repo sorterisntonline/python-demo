@@ -92,7 +92,7 @@ class RankingApp(App):
         self.rankings.update_rankings(self.items, self.scores, [])
         
         # Start comparison loop
-        self.set_interval(1.0, self.do_comparison)
+        self.set_interval(0.001, self.do_comparison)
 
     def select_next_pair(self):
         """Select next pair using sorted/unsorted strategy"""
@@ -130,7 +130,6 @@ class RankingApp(App):
             
             # If we get here, all adjacent pairs have been compared
             print("\nDONE! All adjacent pairs have been compared!")
-            self.exit()  # Exit the application
             return None  # This won't be reached due to exit()
         
         return i, j
