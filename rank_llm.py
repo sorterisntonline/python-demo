@@ -7,13 +7,14 @@ from textual.app import App
 from textual.widgets import Static
 from textual.containers import Horizontal
 from textual.reactive import reactive
+from test_prompting import get_llm_comparison  # Add this import at the top
 
 class VoteHistory(Static):
     """Widget to display vote history"""
     votes = reactive([])
 
-    def add_vote(self, item_a, item_b, score):
-        self.votes.append(f"{item_a} vs {item_b} → {score:+d}")
+    def add_vote(self, item_a, item_b, score, explanation):
+        self.votes.append(f"{item_a} vs {item_b} → {score:+d} ({explanation})")
         self.refresh()
 
     def render(self):
@@ -138,30 +139,43 @@ class RankingApp(App):
         """Perform one comparison and update display"""
         pair = self.select_next_pair()
         if pair is None:  # This is a safeguard
+            self.vote_history.add_vote("DONE!", "", 0, "All adjacent pairs have been compared.\nFinal rankings are now stable.")
             return
         
         left_idx, right_idx = pair
-        # Simulate LLM comparison (replace with actual API call)
-        score = np.random.randint(-50, 51)
-        
-        # Update comparison matrix
-        weight_i, weight_j = self.convert_score_to_weights(score)
-        self.matrix[left_idx, right_idx] += weight_i
-        self.matrix[right_idx, left_idx] += weight_j
-        
-        # Get unsorted indices
-        unsorted_indices = set()
-        for idx in range(self.n):
-            if not any(self.matrix[idx,j] > 0 or self.matrix[j,idx] > 0 
-                      for j in range(self.n)):
-                unsorted_indices.add(idx)
-        
-        # Calculate new rankings
-        self.scores = rank_flow(self.matrix)
-        
-        # Update displays
-        self.rankings.update_rankings(self.items, self.scores, list(unsorted_indices))
-        self.vote_history.add_vote(self.items[left_idx], self.items[right_idx], score)
+        try:
+            # Use the LLM comparison function
+            score, explanation = get_llm_comparison(
+                self.items[left_idx],
+                self.items[right_idx],
+                self.criteria
+            )
+            
+            # Update comparison matrix
+            weight_i, weight_j = self.convert_score_to_weights(score)
+            self.matrix[left_idx, right_idx] += weight_i
+            self.matrix[right_idx, left_idx] += weight_j
+            
+            # Get unsorted indices
+            unsorted_indices = set()
+            for idx in range(self.n):
+                if not any(self.matrix[idx,j] > 0 or self.matrix[j,idx] > 0 
+                          for j in range(self.n)):
+                    unsorted_indices.add(idx)
+            
+            # Calculate new rankings
+            self.scores = rank_flow(self.matrix)
+            
+            # Update displays
+            self.rankings.update_rankings(self.items, self.scores, list(unsorted_indices))
+            self.vote_history.add_vote(
+                self.items[left_idx],
+                self.items[right_idx],
+                score,
+                explanation
+            )
+        except Exception as e:
+            self.vote_history.add_vote("ERROR", "", 0, f"API call failed: {str(e)}")
 
     def convert_score_to_weights(self, score):
         """Convert -50 to 50 score into weights for comparison matrix"""
