@@ -4,10 +4,16 @@ import requests
 import json
 from typing import Tuple
 
-def get_llm_comparison(item_a: str, item_b: str, criteria: str) -> Tuple[int, str]:
+def get_llm_comparison(item_a: str, item_b: str, criteria: str, model: str = "gpt-4") -> Tuple[int, str]:
     """
     Get LLM comparison between two items
     Returns (score, explanation) where score is between -50 and +50
+    
+    Args:
+        item_a: First item to compare
+        item_b: Second item to compare
+        criteria: Criteria for comparison
+        model: LLM model to use (default: "gpt-4")
     """
     prompt = f"""You are comparing two items based on a specific criteria.
 
@@ -18,16 +24,14 @@ A: {item_a}
 B: {item_b}
 
 Please compare these items by:
-1. First, carefully analyze both items' merits related to the criteria
-2. Explain your reasoning in one sentence
-3. Finally, provide a score from -50 (strongly favor B) to +50 (strongly favor A)
+1. Explain your reasoning in one sentence
+2. Finally, provide a score from -50 (strongly favor A) to +50 (strongly favor B)
 
 Your response should be structured like this example:
-ANALYSIS:
-Einstein's theory of relativity fundamentally changed our understanding of space and time, introducing concepts that revolutionized physics. His work led to numerous practical applications including GPS and nuclear power.
-
-Newton's laws of motion and gravity provided the foundation for classical mechanics and influenced centuries of scientific thought. His mathematical frameworks are still used extensively today.
-
+A: Soccer
+B: Football
+REASONING:
+Football is a better spectator sport, because it builds tension better than soccer.
 SCORE: +30
 
 Your response:"""
@@ -40,11 +44,10 @@ Your response:"""
         url="https://openrouter.ai/api/v1/chat/completions",
         headers={
             "Authorization": f"Bearer {api_key}",
-            "HTTP-Referer": "https://github.com/ericthelemur/rank",
             "X-Title": "Contribution Ranker",
         },
         data=json.dumps({
-            "model": "openai/gpt-4o-mini",
+            "model": model,
             "messages": [{
                 "role": "user",
                 "content": prompt
@@ -78,12 +81,14 @@ def test_prompting():
         {
             "item_a": "Albert Einstein",
             "item_b": "Isaac Newton",
-            "criteria": "who has made the greater contribution to science?"
+            "criteria": "who has made the greater contribution to science?",
+            "model": "claude-3-sonnet"
         },
         {
             "item_a": "Python",
             "item_b": "JavaScript",
-            "criteria": "which is better for web development?"
+            "criteria": "which is better for web development?",
+            "model": "gpt-4"
         }
     ]
     

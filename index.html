@@ -1,311 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sorter - Three Panel Mockup</title>
-    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-
+    <title>Ranking Replay</title>
     <style>
-    /* Custom styles */
-    body {
-        font-family: sans-serif;
-    }
-    .panel {
-      /*  Initially hide all panels except the first  */
-        display: none;
-        height: 100vh;
-        width: 100vw;
-        overflow-y: auto; /* Allow scrolling within panels */
-    }
-    .panel.active {
-        display: block; /*  Show the active panel  */
-    }
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .rankings, .history {
+            flex: 1;
+            padding: 20px;
+            margin: 10px;
+            border: 1px solid #ccc;
+        }
+        .comparison {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
     </style>
 </head>
 <body>
-    <div id="root"></div>
-
-    <script type="text/babel">
-    function TagList({ tags, selectedTags, onTagToggle }) {
-      return (
-        <div className="flex flex-wrap items-center">
-          {tags.map((tag) => (
-            <button
-              key={tag}
-              onClick={() => onTagToggle(tag)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold mr-2 mb-2 ${
-                selectedTags.includes(tag) ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-              }`}
-            >
-              #{tag}
-            </button>
-          ))}
+    <div class="container">
+        <div class="rankings">
+            <h2>Current Rankings</h2>
+            <div id="rankings-list"></div>
+            <h3>Unsorted Items</h3>
+            <div id="unsorted-list"></div>
         </div>
-      );
-    }
-    function SearchResults({ results, onResultClick }) {
-      //results: array of {type:"tag"|"spotify", name, id, ...}
-        return (
-        <div className="mt-2">
-          {results.map((result) => (
-            <button
-              key={result.id}
-              onClick={() => onResultClick(result)}
-              className={`block w-full text-left px-4 py-2 hover:bg-gray-100 ${result.type === 'tag' ? 'text-blue-600' : 'text-green-600'}`}
-            >
-              {result.type === "tag" && "#"}
-              {result.name}
-            </button>
-          ))}
+        <div class="history">
+            <h2>Comparison History</h2>
+            <div id="history-list"></div>
         </div>
-      );
-    }
-
-    function Panel1({ selectedTags, onTagToggle, searchResults, onResultClick, setSearchQuery}) {
-
-      return (
-        <div className="panel" id="panel1">
-          <div className="p-4">
-            <h2 className="text-2xl font-bold mb-4">Select Tags</h2>
-            <div className="sticky top-0 bg-white pt-2 pb-2 z-10">
-                <TagList tags={selectedTags} selectedTags={selectedTags} onTagToggle={onTagToggle} />
-                <input
-                type="text"
-                placeholder="Search for tags or songs..."
-                className="w-full px-4 py-2 mt-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                onChange={(e) => setSearchQuery(e.target.value)}
-                />
-
-            </div>
-             <SearchResults results={searchResults} onResultClick={onResultClick} />
-
-          </div>
-
-             <button
-                className="fixed bottom-4 right-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
-                onClick={() => { /*  Logic to switch to Panel 2 */ }} >
-                View Rankings
-                </button>
-        </div>
-      );
-    }
-
-    function Panel2({ selectedTags, onTagToggle, rankedItems}) {
-      return (
-        <div className="panel" id="panel2">
-          <div className="p-4">
-           <div className="sticky top-0 bg-white pt-2 pb-2 z-10">
-             <h2 className="text-2xl font-bold mb-4">Ranked Items for:</h2>
-
-              <TagList tags={selectedTags} selectedTags={selectedTags} onTagToggle={onTagToggle} />
-             </div>
-            <ul className="mt-4">
-              {rankedItems.map((item) => (
-                <li key={item.id} className="py-2 border-b">
-                  <div className="flex items-center">
-                    <img src={item.albumArt} alt={item.title} className="w-12 h-12 rounded-md mr-4" />
-                    <div>
-                      <h3 className="text-lg font-semibold">{item.title}</h3>
-                      <p className="text-sm text-gray-600">{item.artist}</p>
-                    </div>
-                   </div>
-                   {/*Button that sends to voting screen, and sends the voted on item with it*/}
-                   <button className="mt-2 bg-blue-200 p-2 rounded" onClick={() => {}}>Vote with this</button>
-                </li>
-              ))}
-                <li className="py-2  mt-3 w-full text-center">
-                  <button onClick={() => {/*go to panel 1*/}}>
-                    + Add item
-                    </button>
-                </li>
-            </ul>
-                  <button
-                className="fixed bottom-4 right-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
-                onClick={() => { /*  Logic to switch to Panel 3 */ }} >
-                Start Voting
-                </button>
-                <button
-                className="fixed bottom-4 left-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
-                onClick={() => { /*  Logic to switch to Panel 1 */ }} >
-                Change Tags
-                </button>
-          </div>
-        </div>
-      );
-    }
-
-    function Panel3({ item1, item2, onVote, onSkip }) {
-      return (
-        <div className="panel active" id="panel3"> {/* Start active for demo purposes*/}
-          <div className="p-4 flex flex-col items-center">
-            <h2 className="text-2xl font-bold mb-4">Vote</h2>
-            <div className="flex w-full  space-x-4 justify-center">
-              <ItemCard {...item1} />
-              <ItemCard {...item2} />
-            </div>
-            <ComparisonSlider />
-            <button
-              className="w-full max-w-md py-3 mt-4 text-lg font-medium text-white bg-blue-600 rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-              onClick={onVote}
-            >
-              Vote
-            </button>
-            <button
-                className="mt-4 text-sm underline text-gray-600"
-                onClick={onSkip}>
-                Skip
-                </button>
-                 <button
-                className="fixed bottom-4 left-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
-                onClick={() => { /*  Logic to switch to Panel 2 */ }} >
-                Back to Ranked List
-                </button>
-
-          </div>
-        </div>
-      );
-    }
-        //Reusing component from the previous file
-    function ItemCard({ title, artist, albumArt, spotifyUrl }) {
-      return (
-        <div className="flex flex-col items-center w-full max-w-sm p-4 bg-white rounded-lg shadow-md">
-          <img src={albumArt} alt={`${title} - ${artist}`} className="w-48 h-48 rounded-md mb-4" />
-          <h2 className="text-lg font-semibold text-gray-900 text-center">{title}</h2>
-          <p className="text-sm text-gray-700 text-center">{artist}</p>
-          {/*  Placeholder for Spotify Play Button - replace with actual integration later */}
-          <a href={spotifyUrl} target="_blank" rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-green-500 rounded-full hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300">
-                <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 5.168a1 1 0 00-1.11 0l-3 3A1 1 0 006 9v2a1 1 0 00.445.832l3 3a1 1 0 001.11 0l3-3A1 1 0 0014 11V9a1 1 0 00-.445-.832l-3-3z" clipRule="evenodd"></path></svg>
-            Play on Spotify
-          </a>
-        </div>
-      );
-    }
-
-    function ComparisonSlider() {
-        //Using range input, as easiest single-file for of "slider"
-        return(
-        <div className = "w-full flex p-4 items-center justify-center">
-            <input type="range" min="-50" max="50" defaultValue="0"
-                className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer range-lg"/>
-
-        </div>);
-    }
-    function App() {
-      const [activePanel, setActivePanel] = React.useState('panel3'); // Start on panel 3 for demo
-        const [selectedTags, setSelectedTags] = React.useState(['all']);
-    const [searchQuery, setSearchQuery] = React.useState('');
-
-
-      const tags = ['all', 'rock', 'pop', 'hip-hop', 'electronic', 'jazz', 'kendrick-lamar']; // Example tags
-        const item1 = {
-        id: '1',
-        title: "Bohemian Rhapsody",
-        artist: "Queen",
-        albumArt: "https://via.placeholder.com/150", // Replace with actual album art URL
-        spotifyUrl: "#", // Replace with actual Spotify URL
-      };
-
-      const item2 = {
-        id: '2',
-        title: "Stairway to Heaven",
-        artist: "Led Zeppelin",
-        albumArt: "https://via.placeholder.com/150", // Replace with actual album art URL
-        spotifyUrl: "#", // Replace with actual Spotify URL
-      };
-        const rankedItems = [
-        { id: '1', title: 'Song 1', artist: 'Artist 1', albumArt: 'https://via.placeholder.com/50', votes: 120 },
-        { id: '2', title: 'Song 2', artist: 'Artist 2', albumArt: 'https://via.placeholder.com/50', votes: 95 },
-        { id: '3', title: 'Song 3', artist: 'Artist 3', albumArt: 'https://via.placeholder.com/50', votes: 88 },
-        {id: '4', title: "Bohemian Rhapsody", artist: "Queen", albumArt: "https://via.placeholder.com/50", votes: 70},
-        {id: '5', title: "Stairway to Heaven", artist: "Led Zeppelin", albumArt: "https://via.placeholder.com/50", votes: 42}
-        // ... more items ...
-        ];
-        const [searchResults, setSearchResults] = React.useState([]);
-
-       const handleTagToggle = (tag) => {
-            setSelectedTags((prevSelectedTags) =>
-            prevSelectedTags.includes(tag)
-                ? prevSelectedTags.filter((t) => t !== tag)
-                : [...prevSelectedTags, tag]
-            );
-        };
-
-        const handleResultClick = (result) => {
-            if (result.type === 'tag') {
-            handleTagToggle(result.name); // Reuse existing tag toggle logic
-            } else if (result.type === 'spotify') {
-                // Logic to:
-                // 1. Create a new tag for this item if one doesn't exist
-                const newTag = result.name.toLowerCase().replace(/ /g, '-'); // Basic tag creation
-                 handleTagToggle(newTag);
-
-                // 2. Add the Spotify item as an item in your data structure
-                console.log("Add spotify item", result)
-                 //navigate to Vote
-                 setActivePanel('panel3');
+    </div>
+    
+    <script>
+        async function loadAndDisplayRankings() {
+            const response = await fetch('ranking_results.json');
+            const data = await response.json();
+            
+            let currentStep = 0;
+            
+            function updateDisplay() {
+                if (currentStep >= data.history.length) return;
+                
+                const step = data.history[currentStep];
+                
+                // Update rankings
+                const rankingsHtml = step.current_rankings
+                    .map((r, i) => `${i+1}. ${r.item} (${r.score.toFixed(4)})`)
+                    .join('<br>');
+                document.getElementById('rankings-list').innerHTML = rankingsHtml;
+                
+                // Update unsorted
+                const unsortedHtml = step.unsorted_items
+                    .map(item => `• ${item}`)
+                    .join('<br>');
+                document.getElementById('unsorted-list').innerHTML = unsortedHtml;
+                
+                // Add comparison to history
+                const comp = step.comparison;
+                const historyDiv = document.createElement('div');
+                historyDiv.className = 'comparison';
+                historyDiv.innerHTML = `
+                    <strong>${comp.left} vs ${comp.right} → ${comp.score >= 0 ? '+' : ''}${comp.score}</strong>
+                    <br>
+                    <p>${comp.explanation}</p>
+                `;
+                document.getElementById('history-list').prepend(historyDiv);
+                
+                currentStep++;
+                if (currentStep < data.history.length) {
+                    setTimeout(updateDisplay, 1000);  // Update every second
+                }
             }
-             setSearchQuery('');
-             setSearchResults([])
+            
+            updateDisplay();
         }
-
-       React.useEffect(() => {
-        // Simulate API calls for search
-        const timer = setTimeout(() => {
-          if (searchQuery) {
-                const existingTagResults = tags
-                .filter((tag) => tag.includes(searchQuery.toLowerCase()))
-                .map((tag) => ({ type: 'tag', name: tag, id: tag })); // Simplified example
-
-                //Simulate Spotify API Results:
-                const spotifyResults = [
-                {type: 'spotify', name: `${searchQuery} Song 1`, id: `s1-${searchQuery}`},
-                {type: 'spotify', name: `${searchQuery} Song 2`, id: `s2-${searchQuery}`}
-                ];
-
-            setSearchResults([...existingTagResults, ...spotifyResults]);
-          } else {
-            setSearchResults([]);
-          }
-        }, 300); // Debounce
-
-        return () => clearTimeout(timer); // Clean up the timer
-      }, [searchQuery]);
-
-      const handleVote = () => {
-        console.log("Vote submitted!");
-        // Implement vote submission logic
-        // After voting, you might want to fetch a new pair of items
-        // setActivePanel('panel3'); // Stay on the voting panel
-      };
-
-    const handleSkip = () =>{
-        console.log("Vote Skipped");
-        //Fetch new items
-
-    }
-    const onTagSelect = (tag) => {console.log("Tag Selected", tag);};
-      return (
-        <div>
-          <Panel1
-            selectedTags={selectedTags}
-            onTagToggle={handleTagToggle}
-            searchResults={searchResults}
-            onResultClick={handleResultClick}
-            setSearchQuery={setSearchQuery}
-          />
-          <Panel2 selectedTags={selectedTags} onTagToggle={handleTagToggle} rankedItems={rankedItems} />
-          <Panel3 item1={item1} item2={item2} onVote={handleVote} onSkip={handleSkip} />
-
-        </div>
-      );
-    }
-
-    ReactDOM.render(<App />, document.getElementById('root'));
+        
+        loadAndDisplayRankings();
     </script>
 </body>
 </html>

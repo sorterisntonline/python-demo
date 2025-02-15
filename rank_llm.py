@@ -2,99 +2,20 @@
 import numpy as np
 from rank_eric import rank_flow
 import sys
+import json
+import time
 import random
-from textual.app import App
-from textual.widgets import Static
-from textual.containers import Horizontal
-from textual.reactive import reactive
-from test_prompting import get_llm_comparison  # Add this import at the top
+from test_prompting import get_llm_comparison
 
-class VoteHistory(Static):
-    """Widget to display vote history"""
-    votes = reactive([])
-
-    def add_vote(self, item_a, item_b, score, explanation):
-        self.votes.append(f"{item_a} vs {item_b} → {score:+d} ({explanation})")
-        self.refresh()
-
-    def render(self):
-        return "\n".join(reversed(self.votes[-20:]))  # Show last 20 votes
-
-class Rankings(Static):
-    """Widget to display current rankings and unsorted items"""
-    def update_rankings(self, items, scores, unsorted_indices):
-        # Get sorted items (excluding unsorted ones)
-        sorted_items = [(item, score) for item, score in zip(items, scores) 
-                       if items.index(item) not in unsorted_indices]
-        sorted_items.sort(key=lambda x: x[1], reverse=True)
-        
-        # Format sorted rankings
-        ranking_text = "Current Rankings:\n\n"
-        for i, (item, score) in enumerate(sorted_items, 1):
-            ranking_text += f"{i}. {item} ({score:.4f})\n"
-        
-        # Add unsorted items section
-        if unsorted_indices:
-            ranking_text += "\nUnsorted Items:\n"
-            for idx in unsorted_indices:
-                ranking_text += f"• {items[idx]}\n"
-        
-        self.update(ranking_text)
-
-class RankingApp(App):
-    CSS = """
-    Horizontal {
-        width: 100%;
-        height: 100%;
-    }
-    
-    .box {
-        height: 100%;
-        padding: 1 2;
-        width: 50%;
-        background: $surface;
-        color: $text;
-        overflow-y: auto;
-        margin: 1;
-    }
-
-    Rankings {
-        background: $surface;
-        color: $text;
-        min-height: 100%;
-    }
-
-    VoteHistory {
-        background: $surface;
-        color: $text;
-        min-height: 100%;
-    }
-    """
-
+class Ranker:
     def __init__(self, criteria, items):
-        super().__init__()
         self.criteria = criteria
         self.items = items
         self.n = len(items)
         self.matrix = np.zeros((self.n, self.n))
         self.scores = np.ones(self.n) / self.n
-
-    def compose(self):
-        yield Horizontal(
-            Rankings(id="rankings", classes="box"),
-            VoteHistory(id="votes", classes="box"),
-        )
-
-    def on_mount(self):
-        self.rankings = self.query_one("#rankings")
-        self.vote_history = self.query_one("#votes")
+        self.history = []  # Store all comparisons and rankings
         
-        # Initial rankings display
-        self.rankings.update_rankings(self.items, self.scores, [])
-        
-        # Start comparison loop
-        self.set_interval(0.001, self.do_comparison)
-
     def select_next_pair(self):
         """Select next pair using sorted/unsorted strategy"""
         # Split items into sorted (have votes) and unsorted (no votes)
@@ -135,47 +56,72 @@ class RankingApp(App):
         
         return i, j
 
-    def do_comparison(self):
-        """Perform one comparison and update display"""
-        pair = self.select_next_pair()
-        if pair is None:  # This is a safeguard
-            self.vote_history.add_vote("DONE!", "", 0, "All adjacent pairs have been compared.\nFinal rankings are now stable.")
-            return
-        
-        left_idx, right_idx = pair
-        try:
-            # Use the LLM comparison function
-            score, explanation = get_llm_comparison(
-                self.items[left_idx],
-                self.items[right_idx],
-                self.criteria
-            )
-            
-            # Update comparison matrix
-            weight_i, weight_j = self.convert_score_to_weights(score)
-            self.matrix[left_idx, right_idx] += weight_i
-            self.matrix[right_idx, left_idx] += weight_j
-            
+    def run(self):
+        """Run the full ranking process"""
+        while True:
             # Get unsorted indices
             unsorted_indices = set()
             for idx in range(self.n):
                 if not any(self.matrix[idx,j] > 0 or self.matrix[j,idx] > 0 
                           for j in range(self.n)):
                     unsorted_indices.add(idx)
-            
-            # Calculate new rankings
-            self.scores = rank_flow(self.matrix)
-            
-            # Update displays
-            self.rankings.update_rankings(self.items, self.scores, list(unsorted_indices))
-            self.vote_history.add_vote(
-                self.items[left_idx],
-                self.items[right_idx],
-                score,
-                explanation
-            )
-        except Exception as e:
-            self.vote_history.add_vote("ERROR", "", 0, f"API call failed: {str(e)}")
+
+            pair = self.select_next_pair()
+            if pair is None:
+                print("Done! All adjacent pairs compared.")
+                break
+
+            left_idx, right_idx = pair
+            try:
+                # Get LLM comparison
+                score, explanation = get_llm_comparison(
+                    self.items[left_idx],
+                    self.items[right_idx],
+                    self.criteria
+                )
+                
+                # Update comparison matrix
+                weight_i, weight_j = self.convert_score_to_weights(score)
+                self.matrix[left_idx, right_idx] += weight_i
+                self.matrix[right_idx, left_idx] += weight_j
+                
+                # Calculate new rankings
+                self.scores = rank_flow(self.matrix)
+                
+                # Store this step in history
+                self.history.append({
+                    "timestamp": time.time(),
+                    "comparison": {
+                        "left": self.items[left_idx],
+                        "right": self.items[right_idx],
+                        "score": score,
+                        "explanation": explanation
+                    },
+                    "current_rankings": [
+                        {"item": item, "score": float(score)}
+                        for item, score in zip(self.items, self.scores)
+                        if item not in [self.items[i] for i in unsorted_indices]
+                    ],
+                    "unsorted_items": [self.items[i] for i in unsorted_indices]
+                })
+                
+                # Print progress
+                print(f"Compared: {self.items[left_idx]} vs {self.items[right_idx]} → {score:+d}")
+                
+            except Exception as e:
+                print(f"Error: {str(e)}")
+                break
+
+    def save_results(self, output_file):
+        """Save the ranking history to JSON"""
+        results = {
+            "criteria": self.criteria,
+            "items": self.items,
+            "history": self.history,
+            "final_matrix": self.matrix.tolist()
+        }
+        with open(output_file, 'w') as f:
+            json.dump(results, f, indent=2)
 
     def convert_score_to_weights(self, score):
         """Convert -50 to 50 score into weights for comparison matrix"""
@@ -184,22 +130,25 @@ class RankingApp(App):
         weight_b = (1 - normalized) * 100
         return weight_a, weight_b
 
-def read_input(filename):
-    """Read the ranking criteria and items from input file"""
-    with open(filename, 'r') as f:
-        lines = f.readlines()
-    criteria = lines[0].strip()
-    items = [line.strip() for line in lines[1:] if line.strip()]
-    return criteria, items
-
 def main():
     if len(sys.argv) != 2:
         print("Usage: python rank_llm.py input.txt")
         sys.exit(1)
     
-    criteria, items = read_input(sys.argv[1])
-    app = RankingApp(criteria, items)
-    app.run()
+    # Read input
+    with open(sys.argv[1]) as f:
+        lines = f.readlines()
+        criteria = lines[0].strip()
+        items = [line.strip() for line in lines[1:] if line.strip()]
+    
+    # Run ranking
+    ranker = Ranker(criteria, items)
+    ranker.run()
+    
+    # Save results
+    output_file = 'ranking_results.json'
+    ranker.save_results(output_file)
+    print(f"\nResults saved to {output_file}")
 
 if __name__ == "__main__":
     main()
