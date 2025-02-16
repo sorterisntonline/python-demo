@@ -1,0 +1,2089 @@
+{
+  "criteria": "which programming language do you like more?",
+  "items": [
+    "haskell",
+    "clojure",
+    "rust",
+    "python",
+    "javascript",
+    "dart",
+    "golang",
+    "c",
+    "c++",
+    "c#",
+    "ruby",
+    "php",
+    "scala",
+    "erlang",
+    "elixir",
+    "java",
+    "kotlin",
+    "swift",
+    "typescript"
+  ],
+  "history": [
+    {
+      "timestamp": 1739692191.936188,
+      "comparison": {
+        "left": "erlang",
+        "right": "javascript",
+        "score": 20.0,
+        "explanation": "Forward: erlang\n---------\njavascript\n\nREASONING:\nI prefer JavaScript because its versatility in both front-end and back-end development creates a unified ecosystem that's hard to beat. Its immense community support and ever-evolving library landscape allow for rapid prototyping and adaptability across diverse projects. While Erlang's strengths lie in distributed and fault-tolerant systems, JavaScript\u2019s broader applicability and accessibility make it my language of choice.\nReverse: javascript\n---------\nerlang\n\nREASONING:\nI lean towards JavaScript because its versatility in both front-end and back-end development, along with its vast ecosystem, makes it an indispensable tool for modern web applications. Its dynamic community continuously drives innovation through numerous frameworks and libraries, which in turn simplifies rapid prototyping and iterative development. While Erlang\u2019s strong suit is its ability to manage concurrency and build fault-tolerant systems, these advantages are more specialized, and for everyday coding, JavaScript\u2019s broader appeal wins out for me."
+      },
+      "current_rankings": [],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "python",
+        "javascript",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "c#",
+        "ruby",
+        "php",
+        "scala",
+        "erlang",
+        "elixir",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739692225.295458,
+      "comparison": {
+        "left": "javascript",
+        "right": "haskell",
+        "score": -20.0,
+        "explanation": "Forward: javascript\n---------\nhaskell\n\nREASONING:\nJavaScript\u2019s dynamic nature and vast ecosystem empower rapid web development and foster a creative, accessible coding environment. Its flexibility and ubiquity allow for quick feedback and iterative improvements, making it a pragmatic choice for diverse projects. Although Haskell\u2019s pure functional approach and robust type system are intellectually appealing, its steeper learning curve and niche community steer my preference toward JavaScript.\nReverse: haskell\n---------\njavascript\n\nREASONING:\nHaskell\u2019s elegant functional design and strong static type system make it a beautiful language for writing concise and mathematically robust code, but its steep learning curve and niche ecosystem often limit its practical adoption in everyday projects. JavaScript, on the other hand, powers the vast majority of web applications, offering remarkable flexibility, rapid development cycles, and a massive community that keeps evolving its ecosystem. While I respect Haskell\u2019s theoretical purity, JavaScript\u2019s real-world versatility and accessibility make it the language I prefer overall."
+      },
+      "current_rankings": [
+        {
+          "item": "javascript",
+          "score": -1.0704776471665278
+        },
+        {
+          "item": "erlang",
+          "score": -1.4384544570727655
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "python",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "c#",
+        "ruby",
+        "php",
+        "scala",
+        "elixir",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739692267.911744,
+      "comparison": {
+        "left": "haskell",
+        "right": "java",
+        "score": -22.5,
+        "explanation": "Forward: Haskell\n---------\nJava\n\nREASONING:\nI prefer Haskell because its pure functional paradigm and strong static type system let me express complex ideas in a concise and elegant way. Its emphasis on immutability and high-level abstractions results in more robust and maintainable code compared to Java's more verbose object-oriented approach. Although Java shines in industry with its extensive libraries and widespread use, Haskell\u2019s conceptual clarity and intellectual appeal make it my language of choice.\nReverse: java\n---------\nhaskell\n\nREASONING:\nJava offers a vast ecosystem with mature libraries and a proven track record in enterprise software, making it ideal for many real-world applications. However, Haskell\u2019s pure functional paradigm and advanced type system provide elegant abstractions and a level of expressiveness that encourages more concise and correct code. Despite Java\u2019s practicality, I appreciate Haskell\u2019s emphasis on immutability and mathematical clarity, which pushes me to develop a deeper understanding of programming concepts."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.3499582049044827
+        },
+        {
+          "item": "javascript",
+          "score": -0.9819814314664517
+        },
+        {
+          "item": "erlang",
+          "score": -1.349958234602237
+        }
+      ],
+      "unsorted_items": [
+        "clojure",
+        "rust",
+        "python",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "c#",
+        "ruby",
+        "php",
+        "scala",
+        "elixir",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739692288.5795321,
+      "comparison": {
+        "left": "erlang",
+        "right": "rust",
+        "score": 30.0,
+        "explanation": "Forward: erlang\n---------\nrust\n\nREASONING:\nErlang is excellent for building fault-tolerant, distributed systems due to its lightweight process model and proven reliability over decades, but its niche focus doesn't cater to every programming challenge. Rust, on the other hand, combines low-level performance with strong memory safety and modern tooling, which makes it suitable for a broader set of applications ranging from systems programming to web services. Considering the active community and rapid evolution of the language, Rust\u2019s versatility and robust ecosystem tip the scales in its favor.\nReverse: rust\n---------\nerlang\n\nREASONING:\nI favor rust for its modern design that combines strong performance with uncompromising memory safety, making it versatile for both systems-level and application programming. While erlang shines with its built-in concurrency and fault-tolerant features, its ecosystem is more niche and geared primarily toward specific domains like telecom and distributed systems. Overall, rust\u2019s comprehensive tooling and vibrant developer community make it my preferred choice despite erlang\u2019s undeniable strengths in reliability for concurrent applications."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.519933378039391
+        },
+        {
+          "item": "javascript",
+          "score": -1.151956655976202
+        },
+        {
+          "item": "erlang",
+          "score": -1.5199335667195246
+        },
+        {
+          "item": "java",
+          "score": -1.940938637307317
+        }
+      ],
+      "unsorted_items": [
+        "clojure",
+        "rust",
+        "python",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "c#",
+        "ruby",
+        "php",
+        "scala",
+        "elixir",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739692314.684274,
+      "comparison": {
+        "left": "javascript",
+        "right": "scala",
+        "score": -17.5,
+        "explanation": "Forward: javascript\n---------\nscala\n\nREASONING:\nI favor JavaScript because its ubiquity and dynamic nature create an ecosystem that enables rapid prototyping and immediate results, making it highly accessible for a wide range of projects. Scala, with its sophisticated functional programming features and robust type system, offers powerful advantages for complex applications but often comes with a steeper learning curve and a smaller community. Ultimately, the widespread use and versatility of JavaScript in modern web development swing the balance in its favor.\nReverse: scala\n---------\njavascript\n\nREASONING:\nI appreciate JavaScript for its versatility and omnipresence in both front-end and back-end web development, which makes it highly adaptable across a wide range of projects. Its dynamic nature combined with an enormous ecosystem of libraries and frameworks helps streamline rapid prototyping and innovation despite some inherent quirks. While Scala\u2019s robust static type system and functional programming features are undoubtedly powerful, JavaScript\u2019s accessibility and continual evolution resonate more with my everyday programming needs."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.4934251689869709
+        },
+        {
+          "item": "rust",
+          "score": -0.8913654466277748
+        },
+        {
+          "item": "javascript",
+          "score": -1.1254484287180793
+        },
+        {
+          "item": "erlang",
+          "score": -1.4934253365263908
+        },
+        {
+          "item": "java",
+          "score": -1.9144304444508473
+        }
+      ],
+      "unsorted_items": [
+        "clojure",
+        "python",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "c#",
+        "ruby",
+        "php",
+        "scala",
+        "elixir",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739692339.335472,
+      "comparison": {
+        "left": "java",
+        "right": "ruby",
+        "score": 20.0,
+        "explanation": "Forward: java\n---------\nruby\n\nREASONING:\nI lean towards Ruby because its elegant, expressive syntax makes prototyping quick and coding enjoyable. The language's dynamic nature encourages creativity and readability, allowing developers to write concise, intuitive code that feels almost like natural language. While Java\u2019s robust performance and vast ecosystem are ideal for large-scale, enterprise applications, Ruby\u2019s focus on simplicity and developer happiness resonates more with my personal style.\nReverse: ruby\n---------\njava\n\nREASONING:\nI appreciate Ruby for its concise syntax and elegant expressiveness, which encourages creativity and rapid development without cumbersome boilerplate. While Java\u2019s robust and strongly typed ecosystem offers reliability and scalability in enterprise environments, its verbosity can sometimes hinder quick iterations and ease of use. Ultimately, the delightful simplicity and developer-focused design of Ruby make it my preferred language despite Java\u2019s proven strength in large-scale applications."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.4638971178561841
+        },
+        {
+          "item": "rust",
+          "score": -0.8618374551574792
+        },
+        {
+          "item": "javascript",
+          "score": -1.095920441430579
+        },
+        {
+          "item": "scala",
+          "score": -1.4133408483725902
+        },
+        {
+          "item": "erlang",
+          "score": -1.4638973503187371
+        },
+        {
+          "item": "java",
+          "score": -1.884902203467005
+        }
+      ],
+      "unsorted_items": [
+        "clojure",
+        "python",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "c#",
+        "ruby",
+        "php",
+        "elixir",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739692365.2995641,
+      "comparison": {
+        "left": "haskell",
+        "right": "c",
+        "score": -27.5,
+        "explanation": "Forward: haskell\n---------\nc\n\nREASONING:\nI prefer haskell because its robust functional paradigm and strong static type system allow me to write clearer and more maintainable code. Its emphasis on immutability and pure functions minimizes side effects and makes reasoning about program behavior more straightforward. While C offers unmatched control and performance for low-level tasks, its imperative style and manual memory management make it less appealing for tackling complex, high-level abstractions.\nReverse: c\n---------\nhaskell\n\nREASONING:\nI appreciate Haskell\u2019s expressive, purely functional paradigm and robust type system that enable me to write concise, error-resistant code. Its emphasis on immutability and high-level abstractions offers a refreshing contrast to C\u2019s low-level, manual memory management, making it easier to reason about complex logic. While C remains indispensable for performance-critical and systems-level tasks, Haskell\u2019s modern design and elegance align better with my development style overall."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.4175092068628337
+        },
+        {
+          "item": "rust",
+          "score": -0.8154495111981893
+        },
+        {
+          "item": "javascript",
+          "score": -1.0495325203966301
+        },
+        {
+          "item": "ruby",
+          "score": -1.470537385990132
+        },
+        {
+          "item": "scala",
+          "score": -1.366952928272658
+        },
+        {
+          "item": "erlang",
+          "score": -1.417509416460155
+        },
+        {
+          "item": "java",
+          "score": -1.8385143266008914
+        }
+      ],
+      "unsorted_items": [
+        "clojure",
+        "python",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "c#",
+        "php",
+        "elixir",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739692394.1527371,
+      "comparison": {
+        "left": "c",
+        "right": "elixir",
+        "score": 27.5,
+        "explanation": "Forward: c\n---------\nelixir\n\nREASONING:\nElixir\u2019s high-level syntax and robust concurrency model make it highly appealing for developing modern, fault-tolerant applications. While C remains indispensable for system-level programming and performance-critical tasks due to its low-level control and efficiency, its manual memory management and steeper learning curve can make development more error-prone. Overall, the modern abstractions and productivity features of Elixir give it an edge in many contemporary development scenarios.\nReverse: elixir\n---------\nc\n\nREASONING:\nI appreciate elixir for its modern functional paradigm and fault-tolerant design, which makes it especially powerful for building scalable and concurrent systems. Its concise syntax and abstraction over complex concurrency patterns allow developers to write more maintainable and expressive code quickly. While C remains an essential language for low-level system programming and offers unmatched control over hardware, its steep learning curve and manual memory management can hinder productivity in modern application development contexts."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.4041075304872275
+        },
+        {
+          "item": "rust",
+          "score": -0.8020478466950794
+        },
+        {
+          "item": "javascript",
+          "score": -1.036130859832736
+        },
+        {
+          "item": "c",
+          "score": -1.9412265066419592
+        },
+        {
+          "item": "ruby",
+          "score": -1.4571358947957784
+        },
+        {
+          "item": "scala",
+          "score": -1.3535512733702826
+        },
+        {
+          "item": "erlang",
+          "score": -1.4041077546060061
+        },
+        {
+          "item": "java",
+          "score": -1.8251127520480697
+        }
+      ],
+      "unsorted_items": [
+        "clojure",
+        "python",
+        "dart",
+        "golang",
+        "c++",
+        "c#",
+        "php",
+        "elixir",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739692418.3216288,
+      "comparison": {
+        "left": "ruby",
+        "right": "c++",
+        "score": -27.5,
+        "explanation": "Forward: ruby\n---------\nc++\n\nREASONING:\nI appreciate Ruby for its clean, expressive syntax that prioritizes developer happiness and rapid prototyping. Its focus on simplicity and readability makes it an excellent choice for crafting web applications and scripting tasks. Although C++ offers unmatched performance and control for systems-level work, I lean towards Ruby for everyday development due to its ease-of-use and elegant design.\nReverse: c++\n---------\nruby\n\nREASONING:\nI lean toward Ruby because its elegant and expressive syntax makes rapid development both enjoyable and more accessible, in contrast to C++'s verbose and complex structure. Ruby's dynamic nature minimizes the overhead of low-level memory management, letting me focus on creativity rather than intricate technical details. Additionally, Ruby's vibrant community and emphasis on developer happiness provide a supportive ecosystem that enhances the overall programming experience."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.3675426017355958
+        },
+        {
+          "item": "rust",
+          "score": -0.7654828822703776
+        },
+        {
+          "item": "javascript",
+          "score": -0.9995659200226498
+        },
+        {
+          "item": "c",
+          "score": -1.904661649061921
+        },
+        {
+          "item": "ruby",
+          "score": -1.4205708919077444
+        },
+        {
+          "item": "scala",
+          "score": -1.3169863344388415
+        },
+        {
+          "item": "erlang",
+          "score": -1.3675428010115576
+        },
+        {
+          "item": "elixir",
+          "score": -1.3675423495665533
+        },
+        {
+          "item": "java",
+          "score": -1.7885477864497266
+        }
+      ],
+      "unsorted_items": [
+        "clojure",
+        "python",
+        "dart",
+        "golang",
+        "c++",
+        "c#",
+        "php",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739692465.2336519,
+      "comparison": {
+        "left": "scala",
+        "right": "c#",
+        "score": -7.5,
+        "explanation": "Forward: scala\n---------\nc#\n\nREASONING:\nI lean toward Scala because its seamless blend of functional and object-oriented paradigms encourages writing concise, expressive, and elegant code. While C# offers robust tooling and a mature ecosystem that benefits large-scale enterprise applications, it tends to be more verbose and, in my view, less conducive to exploring innovative design patterns. Ultimately, Scala\u2019s flexibility and succinct syntax align better with my programming style, making it my preferred choice.\nReverse: c#\n---------\nscala\n\nREASONING:\nI lean towards C# because its mature ecosystem, robust tooling, and seamless integration with the .NET framework make it a reliable choice for many application domains. Its strong support from Microsoft, combined with extensive documentation and community resources, simplifies both development and maintenance. While Scala offers elegant functional programming features on the JVM, its steeper learning curve and less cohesive ecosystem leave me favoring C# for everyday projects."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.3545928012288295
+        },
+        {
+          "item": "rust",
+          "score": -0.7525330736609281
+        },
+        {
+          "item": "javascript",
+          "score": -0.9866161182806248
+        },
+        {
+          "item": "c",
+          "score": -1.8917118502354853
+        },
+        {
+          "item": "c++",
+          "score": -1.9447402436268486
+        },
+        {
+          "item": "ruby",
+          "score": -1.4076210943079006
+        },
+        {
+          "item": "scala",
+          "score": -1.3040365353049674
+        },
+        {
+          "item": "erlang",
+          "score": -1.3545929953684348
+        },
+        {
+          "item": "elixir",
+          "score": -1.354592552162847
+        },
+        {
+          "item": "java",
+          "score": -1.7755979875042949
+        }
+      ],
+      "unsorted_items": [
+        "clojure",
+        "python",
+        "dart",
+        "golang",
+        "c#",
+        "php",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739692490.345088,
+      "comparison": {
+        "left": "rust",
+        "right": "kotlin",
+        "score": -20.0,
+        "explanation": "Forward: rust\n---------\nkotlin\n\nREASONING:\nI favor rust primarily for its robust emphasis on memory safety and performance, achieved through its innovative ownership model that enforces strict compile-time checks and prevents common runtime errors. This approach not only promotes reliable concurrent and systems programming but also makes it easier to write high-performance code safely. While kotlin offers modern syntax and excellent interoperability for JVM and Android development, rust\u2019s focus on low-level efficiency and resource control aligns better with my programming priorities.\nReverse: kotlin\n---------\nrust\n\nREASONING:\nKotlin offers a modern, expressive syntax and seamless interoperability with Java, making it a superb choice for rapid development in mobile and multi-platform environments. In contrast, Rust\u2019s strict compile-time guarantees, memory safety features, and performance optimizations make it ideal for systems programming and applications where reliability is critical. Considering these factors, I lean towards Rust for its robust safety and efficiency benefits that align well with building high-performance software."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.370218181696577
+        },
+        {
+          "item": "rust",
+          "score": -0.7681584713245264
+        },
+        {
+          "item": "javascript",
+          "score": -1.002241490738187
+        },
+        {
+          "item": "c",
+          "score": -1.9073372453611714
+        },
+        {
+          "item": "c++",
+          "score": -1.9603656535943865
+        },
+        {
+          "item": "c#",
+          "score": -1.4509408097974397
+        },
+        {
+          "item": "ruby",
+          "score": -1.4232464999768724
+        },
+        {
+          "item": "scala",
+          "score": -1.3196618982789259
+        },
+        {
+          "item": "erlang",
+          "score": -1.3702183793494123
+        },
+        {
+          "item": "elixir",
+          "score": -1.3702179606299563
+        },
+        {
+          "item": "java",
+          "score": -1.7912233809390958
+        }
+      ],
+      "unsorted_items": [
+        "clojure",
+        "python",
+        "dart",
+        "golang",
+        "php",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    }
+  ],
+  "final_matrix": [
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 70.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 22.5,
+        "details": {
+          "score": -27.5,
+          "explanation": "Forward: haskell\n---------\nc\n\nREASONING:\nI prefer haskell because its robust functional paradigm and strong static type system allow me to write clearer and more maintainable code. Its emphasis on immutability and pure functions minimizes side effects and makes reasoning about program behavior more straightforward. While C offers unmatched control and performance for low-level tasks, its imperative style and manual memory management make it less appealing for tackling complex, high-level abstractions.\nReverse: c\n---------\nhaskell\n\nREASONING:\nI appreciate Haskell\u2019s expressive, purely functional paradigm and robust type system that enable me to write concise, error-resistant code. Its emphasis on immutability and high-level abstractions offers a refreshing contrast to C\u2019s low-level, manual memory management, making it easier to reason about complex logic. While C remains indispensable for performance-critical and systems-level tasks, Haskell\u2019s modern design and elegance align better with my development style overall."
+        }
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 27.500000000000004,
+        "details": {
+          "score": -22.5,
+          "explanation": "Forward: Haskell\n---------\nJava\n\nREASONING:\nI prefer Haskell because its pure functional paradigm and strong static type system let me express complex ideas in a concise and elegant way. Its emphasis on immutability and high-level abstractions results in more robust and maintainable code compared to Java's more verbose object-oriented approach. Although Java shines in industry with its extensive libraries and widespread use, Haskell\u2019s conceptual clarity and intellectual appeal make it my language of choice.\nReverse: java\n---------\nhaskell\n\nREASONING:\nJava offers a vast ecosystem with mature libraries and a proven track record in enterprise software, making it ideal for many real-world applications. However, Haskell\u2019s pure functional paradigm and advanced type system provide elegant abstractions and a level of expressiveness that encourages more concise and correct code. Despite Java\u2019s practicality, I appreciate Haskell\u2019s emphasis on immutability and mathematical clarity, which pushes me to develop a deeper understanding of programming concepts."
+        }
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 19.999999999999996,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 30.0,
+        "details": {
+          "score": -20.0,
+          "explanation": "Forward: rust\n---------\nkotlin\n\nREASONING:\nI favor rust primarily for its robust emphasis on memory safety and performance, achieved through its innovative ownership model that enforces strict compile-time checks and prevents common runtime errors. This approach not only promotes reliable concurrent and systems programming but also makes it easier to write high-performance code safely. While kotlin offers modern syntax and excellent interoperability for JVM and Android development, rust\u2019s focus on low-level efficiency and resource control aligns better with my programming priorities.\nReverse: kotlin\n---------\nrust\n\nREASONING:\nKotlin offers a modern, expressive syntax and seamless interoperability with Java, making it a superb choice for rapid development in mobile and multi-platform environments. In contrast, Rust\u2019s strict compile-time guarantees, memory safety features, and performance optimizations make it ideal for systems programming and applications where reliability is critical. Considering these factors, I lean towards Rust for its robust safety and efficiency benefits that align well with building high-performance software."
+        }
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 30.0,
+        "details": {
+          "score": -20.0,
+          "explanation": "Forward: javascript\n---------\nhaskell\n\nREASONING:\nJavaScript\u2019s dynamic nature and vast ecosystem empower rapid web development and foster a creative, accessible coding environment. Its flexibility and ubiquity allow for quick feedback and iterative improvements, making it a pragmatic choice for diverse projects. Although Haskell\u2019s pure functional approach and robust type system are intellectually appealing, its steeper learning curve and niche community steer my preference toward JavaScript.\nReverse: haskell\n---------\njavascript\n\nREASONING:\nHaskell\u2019s elegant functional design and strong static type system make it a beautiful language for writing concise and mathematically robust code, but its steep learning curve and niche ecosystem often limit its practical adoption in everyday projects. JavaScript, on the other hand, powers the vast majority of web applications, offering remarkable flexibility, rapid development cycles, and a massive community that keeps evolving its ecosystem. While I respect Haskell\u2019s theoretical purity, JavaScript\u2019s real-world versatility and accessibility make it the language I prefer overall."
+        }
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 32.5,
+        "details": {
+          "score": -17.5,
+          "explanation": "Forward: javascript\n---------\nscala\n\nREASONING:\nI favor JavaScript because its ubiquity and dynamic nature create an ecosystem that enables rapid prototyping and immediate results, making it highly accessible for a wide range of projects. Scala, with its sophisticated functional programming features and robust type system, offers powerful advantages for complex applications but often comes with a steeper learning curve and a smaller community. Ultimately, the widespread use and versatility of JavaScript in modern web development swing the balance in its favor.\nReverse: scala\n---------\njavascript\n\nREASONING:\nI appreciate JavaScript for its versatility and omnipresence in both front-end and back-end web development, which makes it highly adaptable across a wide range of projects. Its dynamic nature combined with an enormous ecosystem of libraries and frameworks helps streamline rapid prototyping and innovation despite some inherent quirks. While Scala\u2019s robust static type system and functional programming features are undoubtedly powerful, JavaScript\u2019s accessibility and continual evolution resonate more with my everyday programming needs."
+        }
+      },
+      {
+        "weight": 30.000000000000004,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 77.5,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 77.5,
+        "details": {
+          "score": 27.5,
+          "explanation": "Forward: c\n---------\nelixir\n\nREASONING:\nElixir\u2019s high-level syntax and robust concurrency model make it highly appealing for developing modern, fault-tolerant applications. While C remains indispensable for system-level programming and performance-critical tasks due to its low-level control and efficiency, its manual memory management and steeper learning curve can make development more error-prone. Overall, the modern abstractions and productivity features of Elixir give it an edge in many contemporary development scenarios.\nReverse: elixir\n---------\nc\n\nREASONING:\nI appreciate elixir for its modern functional paradigm and fault-tolerant design, which makes it especially powerful for building scalable and concurrent systems. Its concise syntax and abstraction over complex concurrency patterns allow developers to write more maintainable and expressive code quickly. While C remains an essential language for low-level system programming and offers unmatched control over hardware, its steep learning curve and manual memory management can hinder productivity in modern application development contexts."
+        }
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 77.5,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 57.49999999999999,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 22.5,
+        "details": {
+          "score": -27.5,
+          "explanation": "Forward: ruby\n---------\nc++\n\nREASONING:\nI appreciate Ruby for its clean, expressive syntax that prioritizes developer happiness and rapid prototyping. Its focus on simplicity and readability makes it an excellent choice for crafting web applications and scripting tasks. Although C++ offers unmatched performance and control for systems-level work, I lean towards Ruby for everyday development due to its ease-of-use and elegant design.\nReverse: c++\n---------\nruby\n\nREASONING:\nI lean toward Ruby because its elegant and expressive syntax makes rapid development both enjoyable and more accessible, in contrast to C++'s verbose and complex structure. Ruby's dynamic nature minimizes the overhead of low-level memory management, letting me focus on creativity rather than intricate technical details. Additionally, Ruby's vibrant community and emphasis on developer happiness provide a supportive ecosystem that enhances the overall programming experience."
+        }
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 30.000000000000004,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 67.5,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 42.5,
+        "details": {
+          "score": -7.5,
+          "explanation": "Forward: scala\n---------\nc#\n\nREASONING:\nI lean toward Scala because its seamless blend of functional and object-oriented paradigms encourages writing concise, expressive, and elegant code. While C# offers robust tooling and a mature ecosystem that benefits large-scale enterprise applications, it tends to be more verbose and, in my view, less conducive to exploring innovative design patterns. Ultimately, Scala\u2019s flexibility and succinct syntax align better with my programming style, making it my preferred choice.\nReverse: c#\n---------\nscala\n\nREASONING:\nI lean towards C# because its mature ecosystem, robust tooling, and seamless integration with the .NET framework make it a reliable choice for many application domains. Its strong support from Microsoft, combined with extensive documentation and community resources, simplifies both development and maintenance. While Scala offers elegant functional programming features on the JVM, its steeper learning curve and less cohesive ecosystem leave me favoring C# for everyday projects."
+        }
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 80.0,
+        "details": {
+          "score": 30.0,
+          "explanation": "Forward: erlang\n---------\nrust\n\nREASONING:\nErlang is excellent for building fault-tolerant, distributed systems due to its lightweight process model and proven reliability over decades, but its niche focus doesn't cater to every programming challenge. Rust, on the other hand, combines low-level performance with strong memory safety and modern tooling, which makes it suitable for a broader set of applications ranging from systems programming to web services. Considering the active community and rapid evolution of the language, Rust\u2019s versatility and robust ecosystem tip the scales in its favor.\nReverse: rust\n---------\nerlang\n\nREASONING:\nI favor rust for its modern design that combines strong performance with uncompromising memory safety, making it versatile for both systems-level and application programming. While erlang shines with its built-in concurrency and fault-tolerant features, its ecosystem is more niche and geared primarily toward specific domains like telecom and distributed systems. Overall, rust\u2019s comprehensive tooling and vibrant developer community make it my preferred choice despite erlang\u2019s undeniable strengths in reliability for concurrent applications."
+        }
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 70.0,
+        "details": {
+          "score": 20.0,
+          "explanation": "Forward: erlang\n---------\njavascript\n\nREASONING:\nI prefer JavaScript because its versatility in both front-end and back-end development creates a unified ecosystem that's hard to beat. Its immense community support and ever-evolving library landscape allow for rapid prototyping and adaptability across diverse projects. While Erlang's strengths lie in distributed and fault-tolerant systems, JavaScript\u2019s broader applicability and accessibility make it my language of choice.\nReverse: javascript\n---------\nerlang\n\nREASONING:\nI lean towards JavaScript because its versatility in both front-end and back-end development, along with its vast ecosystem, makes it an indispensable tool for modern web applications. Its dynamic community continuously drives innovation through numerous frameworks and libraries, which in turn simplifies rapid prototyping and iterative development. While Erlang\u2019s strong suit is its ability to manage concurrency and build fault-tolerant systems, these advantages are more specialized, and for everyday coding, JavaScript\u2019s broader appeal wins out for me."
+        }
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 22.499999999999996,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 72.5,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 70.0,
+        "details": {
+          "score": 20.0,
+          "explanation": "Forward: java\n---------\nruby\n\nREASONING:\nI lean towards Ruby because its elegant, expressive syntax makes prototyping quick and coding enjoyable. The language's dynamic nature encourages creativity and readability, allowing developers to write concise, intuitive code that feels almost like natural language. While Java\u2019s robust performance and vast ecosystem are ideal for large-scale, enterprise applications, Ruby\u2019s focus on simplicity and developer happiness resonates more with my personal style.\nReverse: ruby\n---------\njava\n\nREASONING:\nI appreciate Ruby for its concise syntax and elegant expressiveness, which encourages creativity and rapid development without cumbersome boilerplate. While Java\u2019s robust and strongly typed ecosystem offers reliability and scalability in enterprise environments, its verbosity can sometimes hinder quick iterations and ease of use. Ultimately, the delightful simplicity and developer-focused design of Ruby make it my preferred language despite Java\u2019s proven strength in large-scale applications."
+        }
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 70.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ],
+    [
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      },
+      {
+        "weight": 0.0,
+        "details": null
+      }
+    ]
+  ]
+}

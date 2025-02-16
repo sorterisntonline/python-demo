@@ -183,7 +183,25 @@
                                 y: { beginAtZero: true }
                             },
                             plugins: {
-                                legend: { position: 'right' }
+                                legend: {
+                                    position: 'right',
+                                    labels: {
+                                        sort: (a, b) => {
+                                            // Get current rankings
+                                            const currentHistory = data.history[currentStep];
+                                            if (!currentHistory) return 0;
+                                            
+                                            // Find scores for the items
+                                            const rankingA = currentHistory.current_rankings.find(r => r.item === a.text);
+                                            const rankingB = currentHistory.current_rankings.find(r => r.item === b.text);
+                                            const scoreA = rankingA ? rankingA.score : 0;
+                                            const scoreB = rankingB ? rankingB.score : 0;
+                                            
+                                            // Sort in descending order
+                                            return scoreB - scoreA;
+                                        }
+                                    }
+                                }
                             }
                         }
                     });
