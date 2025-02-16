@@ -3,6 +3,8 @@
 <head>
     <title>Ranking Replay</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
     <style>
         .container {
             display: flex;
@@ -29,10 +31,32 @@
             padding: 10px;
             border-bottom: 1px solid #eee;
         }
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+        }
+        .controls input[type="range"] {
+            flex: 1;
+        }
+        #playPauseBtn {
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
     <div class="container">
+        <div class="controls">
+            <button id="playPauseBtn">⏵</button>
+            <input type="range" id="speedSlider" min="0.25" max="4" step="0.25" value="1">
+            <span id="speedLabel">1x</span>
+            <input type="range" id="timeSlider" min="0" value="0">
+            <span id="stepLabel">0 / 0</span>
+        </div>
         <div class="chart-container">
             <canvas id="rankingChart"></canvas>
         </div>
@@ -77,12 +101,55 @@
                     animation: false,
                     scales: {
                         y: {
-                            beginAtZero: true
+                            beginAtZero: true,
+                            zoom: {
+                                wheel: {
+                                    enabled: true
+                                },
+                                pinch: {
+                                    enabled: true
+                                },
+                                mode: 'y'
+                            },
+                            pan: {
+                                enabled: true,
+                                mode: 'y'
+                            }
+                        },
+                        x: {
+                            zoom: {
+                                wheel: {
+                                    enabled: true
+                                },
+                                pinch: {
+                                    enabled: true
+                                },
+                                mode: 'y'
+                            },
+                            pan: {
+                                enabled: true,
+                                mode: 'y'
+                            }
                         }
                     },
                     plugins: {
                         legend: {
                             position: 'right'
+                        },
+                        zoom: {
+                            zoom: {
+                                wheel: {
+                                    enabled: true
+                                },
+                                pinch: {
+                                    enabled: true
+                                },
+                                mode: 'y'
+                            },
+                            pan: {
+                                enabled: true,
+                                mode: 'y'
+                            }
                         }
                     }
                 }
@@ -90,24 +157,62 @@
 
             let currentStep = 0;
             
-            function updateDisplay() {
-                if (currentStep >= data.history.length) return;
+            let isPlaying = true;
+            let playbackSpeed = 1;
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const speedSlider = document.getElementById('speedSlider');
+            const timeSlider = document.getElementById('timeSlider');
+            const speedLabel = document.getElementById('speedLabel');
+            const stepLabel = document.getElementById('stepLabel');
+
+            // Set max value for time slider
+            timeSlider.max = data.history.length - 1;
+            stepLabel.textContent = `0 / ${data.history.length - 1}`;
+
+            playPauseBtn.addEventListener('click', () => {
+                isPlaying = !isPlaying;
+                playPauseBtn.textContent = isPlaying ? '⏸' : '⏵';
+                if (isPlaying && currentStep < data.history.length) {
+                    updateDisplay();
+                }
+            });
+
+            speedSlider.addEventListener('input', (e) => {
+                playbackSpeed = parseFloat(e.target.value);
+                speedLabel.textContent = `${playbackSpeed}x`;
+            });
+
+            timeSlider.addEventListener('input', (e) => {
+                const newStep = parseInt(e.target.value);
+                // Clear existing display
+                document.getElementById('rankings-list').innerHTML = '';
+                document.getElementById('unsorted-list').innerHTML = '';
+                document.getElementById('history-list').innerHTML = '';
+                chartData.labels = [];
+                chartData.datasets.forEach(dataset => dataset.data = []);
                 
-                const step = data.history[currentStep];
-                
-                // Update rankings
+                // Replay up to new step
+                currentStep = 0;
+                while (currentStep <= newStep) {
+                    const step = data.history[currentStep];
+                    updateDisplayStep(step);
+                    currentStep++;
+                }
+                chart.update();
+            });
+
+            function updateDisplayStep(step) {
+                // Move display logic here
                 const rankingsHtml = step.current_rankings
                     .map((r, i) => `${i+1}. ${r.item} (${r.score.toFixed(4)})`)
                     .join('<br>');
                 document.getElementById('rankings-list').innerHTML = rankingsHtml;
                 
-                // Update unsorted
                 const unsortedHtml = step.unsorted_items
                     .map(item => `• ${item}`)
                     .join('<br>');
                 document.getElementById('unsorted-list').innerHTML = unsortedHtml;
                 
-                // Add comparison to history
                 const comp = step.comparison;
                 const historyDiv = document.createElement('div');
                 historyDiv.className = 'comparison';
@@ -118,17 +223,29 @@
                 `;
                 document.getElementById('history-list').prepend(historyDiv);
                 
-                // Update chart
                 chartData.labels.push(currentStep + 1);
                 data.items.forEach((item, i) => {
                     const ranking = step.current_rankings.find(r => r.item === item);
                     chartData.datasets[i].data.push(ranking ? ranking.score : null);
                 });
+            }
+
+            function updateDisplay() {
+                if (currentStep >= data.history.length || !isPlaying) return;
+                
+                const step = data.history[currentStep];
+                updateDisplayStep(step);
                 chart.update();
+                
+                timeSlider.value = currentStep;
+                stepLabel.textContent = `${currentStep} / ${data.history.length - 1}`;
                 
                 currentStep++;
                 if (currentStep < data.history.length) {
-                    setTimeout(updateDisplay, 1000);  // Update every second
+                    setTimeout(updateDisplay, 1000 / playbackSpeed);
+                } else {
+                    isPlaying = false;
+                    playPauseBtn.textContent = '⏵';
                 }
             }
             
