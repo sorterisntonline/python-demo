@@ -1,0 +1,4328 @@
+{
+  "criteria": "which programming language do you like more?",
+  "items": [
+    "haskell",
+    "clojure",
+    "rust",
+    "python",
+    "javascript",
+    "dart",
+    "golang",
+    "c",
+    "c++",
+    "c#",
+    "ruby",
+    "php",
+    "scala",
+    "erlang",
+    "elixir",
+    "java",
+    "kotlin",
+    "swift",
+    "typescript"
+  ],
+  "history": [
+    {
+      "timestamp": 1739685772.71473,
+      "comparison": {
+        "left": "c#",
+        "right": "php",
+        "score": -7.5,
+        "explanation": "Forward: C#\n---------\nPHP\n\nREASONING:\nI would choose C# due to its strong type system and extensive support for object-oriented programming, which makes it a powerful language for developing robust applications, especially in enterprise settings. The integration with the .NET framework allows for a wide range of tools and libraries, enhancing productivity for developers. While PHP is great for web development and offers flexibility, C# provides better performance and scalability for larger projects, making it more appealing for long-term development.\nReverse: PHP  \n---------  \nC#  \n\nREASONING:  \nI lean toward C# because of its robust type system and strong support for modern programming paradigms, making it great for building scalable applications. The integration with the .NET framework provides a wealth of libraries and tools that enhance productivity and performance, particularly for enterprise-level applications. While PHP is convenient for web development, C# offers a more versatile and powerful programming environment for a broader range of applications."
+      },
+      "current_rankings": [],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "python",
+        "javascript",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "c#",
+        "ruby",
+        "php",
+        "scala",
+        "erlang",
+        "elixir",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685777.9340658,
+      "comparison": {
+        "left": "php",
+        "right": "javascript",
+        "score": 5.0,
+        "explanation": "Forward: PHP  \n---------  \nJavaScript  \n\nREASONING:  \nI lean towards JavaScript for its versatility and ubiquity in web development, acting as the backbone for both front-end and back-end applications through frameworks like Node.js. The language's ability to create dynamic, interactive user interfaces makes it indispensable, especially with the rise of single-page applications and modern web design. While PHP is powerful and has a strong foundation in server-side scripting, JavaScript's continuous evolution and broader community support greatly influence my preference.\nReverse: JavaScript  \n---------  \nPHP  \n\nREASONING:  \nI lean towards JavaScript because of its versatility and widespread application in both front-end and back-end development, especially with the rise of frameworks like Node.js. The ability to create interactive and dynamic web applications makes it an essential skill for modern developers, and its popularity ensures a vibrant community for support and resources. While PHP has its strengths, particularly in web development and server-side scripting, JavaScript's adaptability and growing ecosystem give it a significant edge in today's tech landscape."
+      },
+      "current_rankings": [
+        {
+          "item": "c#",
+          "score": -1.223649384175832
+        },
+        {
+          "item": "php",
+          "score": -1.3549282400501763
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "python",
+        "javascript",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "ruby",
+        "scala",
+        "erlang",
+        "elixir",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685781.988534,
+      "comparison": {
+        "left": "php",
+        "right": "elixir",
+        "score": 40.0,
+        "explanation": "Forward: PHP  \n---------  \nElixir  \n\nREASONING:  \nI find Elixir more appealing due to its modern syntax and design principles, especially its emphasis on functional programming and concurrency, which are critical for building scalable applications. The actor model of concurrency in Elixir, powered by the BEAM virtual machine, allows for fault-tolerant systems that handle many processes simultaneously, making it a great fit for today's web applications. While PHP has been a staple in web development for many years and has a large ecosystem, Elixir's innovative approach to building robust systems excites me more.\nReverse: Elixir\n---------\nPHP\n\nREASONING:\nI would prefer Elixir because it is built on the Erlang VM, which enables scalable and fault-tolerant applications, making it ideal for real-time systems. Its functional programming paradigm promotes code simplicity and maintainability, which can lead to fewer bugs and a more elegant design. While PHP has been a solid choice for web development, its synchronous nature and historical baggage can make it less appealing for modern applications focused on performance and concurrency."
+      },
+      "current_rankings": [
+        {
+          "item": "javascript",
+          "score": -1.6890567832635168
+        },
+        {
+          "item": "c#",
+          "score": -1.6449280243842066
+        },
+        {
+          "item": "php",
+          "score": -1.7762071098176577
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "python",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "ruby",
+        "scala",
+        "erlang",
+        "elixir",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685786.167698,
+      "comparison": {
+        "left": "c#",
+        "right": "python",
+        "score": 10.0,
+        "explanation": "Forward: C#  \n---------  \nPython  \n\nREASONING:  \nI prefer Python because of its simplicity and readability, which makes it an excellent choice for beginners and for rapid development. Its extensive libraries and frameworks facilitate a wide range of applications, from web development to data analysis and artificial intelligence. While C# has its own strengths, particularly in game development and enterprise applications, Python's versatility and vibrant community provide an edge for many programming tasks.\nReverse: Python  \n---------  \nC#  \n\nREASONING:  \nI prefer Python for its simplicity and readability, which makes it an excellent choice for beginners and facilitates rapid development. Additionally, its extensive libraries and community support empower developers to accomplish a wide range of tasks, from data analysis to web development, with ease. While C# offers strong performance and is great for building robust applications within the Microsoft ecosystem, the versatility and user-friendly nature of Python make it a more appealing option overall."
+      },
+      "current_rankings": [
+        {
+          "item": "javascript",
+          "score": -1.6571222897877451
+        },
+        {
+          "item": "c#",
+          "score": -1.6129931968485334
+        },
+        {
+          "item": "php",
+          "score": -1.7442724814224662
+        },
+        {
+          "item": "elixir",
+          "score": -0.7900302238784133
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "python",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "ruby",
+        "scala",
+        "erlang",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685791.3249002,
+      "comparison": {
+        "left": "c#",
+        "right": "erlang",
+        "score": -5.0,
+        "explanation": "Forward: C#\n---------\nErlang\n\nREASONING:\nI prefer C# due to its versatility and robust ecosystem, particularly in game development and enterprise applications, making it an ideal choice for a wide range of projects. Its strong typing, extensive libraries, and integration with the .NET framework provide developers with powerful tools to create high-performance applications, which is very appealing. While Erlang is excellent for concurrent and distributed systems, its niche usage can limit its accessibility and demand compared to the broader applications of C#.\nReverse: Erlang\n---------\nC#\n\nREASONING:\nI prefer C# for its versatility and the extensive ecosystem that supports application development across various platforms, including web, mobile, and desktop. The language's modern features, such as LINQ and async/await, allow for more efficient and readable code, making it appealing for developers looking to build robust applications. While Erlang excels in concurrent programming and fault tolerance, C#'s broader applicability and community support make it a more practical choice for many software development scenarios."
+      },
+      "current_rankings": [
+        {
+          "item": "python",
+          "score": -1.3894500960630916
+        },
+        {
+          "item": "javascript",
+          "score": -1.609670562554239
+        },
+        {
+          "item": "c#",
+          "score": -1.565541478551625
+        },
+        {
+          "item": "php",
+          "score": -1.6968207404189022
+        },
+        {
+          "item": "elixir",
+          "score": -0.742578454957653
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "ruby",
+        "scala",
+        "erlang",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685798.612541,
+      "comparison": {
+        "left": "erlang",
+        "right": "golang",
+        "score": 25.0,
+        "explanation": "Forward: Erlang  \n---------  \nGolang  \n\nREASONING:  \nI lean towards Golang, primarily due to its simplicity and efficiency when building concurrent applications, which is essential in modern software development. Its robust tooling and strong standard library make it highly accessible for developers, promoting quicker development cycles and easier maintenance. While Erlang's strengths in fault tolerance and distributed systems are commendable, Golang's growing popularity and versatility in various applications resonate more with current industry needs.\nReverse: Golang\n---------\nErlang\n\nREASONING:\nI prefer Golang due to its simplicity and efficiency, which makes it incredibly appealing for developing scalable web services. Its strong type system and built-in support for concurrent programming simplify complex tasks, allowing developers to write clean and maintainable code. While Erlang offers robustness and excellent support for distributed systems, Golang's modern syntax and performance advantages make it a more attractive choice for a broader range of applications."
+      },
+      "current_rankings": [
+        {
+          "item": "python",
+          "score": -1.4057782721150316
+        },
+        {
+          "item": "javascript",
+          "score": -1.6259987157593951
+        },
+        {
+          "item": "c#",
+          "score": -1.5818695725008998
+        },
+        {
+          "item": "php",
+          "score": -1.713148868856754
+        },
+        {
+          "item": "erlang",
+          "score": -1.6690194740499933
+        },
+        {
+          "item": "elixir",
+          "score": -0.7589065796635049
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "dart",
+        "golang",
+        "c",
+        "c++",
+        "ruby",
+        "scala",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685803.960306,
+      "comparison": {
+        "left": "erlang",
+        "right": "c++",
+        "score": 7.5,
+        "explanation": "Forward: Erlang\n---------\nC++\n\nREASONING:\nI prefer C++ due to its versatility and widespread use in various domains, including systems programming, game development, and high-performance applications. While Erlang excels in concurrent programming and fault tolerance, its niche applications in telecommunications and distributed systems limit its appeal to a wider audience. The performance and extensive libraries available for C++ give it a significant edge for many developers looking to build complex and efficient software solutions.\nReverse: C++\n---------\nErlang\n\nREASONING:\nI prefer C++ for its versatility and performance, as it allows for both low-level memory manipulation and high-level abstraction, making it suitable for systems programming, game development, and more. The extensive ecosystem of libraries and tools available for C++ enhances its usability, and its widespread use in the industry ensures that skills in this language are highly valued. While I appreciate Erlang's strengths in concurrency and fault tolerance, its niche use cases and relatively steep learning curve make it less appealing for general programming tasks compared to C++'s broader capabilities."
+      },
+      "current_rankings": [
+        {
+          "item": "python",
+          "score": -1.3806826802682381
+        },
+        {
+          "item": "javascript",
+          "score": -1.6009030870937866
+        },
+        {
+          "item": "golang",
+          "score": -1.1668024834271398
+        },
+        {
+          "item": "c#",
+          "score": -1.55677396646302
+        },
+        {
+          "item": "php",
+          "score": -1.6880532387648397
+        },
+        {
+          "item": "erlang",
+          "score": -1.6439238615013172
+        },
+        {
+          "item": "elixir",
+          "score": -0.7338109325291081
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "dart",
+        "c",
+        "c++",
+        "ruby",
+        "scala",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685808.264116,
+      "comparison": {
+        "left": "erlang",
+        "right": "kotlin",
+        "score": 7.5,
+        "explanation": "Forward: Erlang  \n---------  \nKotlin  \n\nREASONING: I lean towards Kotlin, as it offers modern, concise syntax that enhances developer productivity and is fully interoperable with Java, making it a versatile choice for Android development. The strong emphasis on safety features like nullability and type inference promotes fewer runtime errors, which can vastly improve software reliability. While Erlang is exceptional for concurrent systems and fault tolerance, its niche application limits its appeal compared to Kotlin's broad usage in various programming scenarios.\nReverse: Kotlin  \n---------  \nErlang  \n\nREASONING:  \nI prefer Kotlin due to its modern syntax and strong interoperability with Java, making it a versatile choice for Android development and backend applications. The focus on safety features, such as nullability and concise code, enhances developer productivity and reduces runtime errors. While Erlang excels in concurrent programming and fault-tolerance, its niche use cases may not appeal to all developers as much as Kotlin's broader applicability."
+      },
+      "current_rankings": [
+        {
+          "item": "python",
+          "score": -1.3601091781226033
+        },
+        {
+          "item": "javascript",
+          "score": -1.5803296467297827
+        },
+        {
+          "item": "golang",
+          "score": -1.146228911667914
+        },
+        {
+          "item": "c++",
+          "score": -1.4920713082881658
+        },
+        {
+          "item": "c#",
+          "score": -1.5362004596170657
+        },
+        {
+          "item": "php",
+          "score": -1.6674797921086721
+        },
+        {
+          "item": "erlang",
+          "score": -1.6233502881644621
+        },
+        {
+          "item": "elixir",
+          "score": -0.7132375175404729
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "dart",
+        "c",
+        "ruby",
+        "scala",
+        "java",
+        "kotlin",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685813.5094578,
+      "comparison": {
+        "left": "c++",
+        "right": "c",
+        "score": -2.5,
+        "explanation": "Forward: C++  \n---------  \nC  \n\nREASONING:  \nI prefer C++ because it combines the efficiency of C with advanced features like object-oriented programming, which allows for more organized and reusable code. This makes C++ not only powerful for system-level programming but also versatile for application development in various domains. While I appreciate C\u2019s simplicity and performance, C++'s richness in features better supports modern software development practices and complex projects.\nReverse: C  \n---------  \nC++  \n\nREASONING:  \nI prefer C++ for its versatility and the object-oriented programming paradigm which allows for better organization of code through classes and objects, promoting reusable and maintainable code. Additionally, C++ offers a rich set of features including templates and the Standard Template Library, enabling developers to write efficient and high-performance applications. While C has its strengths in simplicity and low-level memory manipulation, the advanced capabilities of C++ cater more effectively to modern software development needs."
+      },
+      "current_rankings": [
+        {
+          "item": "python",
+          "score": -1.3402774476429846
+        },
+        {
+          "item": "javascript",
+          "score": -1.5604978907236318
+        },
+        {
+          "item": "golang",
+          "score": -1.1263971950631237
+        },
+        {
+          "item": "c++",
+          "score": -1.4722395144403144
+        },
+        {
+          "item": "c#",
+          "score": -1.516368720509211
+        },
+        {
+          "item": "php",
+          "score": -1.6476480355308292
+        },
+        {
+          "item": "erlang",
+          "score": -1.6035185474396745
+        },
+        {
+          "item": "elixir",
+          "score": -0.6934057490448011
+        },
+        {
+          "item": "kotlin",
+          "score": -1.472239579959319
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "dart",
+        "c",
+        "ruby",
+        "scala",
+        "java",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685819.7240388,
+      "comparison": {
+        "left": "php",
+        "right": "dart",
+        "score": 7.5,
+        "explanation": "Forward: PHP  \n---------  \nDart  \n\nREASONING:  \nI lean towards Dart because of its modern design and strong support for building cross-platform applications, particularly with frameworks like Flutter. Dart's features, such as strong typing and asynchronous programming, align well with contemporary development practices, providing a productive environment for developers. While PHP has a long-standing presence in web development, its ongoing issues with security and outdated features make it less appealing in comparison to Dart's more streamlined and versatile capabilities.\nReverse: Dart  \n---------  \nPHP  \n\nREASONING:  \nI would favor Dart due to its modern features, such as strong typing and enhanced performance, particularly in mobile and web app development through Flutter. Dart's focus on asynchronous programming and ease of use aligns well with current development trends, making it a favorite for developers looking to build efficient user interfaces. While PHP has been a staple for web development, its age and some inherent limitations in handling modern programming paradigms put it at a disadvantage compared to Dart's versatility and contemporary appeal."
+      },
+      "current_rankings": [
+        {
+          "item": "python",
+          "score": -1.32331328868844
+        },
+        {
+          "item": "javascript",
+          "score": -1.5435337413487058
+        },
+        {
+          "item": "golang",
+          "score": -1.1094330300224005
+        },
+        {
+          "item": "c",
+          "score": -1.4987409897945243
+        },
+        {
+          "item": "c++",
+          "score": -1.4552753493223678
+        },
+        {
+          "item": "c#",
+          "score": -1.4994045629855788
+        },
+        {
+          "item": "php",
+          "score": -1.630683887483642
+        },
+        {
+          "item": "erlang",
+          "score": -1.586554384040075
+        },
+        {
+          "item": "elixir",
+          "score": -0.6764415882939834
+        },
+        {
+          "item": "kotlin",
+          "score": -1.455275415555494
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "dart",
+        "ruby",
+        "scala",
+        "java",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685824.1328242,
+      "comparison": {
+        "left": "erlang",
+        "right": "scala",
+        "score": 7.5,
+        "explanation": "Forward: Erlang\n---------\nScala\n\nREASONING:\nI lean towards Scala because of its powerful combination of object-oriented and functional programming paradigms, allowing for a more versatile and expressive coding experience. Additionally, Scala's seamless interoperability with Java and its strong type system make it particularly appealing for building complex applications in a more manageable way. While Erlang excels in concurrent processing and fault tolerance, its niche use cases make Scala's broader applicability more attractive overall.\nReverse: Scala\n---------\nErlang\n\nREASONING:\nI prefer Scala for its statically typed nature and the ability to seamlessly integrate with Java, which allows for powerful and efficient programming in both functional and object-oriented paradigms. The elegant syntax and strong type inference in Scala enhance developer productivity and code maintainability. While Erlang excels in concurrent programming and fault tolerance, Scala's versatility and integration capabilities give it an edge for a broader range of applications."
+      },
+      "current_rankings": [
+        {
+          "item": "python",
+          "score": -1.3110542303940345
+        },
+        {
+          "item": "javascript",
+          "score": -1.531274739848123
+        },
+        {
+          "item": "dart",
+          "score": -1.4871460031740489
+        },
+        {
+          "item": "golang",
+          "score": -1.0971739103615163
+        },
+        {
+          "item": "c",
+          "score": -1.4864818710838457
+        },
+        {
+          "item": "c++",
+          "score": -1.4430162303177927
+        },
+        {
+          "item": "c#",
+          "score": -1.4871455016941992
+        },
+        {
+          "item": "php",
+          "score": -1.618424880974271
+        },
+        {
+          "item": "erlang",
+          "score": -1.5742952647074304
+        },
+        {
+          "item": "elixir",
+          "score": -0.664182607954367
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4430162957277606
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "ruby",
+        "scala",
+        "java",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685828.505801,
+      "comparison": {
+        "left": "c#",
+        "right": "java",
+        "score": -20.0,
+        "explanation": "Forward: C#\n---------\nJava\n\nREASONING:\nI lean towards C# for its seamless integration with the Microsoft ecosystem, which makes it an excellent choice for developing Windows applications and games using Unity. Additionally, C#'s modern syntax and features, such as properties and events, often provide a more developer-friendly experience compared to Java's more verbose style. While Java's platform independence and strong community support are commendable, the versatility and elegance of C# in a variety of contexts give it an edge for me.\nReverse: Java  \n---------  \nC#  \n\nREASONING: I lean towards C# due to its modern features and strong integration with the .NET framework, which simplifies the development of applications on Windows platforms. The ability to utilize advanced programming paradigms, such as asynchronous programming and language interoperability, makes it a compelling choice for today\u2019s software development. While Java's cross-platform capabilities and extensive community support are impressive, C# offers a more streamlined and innovative experience for developers, especially in enterprise settings."
+      },
+      "current_rankings": [
+        {
+          "item": "python",
+          "score": -1.285786766913724
+        },
+        {
+          "item": "javascript",
+          "score": -1.5060072488354312
+        },
+        {
+          "item": "dart",
+          "score": -1.4618785120414013
+        },
+        {
+          "item": "golang",
+          "score": -1.0719064786952348
+        },
+        {
+          "item": "c",
+          "score": -1.4612144440800054
+        },
+        {
+          "item": "c++",
+          "score": -1.4177487999397127
+        },
+        {
+          "item": "c#",
+          "score": -1.4618780374866667
+        },
+        {
+          "item": "php",
+          "score": -1.5931573918054969
+        },
+        {
+          "item": "scala",
+          "score": -1.4177488611802755
+        },
+        {
+          "item": "erlang",
+          "score": -1.549027826712221
+        },
+        {
+          "item": "elixir",
+          "score": -0.6389151060581966
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4177488611802758
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "ruby",
+        "java",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685833.447076,
+      "comparison": {
+        "left": "c",
+        "right": "ruby",
+        "score": -5.0,
+        "explanation": "Forward: C  \n---------  \nRuby  \n\nREASONING: I lean towards Ruby because of its emphasis on simplicity and productivity, allowing developers to write cleaner and more maintainable code. The rich ecosystem of libraries and the focus on developer happiness with frameworks like Ruby on Rails make it particularly appealing for web development. While C offers unparalleled performance and control over system resources, Ruby's elegant syntax and community support make it a more enjoyable and efficient language for many modern applications.\nReverse: Ruby  \n---------  \nC  \n\nREASONING: I prefer Ruby due to its elegant syntax that emphasizes simplicity and productivity, making it a joy to write and read. The rich ecosystem of libraries and the vibrant community around Ruby, particularly with frameworks like Ruby on Rails, enhances its appeal for web development. In contrast, while C is powerful and provides a deeper understanding of system-level programming, its complexity and lower-level nature can make development more cumbersome for many applications."
+      },
+      "current_rankings": [
+        {
+          "item": "python",
+          "score": -1.2711976419079898
+        },
+        {
+          "item": "javascript",
+          "score": -1.4914181016862633
+        },
+        {
+          "item": "dart",
+          "score": -1.4472893648634193
+        },
+        {
+          "item": "golang",
+          "score": -1.0573173664955455
+        },
+        {
+          "item": "c",
+          "score": -1.4466252324248843
+        },
+        {
+          "item": "c++",
+          "score": -1.4031596297830382
+        },
+        {
+          "item": "c#",
+          "score": -1.4472889070416868
+        },
+        {
+          "item": "php",
+          "score": -1.5785682448497973
+        },
+        {
+          "item": "scala",
+          "score": -1.4031597413547046
+        },
+        {
+          "item": "erlang",
+          "score": -1.534438698327209
+        },
+        {
+          "item": "elixir",
+          "score": -0.6243259487944408
+        },
+        {
+          "item": "java",
+          "score": -1.8152656890084489
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4031597413547046
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "ruby",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685838.6605299,
+      "comparison": {
+        "left": "golang",
+        "right": "clojure",
+        "score": -7.5,
+        "explanation": "Forward: Golang  \n---------  \nClojure  \n\nREASONING: I lean towards Golang for its simplicity and efficiency in building concurrent applications, which is particularly advantageous in modern cloud-based services. Its strong typing and garbage collection provide a level of performance and reliability that is highly appreciated in large-scale systems. While Clojure's functional programming paradigms and emphasis on immutability are powerful, I find Golang's straightforward approach and strong community support more appealing for practical development.\nReverse: Clojure\n---------\nGolang\n\nREASONING:\nI lean towards Golang for its simplicity and efficiency in handling concurrent processes, making it particularly suited for modern cloud-based applications. Its strong typing and built-in garbage collection enhance performance and reduce the likelihood of runtime errors, which I find appealing for developing robust applications. Although Clojure offers powerful features with its functional programming paradigm and seamless integration with Java, I appreciate Golang's pragmatic approach to software development and its growing ecosystem in the software industry."
+      },
+      "current_rankings": [
+        {
+          "item": "python",
+          "score": -1.2778266775409861
+        },
+        {
+          "item": "javascript",
+          "score": -1.4980471420929964
+        },
+        {
+          "item": "dart",
+          "score": -1.453918405367622
+        },
+        {
+          "item": "golang",
+          "score": -1.0639463216552663
+        },
+        {
+          "item": "c",
+          "score": -1.453254288715234
+        },
+        {
+          "item": "c++",
+          "score": -1.4097886679208416
+        },
+        {
+          "item": "c#",
+          "score": -1.453917937139921
+        },
+        {
+          "item": "ruby",
+          "score": -1.5404044247834794
+        },
+        {
+          "item": "php",
+          "score": -1.585197283447134
+        },
+        {
+          "item": "scala",
+          "score": -1.4097887564991243
+        },
+        {
+          "item": "erlang",
+          "score": -1.5410677065386504
+        },
+        {
+          "item": "elixir",
+          "score": -0.6309549895384172
+        },
+        {
+          "item": "java",
+          "score": -1.8218947221358273
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4097887564991243
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "clojure",
+        "rust",
+        "swift",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685842.772563,
+      "comparison": {
+        "left": "elixir",
+        "right": "swift",
+        "score": 22.5,
+        "explanation": "Forward: Elixir  \n---------  \nSwift  \n\nREASONING: I lean towards Swift, as its clean syntax and strong type system make it an enjoyable language to work with for developing iOS applications. The interoperability with Objective-C and robust standard libraries significantly enhance productivity, allowing for rapid app development and innovation. While Elixir's concurrency model and functional programming paradigm are compelling, I find that Swift aligns better with my interests in mobile development and user interface design.\nReverse: Swift  \n-----  \nElixir  \n\nREASONING:  \nI prefer Swift because of its strong emphasis on safety and performance, making it well-suited for developing applications on Apple platforms with a modern syntax. The type system and interactive features, such as Playgrounds, enhance the learning experience for newcomers and add efficiency for experienced developers. Although Elixir excels in concurrent processing and fault tolerance, Swift's alignment with the rapidly growing ecosystem of mobile applications makes it more appealing to me."
+      },
+      "current_rankings": [
+        {
+          "item": "clojure",
+          "score": -1.4178868489748426
+        },
+        {
+          "item": "python",
+          "score": -1.500488577032472
+        },
+        {
+          "item": "javascript",
+          "score": -1.7207093403773899
+        },
+        {
+          "item": "dart",
+          "score": -1.67658060187166
+        },
+        {
+          "item": "golang",
+          "score": -1.2866079833925426
+        },
+        {
+          "item": "c",
+          "score": -1.6759159303424909
+        },
+        {
+          "item": "c++",
+          "score": -1.6324503385022318
+        },
+        {
+          "item": "c#",
+          "score": -1.6765798661552809
+        },
+        {
+          "item": "ruby",
+          "score": -1.7630660514687977
+        },
+        {
+          "item": "php",
+          "score": -1.8078595093728078
+        },
+        {
+          "item": "scala",
+          "score": -1.63245045796424
+        },
+        {
+          "item": "erlang",
+          "score": -1.7637294304811382
+        },
+        {
+          "item": "elixir",
+          "score": -0.8536174535305203
+        },
+        {
+          "item": "java",
+          "score": -2.044556634641162
+        },
+        {
+          "item": "kotlin",
+          "score": -1.63245045796424
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "swift",
+        "rust",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685846.726028,
+      "comparison": {
+        "left": "clojure",
+        "right": "rust",
+        "score": 10.0,
+        "explanation": "Forward: Clojure  \n---------  \nRust  \n\nREASONING:  \nI lean towards Rust due to its strong emphasis on memory safety and performance, which makes it an excellent choice for systems programming where efficiency is paramount. The ownership model in Rust provides powerful guarantees that help prevent common bugs, ultimately leading to more reliable code. While Clojure's functional programming style and seamless concurrency model are appealing, Rust\u2019s ability to combine low-level control with high-level abstractions makes it more compelling for a wide range of applications.\nReverse: Rust\n---------\nClojure\n\nREASONING:\nI prefer Rust, as I appreciate its focus on memory safety and concurrency without sacrificing performance, which greatly enhances reliability in system-level programming. The language's strict compile-time checks foster a deeper understanding of systems programming concepts and help prevent common bugs, making it a great choice for developers coming from various backgrounds. While Clojure\u2019s flexibility and use of functional programming are appealing, I find that Rust's practical applications in modern software development, especially in areas like web assembly and embedded systems, hold more relevance to current trends in technology."
+      },
+      "current_rankings": [
+        {
+          "item": "clojure",
+          "score": -1.4201499770104902
+        },
+        {
+          "item": "python",
+          "score": -1.5027518902753536
+        },
+        {
+          "item": "javascript",
+          "score": -1.7229726517823458
+        },
+        {
+          "item": "dart",
+          "score": -1.6788439134883377
+        },
+        {
+          "item": "golang",
+          "score": -1.28887117166795
+        },
+        {
+          "item": "c",
+          "score": -1.6781792737790269
+        },
+        {
+          "item": "c++",
+          "score": -1.6347136558054574
+        },
+        {
+          "item": "c#",
+          "score": -1.6788431691863268
+        },
+        {
+          "item": "ruby",
+          "score": -1.765329409033947
+        },
+        {
+          "item": "php",
+          "score": -1.810122817264081
+        },
+        {
+          "item": "scala",
+          "score": -1.6347137439397903
+        },
+        {
+          "item": "erlang",
+          "score": -1.7659927030396543
+        },
+        {
+          "item": "elixir",
+          "score": -0.8558807582827523
+        },
+        {
+          "item": "java",
+          "score": -2.046819943339636
+        },
+        {
+          "item": "kotlin",
+          "score": -1.6347137439397905
+        },
+        {
+          "item": "swift",
+          "score": -0.4348754913405586
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "rust",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685850.712831,
+      "comparison": {
+        "left": "ruby",
+        "right": "typescript",
+        "score": 7.5,
+        "explanation": "Forward: Ruby  \n---------  \nTypeScript  \n\nREASONING:  \nI lean towards TypeScript due to its strong typing system and the way it enhances the development process through better error detection and refactoring capabilities. This structured approach leads to more maintainable code, especially in larger projects, which can be crucial for scalability. While Ruby\u2019s elegant syntax and emphasis on developer happiness are appealing, the growing popularity of TypeScript in the JavaScript ecosystem and its support for modern web development trends is particularly compelling for many developers.\nReverse: TypeScript\n---------\nRuby\n\nREASONING:\nI prefer TypeScript due to its strong typing system, which enhances code reliability and maintainability, particularly for large applications. The ability to catch errors at compile-time rather than at runtime is a significant advantage, making it easier to scale projects over time. While Ruby is known for its simplicity and elegance, I find that TypeScript's integration with modern JavaScript ecosystems positions it better for contemporary web development needs."
+      },
+      "current_rankings": [
+        {
+          "item": "clojure",
+          "score": -1.4064556335482408
+        },
+        {
+          "item": "rust",
+          "score": -1.2303643193129739
+        },
+        {
+          "item": "python",
+          "score": -1.489057484428808
+        },
+        {
+          "item": "javascript",
+          "score": -1.7092782188164914
+        },
+        {
+          "item": "dart",
+          "score": -1.6651494805573728
+        },
+        {
+          "item": "golang",
+          "score": -1.2751768133848749
+        },
+        {
+          "item": "c",
+          "score": -1.6644847820325974
+        },
+        {
+          "item": "c++",
+          "score": -1.6210192112474158
+        },
+        {
+          "item": "c#",
+          "score": -1.665148759855974
+        },
+        {
+          "item": "ruby",
+          "score": -1.7516348603941059
+        },
+        {
+          "item": "php",
+          "score": -1.7964283837036032
+        },
+        {
+          "item": "scala",
+          "score": -1.6210193539207374
+        },
+        {
+          "item": "erlang",
+          "score": -1.7522983077155314
+        },
+        {
+          "item": "elixir",
+          "score": -0.8421863081787344
+        },
+        {
+          "item": "java",
+          "score": -2.0331255359544356
+        },
+        {
+          "item": "kotlin",
+          "score": -1.6210193539207374
+        },
+        {
+          "item": "swift",
+          "score": -0.4211810395131478
+        }
+      ],
+      "unsorted_items": [
+        "haskell",
+        "typescript"
+      ]
+    },
+    {
+      "timestamp": 1739685854.7201102,
+      "comparison": {
+        "left": "rust",
+        "right": "haskell",
+        "score": -10.0,
+        "explanation": "Forward: Rust\n---------\nHaskell\n\nREASONING:\nI appreciate Rust for its emphasis on performance and safety with a focus on memory management, which allows developers to build efficient systems without sacrificing reliability. Its thriving community and growing ecosystem make it an attractive choice for modern software development, particularly for applications that require concurrency and low-level control. While Haskell's expressive type system and functional programming paradigms are intellectually rewarding, I find Rust's practicality and ease of integration into existing codebases more compelling in real-world applications.\nReverse: Haskell\n---------\nRust\n\nREASONING:\nI find Rust to be more appealing due to its emphasis on memory safety and performance, enabling developers to write fast and reliable systems-level code without the fear of common bugs like null pointer dereferences or data races. While Haskell's strong type system and functional programming paradigm offer unique advantages for certain applications, its learning curve can deter new programmers. Rust's growing popularity and community support, alongside its ability to bridge the gap between high-level and low-level programming, make it a more versatile choice in the current tech landscape."
+      },
+      "current_rankings": [
+        {
+          "item": "clojure",
+          "score": -1.400593061479981
+        },
+        {
+          "item": "rust",
+          "score": -1.2245017163962364
+        },
+        {
+          "item": "python",
+          "score": -1.4831949880806152
+        },
+        {
+          "item": "javascript",
+          "score": -1.7034157105319927
+        },
+        {
+          "item": "dart",
+          "score": -1.6592869723452845
+        },
+        {
+          "item": "golang",
+          "score": -1.2693142700600373
+        },
+        {
+          "item": "c",
+          "score": -1.6586223335705288
+        },
+        {
+          "item": "c++",
+          "score": -1.61515674035632
+        },
+        {
+          "item": "c#",
+          "score": -1.6592862591552133
+        },
+        {
+          "item": "ruby",
+          "score": -1.7457724299056074
+        },
+        {
+          "item": "php",
+          "score": -1.7905658741923878
+        },
+        {
+          "item": "scala",
+          "score": -1.6151568566189054
+        },
+        {
+          "item": "erlang",
+          "score": -1.746435804227571
+        },
+        {
+          "item": "elixir",
+          "score": -0.8363237908481609
+        },
+        {
+          "item": "java",
+          "score": -2.027263037687942
+        },
+        {
+          "item": "kotlin",
+          "score": -1.6151568566189056
+        },
+        {
+          "item": "swift",
+          "score": -0.4153185213274867
+        },
+        {
+          "item": "typescript",
+          "score": -1.6144934709796022
+        }
+      ],
+      "unsorted_items": [
+        "haskell"
+      ]
+    },
+    {
+      "timestamp": 1739685859.56752,
+      "comparison": {
+        "left": "elixir",
+        "right": "rust",
+        "score": 10.0,
+        "explanation": "Forward: Elixir\n---------\nRust\n\nREASONING:\nI prefer Rust due to its strong focus on memory safety and performance without sacrificing developer experience, making it an excellent choice for systems programming. The language's ownership model and borrowing system provide compile-time guarantees that significantly reduce runtime errors, catering to developers who prioritize reliability. While Elixir's concurrent capabilities are commendable and reshape the way we handle processes, Rust's versatility across a broader range of applications gives it the edge for me in terms of overall utility and impact in software development.\nReverse: Rust  \n---------  \nElixir  \n\nREASONING:  \nI lean towards Rust due to its focus on memory safety and performance, providing developers with fine control over system resources without sacrificing safety. Its strong type system and ownership model help prevent common bugs, making it an excellent choice for systems-level programming and concurrency. While I appreciate Elixir's concurrent programming capabilities and the ease with which it can handle distributed systems, Rust's potential for creating efficient, high-performance applications ultimately tilts my preference."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1100186804579806
+        },
+        {
+          "item": "clojure",
+          "score": -1.1405685444288205
+        },
+        {
+          "item": "rust",
+          "score": -0.9339274038661143
+        },
+        {
+          "item": "python",
+          "score": -1.431907238118407
+        },
+        {
+          "item": "javascript",
+          "score": -1.808175336688538
+        },
+        {
+          "item": "dart",
+          "score": -1.7640465979615905
+        },
+        {
+          "item": "golang",
+          "score": -1.0436389988804275
+        },
+        {
+          "item": "c",
+          "score": -1.4984062187092606
+        },
+        {
+          "item": "c++",
+          "score": -1.4549407666966618
+        },
+        {
+          "item": "c#",
+          "score": -1.6079985165123194
+        },
+        {
+          "item": "ruby",
+          "score": -1.5855561906831845
+        },
+        {
+          "item": "php",
+          "score": -1.895325509471688
+        },
+        {
+          "item": "scala",
+          "score": -1.4549410694228175
+        },
+        {
+          "item": "erlang",
+          "score": -1.5862200085061307
+        },
+        {
+          "item": "elixir",
+          "score": -1.0814772235538297
+        },
+        {
+          "item": "java",
+          "score": -1.975975291334644
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4549410694228173
+        },
+        {
+          "item": "swift",
+          "score": -0.6604719589031023
+        },
+        {
+          "item": "typescript",
+          "score": -1.4542771586243324
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685864.57058,
+      "comparison": {
+        "left": "swift",
+        "right": "rust",
+        "score": -2.5,
+        "explanation": "Forward: Swift  \n---------  \nRust  \n\nREASONING: I prefer Swift due to its clear syntax and focus on developer productivity, particularly for building apps in the Apple ecosystem. The language\u2019s strong integration with Xcode and rich set of libraries make it an appealing choice for both beginners and experienced developers. While I recognize Rust\u2019s robust memory safety and performance, its steeper learning curve can make it less accessible for some developers.\nReverse: Rust  \n---------  \nSwift  \n\nREASONING: I prefer Rust due to its focus on memory safety and performance, which are crucial for system-level programming. The language's ownership model significantly reduces the chances of null pointer dereferences and data races, making it an appealing choice for developers who value reliability in concurrent applications. Although Swift excels in ease of use and is well-suited for app development on Apple platforms, the robustness of Rust in systems programming gives it a distinct advantage for more performance-critical applications."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.063614713605189
+        },
+        {
+          "item": "clojure",
+          "score": -1.096455000517759
+        },
+        {
+          "item": "rust",
+          "score": -0.8875234341353414
+        },
+        {
+          "item": "python",
+          "score": -1.4091744920215536
+        },
+        {
+          "item": "javascript",
+          "score": -1.8110101326534678
+        },
+        {
+          "item": "dart",
+          "score": -1.7668813939798353
+        },
+        {
+          "item": "golang",
+          "score": -1.0023169639055376
+        },
+        {
+          "item": "c",
+          "score": -1.4631168135329897
+        },
+        {
+          "item": "c++",
+          "score": -1.4196513564664512
+        },
+        {
+          "item": "c#",
+          "score": -1.5852657660662874
+        },
+        {
+          "item": "ruby",
+          "score": -1.5502667885357584
+        },
+        {
+          "item": "php",
+          "score": -1.8981603046555595
+        },
+        {
+          "item": "scala",
+          "score": -1.4196516550938367
+        },
+        {
+          "item": "erlang",
+          "score": -1.5509305885567062
+        },
+        {
+          "item": "elixir",
+          "score": -1.11895452134698
+        },
+        {
+          "item": "java",
+          "score": -1.9532425432737033
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4196516550938367
+        },
+        {
+          "item": "swift",
+          "score": -0.7846292995889306
+        },
+        {
+          "item": "typescript",
+          "score": -1.4189877578781567
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685868.6068559,
+      "comparison": {
+        "left": "rust",
+        "right": "golang",
+        "score": -7.5,
+        "explanation": "Forward: Rust  \n---------  \nGolang  \n\nREASONING:  \nI prefer Rust for its strong emphasis on safety and concurrency without sacrificing performance, making it an excellent choice for systems programming. Its ownership model ensures memory safety and prevents data races, which is particularly appealing in developing robust applications. While Go is renowned for its simplicity and ease of use in building web services, I find Rust's capabilities for fine-grained control and reliability make it a more compelling language for various complex applications.\nReverse: Golang\n---------\nRust\n\nREASONING:\nI find Rust more appealing due to its emphasis on memory safety and concurrency without sacrificing performance, which can lead to more reliable software applications. The thorough error handling and the ownership model help prevent common programming pitfalls, resulting in cleaner and more maintainable code. While Golang offers great simplicity and speed for building web services, Rust's powerful features and community support for system-level programming make it a more compelling choice for diverse types of projects."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.0585717543769817
+        },
+        {
+          "item": "clojure",
+          "score": -1.0963920030025176
+        },
+        {
+          "item": "rust",
+          "score": -0.88248047714772
+        },
+        {
+          "item": "python",
+          "score": -1.4129751672404078
+        },
+        {
+          "item": "javascript",
+          "score": -1.811474530302396
+        },
+        {
+          "item": "dart",
+          "score": -1.767345791840955
+        },
+        {
+          "item": "golang",
+          "score": -1.0084379873266816
+        },
+        {
+          "item": "c",
+          "score": -1.4684942724154288
+        },
+        {
+          "item": "c++",
+          "score": -1.4250288440815526
+        },
+        {
+          "item": "c#",
+          "score": -1.5890664347429442
+        },
+        {
+          "item": "ruby",
+          "score": -1.555644221062186
+        },
+        {
+          "item": "php",
+          "score": -1.8986246991825644
+        },
+        {
+          "item": "scala",
+          "score": -1.425029182573231
+        },
+        {
+          "item": "erlang",
+          "score": -1.556308110081625
+        },
+        {
+          "item": "elixir",
+          "score": -1.1146185902295496
+        },
+        {
+          "item": "java",
+          "score": -1.9570432155042956
+        },
+        {
+          "item": "kotlin",
+          "score": -1.425029182573231
+        },
+        {
+          "item": "swift",
+          "score": -0.7799027082719497
+        },
+        {
+          "item": "typescript",
+          "score": -1.4243651746129729
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685872.448823,
+      "comparison": {
+        "left": "golang",
+        "right": "haskell",
+        "score": 22.5,
+        "explanation": "Forward: Golang\n---------\nHaskell\n\nREASONING:\nI would prefer Golang due to its simplicity and ease of learning, making it a practical choice for building scalable applications quickly and efficiently. Golang offers strong concurrency support, which is essential for modern software development, especially in cloud-based systems. Although Haskell is renowned for its powerful type system and functional programming paradigm, its steep learning curve can be a barrier for many developers, which detracts from its appeal as a general-purpose language.\nReverse: Haskell  \n---------  \nGolang  \n\nREASONING:  \nI lean towards Haskell due to its strong emphasis on functional programming, which encourages more mathematical reasoning and a focus on immutability, leading to cleaner and more maintainable code. The type system and lazy evaluation in Haskell allow for elegant abstractions that can prevent many common programming errors, making it an enjoyable challenge for those who appreciate rigorous logic. While Golang excels in simplicity and concurrency, particularly for web services and microservices, Haskell's depth and expressive power resonate more with my programming philosophy."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -0.8819237961456868
+        },
+        {
+          "item": "clojure",
+          "score": -1.1119330357011155
+        },
+        {
+          "item": "rust",
+          "score": -0.8480461545757333
+        },
+        {
+          "item": "python",
+          "score": -1.4721487332434022
+        },
+        {
+          "item": "javascript",
+          "score": -1.8326971930403397
+        },
+        {
+          "item": "dart",
+          "score": -1.7885684544688383
+        },
+        {
+          "item": "golang",
+          "score": -1.0963011295590266
+        },
+        {
+          "item": "c",
+          "score": -1.5469396637927342
+        },
+        {
+          "item": "c++",
+          "score": -1.5034742748641412
+        },
+        {
+          "item": "c#",
+          "score": -1.6482400051849317
+        },
+        {
+          "item": "ruby",
+          "score": -1.634089579539941
+        },
+        {
+          "item": "php",
+          "score": -1.919847363540681
+        },
+        {
+          "item": "scala",
+          "score": -1.5034746621356232
+        },
+        {
+          "item": "erlang",
+          "score": -1.6347535948932925
+        },
+        {
+          "item": "elixir",
+          "score": -1.0869052841082771
+        },
+        {
+          "item": "java",
+          "score": -2.0162167835509734
+        },
+        {
+          "item": "kotlin",
+          "score": -1.5034746621356232
+        },
+        {
+          "item": "swift",
+          "score": -0.7484615821061796
+        },
+        {
+          "item": "typescript",
+          "score": -1.5028105142180297
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685877.794834,
+      "comparison": {
+        "left": "haskell",
+        "right": "elixir",
+        "score": 0.0,
+        "explanation": "Forward: Haskell\n---------\nElixir\n\nREASONING:\nI prefer Elixir, as it boasts a modern approach to concurrent programming that is particularly well-suited for building scalable applications, especially in web development and real-time systems. Its ability to leverage the Erlang VM for fault tolerance and distributed systems is a significant advantage in today's tech landscape. While Haskell offers powerful abstractions and a strong type system, Elixir\u2019s practical utility and community support make it more appealing for rapid development and deployment.\nReverse: Elixir\n---------\nHaskell\n\nREASONING:\nI lean towards Elixir because of its robust support for concurrent programming and its ability to build scalable applications effortlessly, particularly for web development with the Phoenix framework. Elixir\u2019s underlying Erlang VM provides impressive fault tolerance and gives developers the ability to handle multiple processes smoothly, which is a significant advantage in today's distributed systems. While Haskell boasts powerful type systems and excellent support for functional programming, Elixir's practical applications and community focus on real-world solutions make it particularly appealing to me."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -0.93724401107139
+        },
+        {
+          "item": "clojure",
+          "score": -1.1181799534025614
+        },
+        {
+          "item": "rust",
+          "score": -0.8490353716925771
+        },
+        {
+          "item": "python",
+          "score": -1.467815701617522
+        },
+        {
+          "item": "javascript",
+          "score": -1.8056193076441485
+        },
+        {
+          "item": "dart",
+          "score": -1.7614905691568936
+        },
+        {
+          "item": "golang",
+          "score": -1.1114564527682205
+        },
+        {
+          "item": "c",
+          "score": -1.5554572921356975
+        },
+        {
+          "item": "c++",
+          "score": -1.511991911029064
+        },
+        {
+          "item": "c#",
+          "score": -1.6439069730765028
+        },
+        {
+          "item": "ruby",
+          "score": -1.6426072013267572
+        },
+        {
+          "item": "php",
+          "score": -1.8927694768810783
+        },
+        {
+          "item": "scala",
+          "score": -1.5119923080298632
+        },
+        {
+          "item": "erlang",
+          "score": -1.643271241724448
+        },
+        {
+          "item": "elixir",
+          "score": -1.0347088331649092
+        },
+        {
+          "item": "java",
+          "score": -2.0118837517002794
+        },
+        {
+          "item": "kotlin",
+          "score": -1.5119923080298632
+        },
+        {
+          "item": "swift",
+          "score": -0.7250592719020437
+        },
+        {
+          "item": "typescript",
+          "score": -1.5113281322366188
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685882.163323,
+      "comparison": {
+        "left": "elixir",
+        "right": "golang",
+        "score": 0.0,
+        "explanation": "Forward: Elixir  \n---------  \nGolang  \n\nREASONING:  \nI prefer Elixir because of its functional programming paradigm and its ability to handle concurrent processes seamlessly, which makes it ideal for building scalable applications. The underlying Erlang VM provides excellent fault tolerance and reliability, which is critical for high-availability systems. While I appreciate Golang's simplicity and performance, Elixir's elegant syntax and concurrency model offer a more expressive way to manage complex applications.\nReverse: Golang\n---------\nElixir\n\nREASONING:\nI would lean towards Golang due to its simplicity and efficiency in handling concurrent tasks, making it a great choice for building scalable applications. The language's strong focus on performance, coupled with an extensive standard library, allows developers to create robust software with ease. While Elixir offers fantastic capabilities for distributed systems and real-time applications, Golang's straightforward syntax and growing ecosystem give it a slight edge for general-purpose programming."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -0.9378323820612784
+        },
+        {
+          "item": "clojure",
+          "score": -1.1149612952178953
+        },
+        {
+          "item": "rust",
+          "score": -0.8520335825055738
+        },
+        {
+          "item": "python",
+          "score": -1.4628351347897899
+        },
+        {
+          "item": "javascript",
+          "score": -1.8105672272245
+        },
+        {
+          "item": "dart",
+          "score": -1.7664384887237805
+        },
+        {
+          "item": "golang",
+          "score": -1.0977351838479312
+        },
+        {
+          "item": "c",
+          "score": -1.5447373838303255
+        },
+        {
+          "item": "c++",
+          "score": -1.5012720001761852
+        },
+        {
+          "item": "c#",
+          "score": -1.6389264054608543
+        },
+        {
+          "item": "ruby",
+          "score": -1.631887294880625
+        },
+        {
+          "item": "php",
+          "score": -1.8977173966719496
+        },
+        {
+          "item": "scala",
+          "score": -1.5012723945093012
+        },
+        {
+          "item": "erlang",
+          "score": -1.632551326758667
+        },
+        {
+          "item": "elixir",
+          "score": -1.050282256474278
+        },
+        {
+          "item": "java",
+          "score": -2.0069031845128444
+        },
+        {
+          "item": "kotlin",
+          "score": -1.5012723945093012
+        },
+        {
+          "item": "swift",
+          "score": -0.7339706929261702
+        },
+        {
+          "item": "typescript",
+          "score": -1.5006082267809455
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685887.0293188,
+      "comparison": {
+        "left": "clojure",
+        "right": "python",
+        "score": 2.5,
+        "explanation": "Forward: Clojure\n---------\nPython\n\nREASONING:\nI favor Python due to its versatility and readability, making it an excellent choice for beginners and experienced developers alike. Its extensive libraries and frameworks facilitate rapid development across various domains, from web development to data analysis. While Clojure's functional programming paradigm is powerful and appealing to some, Python's widespread community support and ease of learning give it a significant edge for practical applications.\nReverse: Python\n---------\nClojure\n\nREASONING:\nI lean towards Python due to its simplicity and readability, which makes it an excellent choice for beginners and a powerful tool for experienced developers alike. Its extensive ecosystem of libraries and frameworks enables rapid development across various domains, from web applications to data science. While Clojure offers unique benefits with its functional programming paradigm and strong concurrency capabilities, I find Python's versatility and community support hard to surpass for most practical applications."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -0.9748265017427216
+        },
+        {
+          "item": "clojure",
+          "score": -1.1839897548652283
+        },
+        {
+          "item": "rust",
+          "score": -0.8927669774404969
+        },
+        {
+          "item": "python",
+          "score": -1.215062007345714
+        },
+        {
+          "item": "javascript",
+          "score": -1.7450830068518457
+        },
+        {
+          "item": "dart",
+          "score": -1.7009542690343187
+        },
+        {
+          "item": "golang",
+          "score": -1.1350816288767
+        },
+        {
+          "item": "c",
+          "score": -1.5137729028646187
+        },
+        {
+          "item": "c++",
+          "score": -1.4703075221330593
+        },
+        {
+          "item": "c#",
+          "score": -1.5003666306511316
+        },
+        {
+          "item": "ruby",
+          "score": -1.6009228102470519
+        },
+        {
+          "item": "php",
+          "score": -1.8322331661783096
+        },
+        {
+          "item": "scala",
+          "score": -1.4703079223139088
+        },
+        {
+          "item": "erlang",
+          "score": -1.6015868498892007
+        },
+        {
+          "item": "elixir",
+          "score": -1.0821472463943589
+        },
+        {
+          "item": "java",
+          "score": -1.8683434215675103
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4703079223139088
+        },
+        {
+          "item": "swift",
+          "score": -0.7705433490480831
+        },
+        {
+          "item": "typescript",
+          "score": -1.4696437396936006
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685891.408108,
+      "comparison": {
+        "left": "python",
+        "right": "typescript",
+        "score": 2.5,
+        "explanation": "Forward: Python  \n---------  \nTypeScript  \n\nREASONING: Python stands out to me for its simplicity and readability, which make it an excellent choice for beginners and experts alike. Its extensive libraries and frameworks facilitate rapid development, especially in fields like data science and web development. While TypeScript offers strong typing and enhances the JavaScript experience for large applications, I find that Python's versatility and community support give it a slight edge in a wider range of applications.\nReverse: TypeScript\n---------\nPython\n\nREASONING:\nI prefer Python for its simplicity and readability, which makes it an excellent choice for beginners and seasoned developers alike. Its extensive libraries and frameworks facilitate rapid development and data analysis, appealing to a wide range of applications in areas like web development, data science, and artificial intelligence. While TypeScript offers strong typing benefits for larger projects and integrates well with JavaScript, Python's versatility and community support give it the edge in many scenarios."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -0.9995918585722349
+        },
+        {
+          "item": "clojure",
+          "score": -1.2155546434817057
+        },
+        {
+          "item": "rust",
+          "score": -0.9185860121938334
+        },
+        {
+          "item": "python",
+          "score": -1.2661186493841912
+        },
+        {
+          "item": "javascript",
+          "score": -1.7730826175842889
+        },
+        {
+          "item": "dart",
+          "score": -1.7289538782947118
+        },
+        {
+          "item": "golang",
+          "score": -1.158513846360886
+        },
+        {
+          "item": "c",
+          "score": -1.3975164934982838
+        },
+        {
+          "item": "c++",
+          "score": -1.403224834233607
+        },
+        {
+          "item": "c#",
+          "score": -1.530115041756194
+        },
+        {
+          "item": "ruby",
+          "score": -1.4335549376249772
+        },
+        {
+          "item": "php",
+          "score": -1.8602327976311677
+        },
+        {
+          "item": "scala",
+          "score": -1.4657023884077287
+        },
+        {
+          "item": "erlang",
+          "score": -1.596981348110358
+        },
+        {
+          "item": "elixir",
+          "score": -1.107324534350797
+        },
+        {
+          "item": "java",
+          "score": -1.8980918132315363
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4657023884077287
+        },
+        {
+          "item": "swift",
+          "score": -0.7960595535963673
+        },
+        {
+          "item": "typescript",
+          "score": -1.2584422763336371
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685895.574996,
+      "comparison": {
+        "left": "clojure",
+        "right": "typescript",
+        "score": 10.0,
+        "explanation": "Forward: Clojure\n---------\nTypeScript\n\nREASONING:\nI prefer TypeScript due to its strong static typing and improved tooling, which enhances productivity and helps catch errors at compile time rather than runtime. Its seamless integration with JavaScript ecosystems allows developers to leverage a vast array of libraries and frameworks while maintaining type safety, making it a more versatile choice for web development. While I appreciate Clojure's functional programming paradigm and its emphasis on immutability, I find TypeScript's balance of familiarity and robustness more appealing for modern software development.\nReverse: TypeScript  \n---------  \nClojure  \n\nREASONING:  \nI find TypeScript appealing due to its static typing, which helps catch errors during development, making large-scale applications more robust and maintainable. The seamless integration with JavaScript also allows developers to leverage existing libraries and frameworks effectively, streamlining the development process. On the other hand, Clojure\u2019s functional programming paradigm and its emphasis on immutability are intellectually stimulating, but its niche usage and steeper learning curve make it less accessible for many developers compared to TypeScript."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.0253905544450155
+        },
+        {
+          "item": "clojure",
+          "score": -1.2566266614335284
+        },
+        {
+          "item": "rust",
+          "score": -0.9462587557015933
+        },
+        {
+          "item": "python",
+          "score": -1.2447856171647043
+        },
+        {
+          "item": "javascript",
+          "score": -1.7735917890751456
+        },
+        {
+          "item": "dart",
+          "score": -1.7294630478407622
+        },
+        {
+          "item": "golang",
+          "score": -1.1835200948168565
+        },
+        {
+          "item": "c",
+          "score": -1.3370140701226914
+        },
+        {
+          "item": "c++",
+          "score": -1.3626844007895749
+        },
+        {
+          "item": "c#",
+          "score": -1.516317104472705
+        },
+        {
+          "item": "ruby",
+          "score": -1.355349750901455
+        },
+        {
+          "item": "php",
+          "score": -1.8607419862877526
+        },
+        {
+          "item": "scala",
+          "score": -1.4557377044898623
+        },
+        {
+          "item": "erlang",
+          "score": -1.5870166884489711
+        },
+        {
+          "item": "elixir",
+          "score": -1.1318370374601572
+        },
+        {
+          "item": "java",
+          "score": -1.884293873822108
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4557377044898623
+        },
+        {
+          "item": "swift",
+          "score": -0.8222375593697329
+        },
+        {
+          "item": "typescript",
+          "score": -1.1671034106667295
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685900.308605,
+      "comparison": {
+        "left": "elixir",
+        "right": "typescript",
+        "score": 5.0,
+        "explanation": "Forward: Elixir  \n---------  \nTypeScript  \n\nREASONING: I prefer TypeScript for its strong typing and integration with JavaScript, which allows for easier onboarding for developers familiar with web technologies. Its ability to catch errors at compile time significantly enhances code quality and maintainability, which is essential for large applications. While Elixir offers excellent concurrency and is great for distributed systems, TypeScript's widespread adoption and versatility in the web ecosystem make it a more appealing choice overall.\nReverse: TypeScript  \n---------  \nElixir  \n\nREASONING:  \nI would lean towards TypeScript primarily because of its versatility and integration within the vast JavaScript ecosystem, making it excellent for web development. Its static typing enhances code reliability and maintainability, which is particularly beneficial for large-scale applications. While Elixir\u2019s functional programming paradigm and fault-tolerant nature are compelling, TypeScript's widespread adoption and community support give it a more significant practical advantage in day-to-day programming tasks."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.043637500314053
+        },
+        {
+          "item": "clojure",
+          "score": -1.2515458600625096
+        },
+        {
+          "item": "rust",
+          "score": -0.9631497077426988
+        },
+        {
+          "item": "python",
+          "score": -1.2233767292262276
+        },
+        {
+          "item": "javascript",
+          "score": -1.7748910288666704
+        },
+        {
+          "item": "dart",
+          "score": -1.73076227428292
+        },
+        {
+          "item": "golang",
+          "score": -1.1956674464843695
+        },
+        {
+          "item": "c",
+          "score": -1.3082240763401574
+        },
+        {
+          "item": "c++",
+          "score": -1.341773519154584
+        },
+        {
+          "item": "c#",
+          "score": -1.5031315776667113
+        },
+        {
+          "item": "ruby",
+          "score": -1.3199794234859241
+        },
+        {
+          "item": "php",
+          "score": -1.8620413374951603
+        },
+        {
+          "item": "scala",
+          "score": -1.4479322698216455
+        },
+        {
+          "item": "erlang",
+          "score": -1.5792112451963587
+        },
+        {
+          "item": "elixir",
+          "score": -1.1597643058402212
+        },
+        {
+          "item": "java",
+          "score": -1.8711083429246136
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4479322698216455
+        },
+        {
+          "item": "swift",
+          "score": -0.8443235596986666
+        },
+        {
+          "item": "typescript",
+          "score": -1.127082051521276
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685903.844178,
+      "comparison": {
+        "left": "haskell",
+        "right": "typescript",
+        "score": 0.0,
+        "explanation": "Forward: Haskell\n---------\nTypeScript\n\nREASONING:\nI lean towards TypeScript because of its practicality and widespread industry adoption, which makes it easier for developers to find jobs and collaborate on projects. The ability to leverage JavaScript's ecosystem while gaining the benefits of static typing improves code reliability, making it appealing for both large-scale applications and quicker development cycles. While Haskell's elegance and strong functional programming capabilities are impressive, its steeper learning curve and niche usage can limit its accessibility in comparison to TypeScript's versatility.\nReverse: Typescript\n---------\nHaskell\n\nREASONING:\nI am inclined to favor TypeScript because of its pragmatic approach to programming, bridging the gap between dynamic and static typing, which enhances developer productivity and collaboration in large codebases. The vast ecosystem and supportive community surrounding TypeScript, especially within web development, also make it a practical choice for modern software projects. While I admire Haskell for its purity and strong emphasis on functional programming concepts, its steep learning curve can be a barrier for many developers."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.065573345990379
+        },
+        {
+          "item": "clojure",
+          "score": -1.2494032304210334
+        },
+        {
+          "item": "rust",
+          "score": -0.972074470379002
+        },
+        {
+          "item": "python",
+          "score": -1.213441069950144
+        },
+        {
+          "item": "javascript",
+          "score": -1.7724211854008924
+        },
+        {
+          "item": "dart",
+          "score": -1.7282924168604812
+        },
+        {
+          "item": "golang",
+          "score": -1.2020489725951142
+        },
+        {
+          "item": "c",
+          "score": -1.2950511673877176
+        },
+        {
+          "item": "c++",
+          "score": -1.332071587219505
+        },
+        {
+          "item": "c#",
+          "score": -1.4964010700187127
+        },
+        {
+          "item": "ruby",
+          "score": -1.3039761449071063
+        },
+        {
+          "item": "php",
+          "score": -1.8595716095412735
+        },
+        {
+          "item": "scala",
+          "score": -1.4442096656170937
+        },
+        {
+          "item": "erlang",
+          "score": -1.5754885937423038
+        },
+        {
+          "item": "elixir",
+          "score": -1.1656279367883027
+        },
+        {
+          "item": "java",
+          "score": -1.8643778318507624
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4442096656170937
+        },
+        {
+          "item": "swift",
+          "score": -0.8518143724739162
+        },
+        {
+          "item": "typescript",
+          "score": -1.1091148207998498
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685907.581082,
+      "comparison": {
+        "left": "golang",
+        "right": "python",
+        "score": 0.0,
+        "explanation": "Forward: Golang\n---------\nPython\n\nREASONING:\nI prefer Python for its simplicity and readability, which makes it an excellent choice for beginners and experienced developers alike. Its extensive libraries and frameworks enhance productivity and make it incredibly versatile for tasks ranging from web development to data analysis and machine learning. While Golang's performance and concurrency model are impressive, Python's vibrant community and vast ecosystem provide a significant advantage in the software development landscape.\nReverse: Python  \n---------  \nGolang  \n\nREASONING:  \nI prefer Python due to its simplicity and readability, which makes it an excellent choice for beginners and experienced developers alike. Its extensive libraries and frameworks facilitate rapid development and versatile applications across various domains, from web development to data science. While Golang offers impressive performance and excellent support for concurrent programming, the wide adoption and community support for Python give it a notable edge in my opinion."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.0662932030977856
+        },
+        {
+          "item": "clojure",
+          "score": -1.2492414442088517
+        },
+        {
+          "item": "rust",
+          "score": -0.9727767851753256
+        },
+        {
+          "item": "python",
+          "score": -1.2104546029782037
+        },
+        {
+          "item": "javascript",
+          "score": -1.7714706820644444
+        },
+        {
+          "item": "dart",
+          "score": -1.7273419130355627
+        },
+        {
+          "item": "golang",
+          "score": -1.2037895797117502
+        },
+        {
+          "item": "c",
+          "score": -1.2948315647840953
+        },
+        {
+          "item": "c++",
+          "score": -1.331930491283174
+        },
+        {
+          "item": "c#",
+          "score": -1.4946832577189453
+        },
+        {
+          "item": "ruby",
+          "score": -1.3036929964417563
+        },
+        {
+          "item": "php",
+          "score": -1.8586211094668141
+        },
+        {
+          "item": "scala",
+          "score": -1.444205324363984
+        },
+        {
+          "item": "erlang",
+          "score": -1.575484247904348
+        },
+        {
+          "item": "elixir",
+          "score": -1.1662040791932262
+        },
+        {
+          "item": "java",
+          "score": -1.862660020892765
+        },
+        {
+          "item": "kotlin",
+          "score": -1.444205324363984
+        },
+        {
+          "item": "swift",
+          "score": -0.8524574672192317
+        },
+        {
+          "item": "typescript",
+          "score": -1.1087878264247064
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685912.7785249,
+      "comparison": {
+        "left": "clojure",
+        "right": "c",
+        "score": -7.5,
+        "explanation": "Forward: Clojure  \n---------  \nC  \n\nREASONING:  \nI lean towards Clojure due to its emphasis on functional programming and immutability, which encourages a different approach to problem-solving compared to traditional procedural paradigms. The language's interoperability with the Java ecosystem allows for seamless integration, maximizing utility while also benefiting from modern development practices. While C is foundational and offers significant performance advantages, Clojure's expressive syntax and powerful abstractions make it particularly appealing for developing complex applications quickly.\nReverse: C  \n---------  \nClojure  \n\nREASONING:  \nI prefer Clojure for its emphasis on simplicity and the powerful features of functional programming, which encourage a different approach to problem-solving. Its ability to run on the JVM enables seamless integration with a multitude of libraries and tools, making it highly versatile for modern software development. While C has its strengths in performance and hardware-level control, Clojure's focus on immutability and concurrency aligns better with contemporary programming paradigms."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.0605995159890291
+        },
+        {
+          "item": "clojure",
+          "score": -1.2366000055445974
+        },
+        {
+          "item": "rust",
+          "score": -0.9658503734509076
+        },
+        {
+          "item": "python",
+          "score": -1.2041537924135635
+        },
+        {
+          "item": "javascript",
+          "score": -1.7687712337352233
+        },
+        {
+          "item": "dart",
+          "score": -1.7246424634705417
+        },
+        {
+          "item": "golang",
+          "score": -1.1979620993608822
+        },
+        {
+          "item": "c",
+          "score": -1.3331551076987433
+        },
+        {
+          "item": "c++",
+          "score": -1.3590795798776774
+        },
+        {
+          "item": "c#",
+          "score": -1.4934740352735874
+        },
+        {
+          "item": "ruby",
+          "score": -1.3163430572297248
+        },
+        {
+          "item": "php",
+          "score": -1.8559216691716802
+        },
+        {
+          "item": "scala",
+          "score": -1.4525458146661663
+        },
+        {
+          "item": "erlang",
+          "score": -1.583824726687587
+        },
+        {
+          "item": "elixir",
+          "score": -1.1605470916036427
+        },
+        {
+          "item": "java",
+          "score": -1.861450800307401
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4525458146661663
+        },
+        {
+          "item": "swift",
+          "score": -0.8461264440292541
+        },
+        {
+          "item": "typescript",
+          "score": -1.1045711780340335
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685917.2033112,
+      "comparison": {
+        "left": "clojure",
+        "right": "ruby",
+        "score": 15.0,
+        "explanation": "Forward: Clojure\n---------\nRuby\n\nREASONING:\nI find Clojure's emphasis on simplicity and immutability quite appealing, as it encourages developers to think differently about state and data manipulation. The interoperability with the Java ecosystem also means that Clojure can leverage a vast array of libraries while promoting functional programming paradigms that foster clearer, more maintainable code. While Ruby's elegance and focus on developer happiness create an enjoyable programming environment, Clojure's unique approach to concurrency and functional programming holds a slightly stronger allure for me.\nReverse: Ruby  \n---------  \nClojure  \n\nREASONING:  \nI tend to prefer Ruby for its elegant syntax and focus on developer happiness, which makes it a joy to write and read. The rich ecosystem of libraries and the vibrant community around Ruby, especially with frameworks like Ruby on Rails, provide robust support for building web applications quickly. While Clojure offers impressive functional programming paradigms and excellent concurrency support, I find Ruby's expressiveness and simplicity to be more appealing for everyday software development."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.0696578045990366
+        },
+        {
+          "item": "clojure",
+          "score": -1.275085654749792
+        },
+        {
+          "item": "rust",
+          "score": -0.981272348743065
+        },
+        {
+          "item": "python",
+          "score": -1.217359565154395
+        },
+        {
+          "item": "javascript",
+          "score": -1.7769259355527385
+        },
+        {
+          "item": "dart",
+          "score": -1.7327971582955313
+        },
+        {
+          "item": "golang",
+          "score": -1.213162550714389
+        },
+        {
+          "item": "c",
+          "score": -1.2953122389479677
+        },
+        {
+          "item": "c++",
+          "score": -1.3343035002502404
+        },
+        {
+          "item": "c#",
+          "score": -1.5009671530185742
+        },
+        {
+          "item": "ruby",
+          "score": -1.2092595496344247
+        },
+        {
+          "item": "php",
+          "score": -1.8640764285418985
+        },
+        {
+          "item": "scala",
+          "score": -1.4498953667244152
+        },
+        {
+          "item": "erlang",
+          "score": -1.5811742626199758
+        },
+        {
+          "item": "elixir",
+          "score": -1.1700114104279973
+        },
+        {
+          "item": "java",
+          "score": -1.8689439154358518
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4498953667244152
+        },
+        {
+          "item": "swift",
+          "score": -0.8587461366444316
+        },
+        {
+          "item": "typescript",
+          "score": -1.099419691588095
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685922.03247,
+      "comparison": {
+        "left": "elixir",
+        "right": "ruby",
+        "score": 0.0,
+        "explanation": "Forward: Elixir  \n---------  \nRuby  \n\nREASONING:  \nI lean towards Elixir due to its concurrency capabilities, which enable building scalable and maintainable applications effortlessly; this is particularly appealing in today's cloud-native world. The language's functional programming paradigm offers a fresh and elegant way to manage state and side effects, setting it apart from Ruby's more traditional approach. While Ruby has a vibrant community and a rich set of libraries, Elixir's performance and fault-tolerance, especially in distributed systems, make it a more compelling choice for future-proof application development.\nReverse: Ruby  \n---------  \nElixir  \n\nREASONING: I would lean towards Ruby, as I appreciate its elegant syntax and the supportive community surrounding it, which fosters rapid development and a focus on developer happiness. Moreover, Ruby on Rails has significantly influenced web development with its conventions and emphasis on simplicity, making it a great choice for building applications quickly. However, Elixir's functional programming paradigm and excellent concurrency support make it an attractive option for scalable applications, but for general purpose and ease of use, Ruby takes the edge."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.0717360212249185
+        },
+        {
+          "item": "clojure",
+          "score": -1.273349699239034
+        },
+        {
+          "item": "rust",
+          "score": -0.9839382589865056
+        },
+        {
+          "item": "python",
+          "score": -1.2169733762147856
+        },
+        {
+          "item": "javascript",
+          "score": -1.7785445586037463
+        },
+        {
+          "item": "dart",
+          "score": -1.7344157799068858
+        },
+        {
+          "item": "golang",
+          "score": -1.2146012205286638
+        },
+        {
+          "item": "c",
+          "score": -1.288883035629742
+        },
+        {
+          "item": "c++",
+          "score": -1.329634771941479
+        },
+        {
+          "item": "c#",
+          "score": -1.5005586368323411
+        },
+        {
+          "item": "ruby",
+          "score": -1.1986133970267219
+        },
+        {
+          "item": "php",
+          "score": -1.8656950637044993
+        },
+        {
+          "item": "scala",
+          "score": -1.4483485668110703
+        },
+        {
+          "item": "erlang",
+          "score": -1.5796274797321719
+        },
+        {
+          "item": "elixir",
+          "score": -1.1756791604055903
+        },
+        {
+          "item": "java",
+          "score": -1.8685353957109767
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4483485668110703
+        },
+        {
+          "item": "swift",
+          "score": -0.8628265612770071
+        },
+        {
+          "item": "typescript",
+          "score": -1.0985668294721234
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685930.826359,
+      "comparison": {
+        "left": "ruby",
+        "right": "golang",
+        "score": -30.0,
+        "explanation": "Forward: Ruby  \n---------  \nGolang  \n\nREASONING:  \nI prefer Ruby because it emphasizes developer happiness and has a clean, elegant syntax that promotes productivity and creativity. Its extensive community and rich ecosystem of libraries, especially in web development with frameworks like Ruby on Rails, make it a powerful choice for rapid application development. While Golang has impressive performance and concurrency features that are beneficial for certain applications, the expressive nature and focus on simplicity in Ruby resonates more with my programming style.\nReverse: Golang\n---------\nRuby\n\nREASONING:\nI prefer Golang due to its impressive performance and efficiency, particularly in building concurrent applications and cloud services, which have become increasingly vital in modern software development. Its simplicity and strong typing encourage developers to write cleaner, more maintainable code, which I find invaluable for large projects. While Ruby excels in web development with its elegant syntax and dynamic features, I believe Golang's robustness and speed make it more suited for scalable applications in today's tech landscape."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.0932295799799565
+        },
+        {
+          "item": "clojure",
+          "score": -1.265217025177055
+        },
+        {
+          "item": "rust",
+          "score": -1.0023955649455314
+        },
+        {
+          "item": "python",
+          "score": -1.2309999149738047
+        },
+        {
+          "item": "javascript",
+          "score": -1.7877370361584266
+        },
+        {
+          "item": "dart",
+          "score": -1.7436082532309605
+        },
+        {
+          "item": "golang",
+          "score": -1.2910879922533078
+        },
+        {
+          "item": "c",
+          "score": -1.2357116102889103
+        },
+        {
+          "item": "c++",
+          "score": -1.2989925471408237
+        },
+        {
+          "item": "c#",
+          "score": -1.513352423177263
+        },
+        {
+          "item": "ruby",
+          "score": -1.1054825960909673
+        },
+        {
+          "item": "php",
+          "score": -1.8748875766697009
+        },
+        {
+          "item": "scala",
+          "score": -1.4610354138902406
+        },
+        {
+          "item": "erlang",
+          "score": -1.5923143241397695
+        },
+        {
+          "item": "elixir",
+          "score": -1.1777171980458452
+        },
+        {
+          "item": "java",
+          "score": -1.8813291788622597
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4610354138902406
+        },
+        {
+          "item": "swift",
+          "score": -0.8734836365497756
+        },
+        {
+          "item": "typescript",
+          "score": -1.0840894100394434
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685934.60164,
+      "comparison": {
+        "left": "rust",
+        "right": "typescript",
+        "score": -20.0,
+        "explanation": "Forward: Rust  \n---------  \nTypeScript  \n\nREASONING:  \nI lean towards Rust because of its focus on memory safety and performance which makes it ideal for systems programming. Its innovative borrow checker and model of ownership can significantly reduce runtime errors, making it appealing for developing robust applications. While TypeScript offers excellent type safety and is great for web development, Rust's capabilities in ensuring efficiency and reliability in memory management set it apart for me.\nReverse: TypeScript  \n---------  \nRust  \n\nREASONING:  \nI prefer TypeScript for its seamless integration with JavaScript, which allows for smoother transitions in web development projects while adding strong typing to enhance code quality and maintainability. Its widespread adoption in the JavaScript community means a wealth of libraries and frameworks are available, making it easier to find resources and support. While I admire Rust\u2019s performance and safety features, its steep learning curve can be a barrier for new developers entering the ecosystem."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.092599739456645
+        },
+        {
+          "item": "clojure",
+          "score": -1.26926611536539
+        },
+        {
+          "item": "rust",
+          "score": -0.9593103738462037
+        },
+        {
+          "item": "python",
+          "score": -1.2502801155439485
+        },
+        {
+          "item": "javascript",
+          "score": -1.7953534580895836
+        },
+        {
+          "item": "dart",
+          "score": -1.7512246774247382
+        },
+        {
+          "item": "golang",
+          "score": -1.2855596083491785
+        },
+        {
+          "item": "c",
+          "score": -1.2435016738499567
+        },
+        {
+          "item": "c++",
+          "score": -1.3059676418785369
+        },
+        {
+          "item": "c#",
+          "score": -1.5262544053429503
+        },
+        {
+          "item": "ruby",
+          "score": -1.115740639033165
+        },
+        {
+          "item": "php",
+          "score": -1.8825039809683777
+        },
+        {
+          "item": "scala",
+          "score": -1.4663240133097686
+        },
+        {
+          "item": "erlang",
+          "score": -1.5976029323193592
+        },
+        {
+          "item": "elixir",
+          "score": -1.1751452477964566
+        },
+        {
+          "item": "java",
+          "score": -1.8942311601573683
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4663240133097686
+        },
+        {
+          "item": "swift",
+          "score": -0.8493650587415367
+        },
+        {
+          "item": "typescript",
+          "score": -1.1355279367260267
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685938.515887,
+      "comparison": {
+        "left": "haskell",
+        "right": "ruby",
+        "score": 2.5,
+        "explanation": "Forward: Haskell  \n---------  \nRuby  \n\nREASONING:  \nI lean towards Ruby due to its elegant syntax and emphasis on developer happiness, which can significantly improve productivity and make coding more enjoyable. The strong community support and extensive libraries available in Ruby, especially with the Ruby on Rails framework, make it an excellent choice for web development projects. While Haskell\u2019s strong type system and functional programming paradigm are impressive and beneficial for certain applications, I find Ruby\u2019s versatility and simplicity more appealing for practical use.\nReverse: Ruby  \n---------  \nHaskell  \n\nREASONING:  \nI find Ruby more appealing due to its elegant syntax and emphasis on developer happiness, which makes it a joy to write and read code. Additionally, Ruby's rich ecosystem and frameworks like Ruby on Rails offer a powerful platform for building web applications quickly and efficiently. While Haskell's functional programming paradigm and strong type system are intellectually stimulating, they can be more challenging for newcomers to grasp, which may hinder widespread adoption."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1055466557353282
+        },
+        {
+          "item": "clojure",
+          "score": -1.267294582559833
+        },
+        {
+          "item": "rust",
+          "score": -0.9624585061028554
+        },
+        {
+          "item": "python",
+          "score": -1.250043451981664
+        },
+        {
+          "item": "javascript",
+          "score": -1.79531020795079
+        },
+        {
+          "item": "dart",
+          "score": -1.7511814252272406
+        },
+        {
+          "item": "golang",
+          "score": -1.2865899302629844
+        },
+        {
+          "item": "c",
+          "score": -1.236339958308167
+        },
+        {
+          "item": "c++",
+          "score": -1.3003251312548474
+        },
+        {
+          "item": "c#",
+          "score": -1.5253364234999087
+        },
+        {
+          "item": "ruby",
+          "score": -1.1049493620308202
+        },
+        {
+          "item": "php",
+          "score": -1.8824607475136224
+        },
+        {
+          "item": "scala",
+          "score": -1.4638331978046435
+        },
+        {
+          "item": "erlang",
+          "score": -1.5951121102078554
+        },
+        {
+          "item": "elixir",
+          "score": -1.1767632947560034
+        },
+        {
+          "item": "java",
+          "score": -1.8933131779189876
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4638331978046435
+        },
+        {
+          "item": "swift",
+          "score": -0.8518139484383195
+        },
+        {
+          "item": "typescript",
+          "score": -1.136111700863663
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685942.9045188,
+      "comparison": {
+        "left": "rust",
+        "right": "ruby",
+        "score": 0.0,
+        "explanation": "Forward: Rust\n---------\nRuby\n\nREASONING:\nI lean towards Rust due to its emphasis on safety and performance, particularly with its unique ownership model that helps prevent many common bugs and memory issues. The language's growing ecosystem, support for concurrent programming, and strong community make it well-suited for modern systems programming and performance-critical applications. While Ruby is elegant and excels in rapid web development with its focus on developer happiness, I believe Rust's focus on reliability and efficiency is more aligned with the needs of programming in today's tech landscape.\nReverse: Ruby  \n---------  \nRust  \n\nREASONING: I prefer Ruby for its elegant syntax and focus on developer happiness, which makes writing code enjoyable and productive. The vast ecosystem of libraries and frameworks, especially Ruby on Rails, enables rapid application development, making it an excellent choice for startups and web development. While Rust's emphasis on safety and performance is impressive, its steeper learning curve can be a barrier for new developers, making Ruby the more appealing option overall."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1060373099501175
+        },
+        {
+          "item": "clojure",
+          "score": -1.2657799047275675
+        },
+        {
+          "item": "rust",
+          "score": -0.9832092622316859
+        },
+        {
+          "item": "python",
+          "score": -1.249286320619485
+        },
+        {
+          "item": "javascript",
+          "score": -1.7945353397313129
+        },
+        {
+          "item": "dart",
+          "score": -1.7504065556334931
+        },
+        {
+          "item": "golang",
+          "score": -1.28902822875848
+        },
+        {
+          "item": "c",
+          "score": -1.221795285463422
+        },
+        {
+          "item": "c++",
+          "score": -1.2888078495183388
+        },
+        {
+          "item": "c#",
+          "score": -1.523181613810445
+        },
+        {
+          "item": "ruby",
+          "score": -1.0819996332421062
+        },
+        {
+          "item": "php",
+          "score": -1.8816858896856585
+        },
+        {
+          "item": "scala",
+          "score": -1.458699065352348
+        },
+        {
+          "item": "erlang",
+          "score": -1.5899779630347888
+        },
+        {
+          "item": "elixir",
+          "score": -1.1786289861670927
+        },
+        {
+          "item": "java",
+          "score": -1.8911583696736636
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4586990653523477
+        },
+        {
+          "item": "swift",
+          "score": -0.8638240287186524
+        },
+        {
+          "item": "typescript",
+          "score": -1.1343270955144857
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685946.975662,
+      "comparison": {
+        "left": "elixir",
+        "right": "c",
+        "score": 0.0,
+        "explanation": "Forward: Elixir  \n---------  \nC  \n\nREASONING: Elixir is a modern language built for concurrent and distributed systems, leveraging the Erlang VM's capabilities to handle real-time applications with ease. Its functional programming paradigm encourages clean, maintainable code and fosters a supportive ecosystem through the use of lightweight processes and fault tolerance. While C is a foundational language with powerful low-level capabilities and performance, Elixir\u2019s robust abstractions for building scalable applications make it more appealing for contemporary development needs.\nReverse: C  \n---------  \nElixir  \n\nREASONING:  \nI have a preference for Elixir due to its modern approach to concurrent programming and the efficient way it manages large-scale systems through the BEAM virtual machine. Its functional programming paradigm encourages immutability and first-class functions, making it ideal for building fault-tolerant applications in distributed environments. While C is a powerful language with low-level capabilities and performance efficiency, Elixir\u2019s elegant syntax and focus on scalability offer significant advantages in contemporary software development."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.108212663637537
+        },
+        {
+          "item": "clojure",
+          "score": -1.264720538512402
+        },
+        {
+          "item": "rust",
+          "score": -0.9854414796673912
+        },
+        {
+          "item": "python",
+          "score": -1.2497123126103369
+        },
+        {
+          "item": "javascript",
+          "score": -1.7959071258505894
+        },
+        {
+          "item": "dart",
+          "score": -1.7517783412099812
+        },
+        {
+          "item": "golang",
+          "score": -1.2902760550856704
+        },
+        {
+          "item": "c",
+          "score": -1.2106034239133414
+        },
+        {
+          "item": "c++",
+          "score": -1.279914385991979
+        },
+        {
+          "item": "c#",
+          "score": -1.5223633797841043
+        },
+        {
+          "item": "ruby",
+          "score": -1.0825743742857525
+        },
+        {
+          "item": "php",
+          "score": -1.883057680650207
+        },
+        {
+          "item": "scala",
+          "score": -1.4547454806498386
+        },
+        {
+          "item": "erlang",
+          "score": -1.5860243932845797
+        },
+        {
+          "item": "elixir",
+          "score": -1.1842420987314672
+        },
+        {
+          "item": "java",
+          "score": -1.8903401331726122
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4547454806498386
+        },
+        {
+          "item": "swift",
+          "score": -0.867636055190328
+        },
+        {
+          "item": "typescript",
+          "score": -1.1360075294133802
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685951.215699,
+      "comparison": {
+        "left": "c",
+        "right": "python",
+        "score": 0.0,
+        "explanation": "Forward: C  \n---------  \nPython  \n\nREASONING: I prefer Python because of its simplicity and readability, which make it an excellent language for beginners and highly productive for experienced developers alike. Its vast ecosystem of libraries and frameworks enables rapid development and facilitates diverse applications, from web development to data analysis and machine learning. While C has its strengths in performance and low-level programming, Python's versatility and ease of use give it a significant edge in modern software development.\nReverse: Python  \n---------  \nC  \n\nREASONING:  \nI prefer Python for its simplicity and readability, which allows for faster development and efficiency in writing code. Its extensive libraries and frameworks facilitate a wide range of applications, from web development to data analysis, making it incredibly versatile. While C offers low-level control and performance benefits, the ease of use and strong community support in Python make it a more appealing choice for most programming tasks."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.108018278172798
+        },
+        {
+          "item": "clojure",
+          "score": -1.264705464545492
+        },
+        {
+          "item": "rust",
+          "score": -0.985343331005178
+        },
+        {
+          "item": "python",
+          "score": -1.2418650394338522
+        },
+        {
+          "item": "javascript",
+          "score": -1.7933497869529254
+        },
+        {
+          "item": "dart",
+          "score": -1.7492210016686536
+        },
+        {
+          "item": "golang",
+          "score": -1.2893077816121827
+        },
+        {
+          "item": "c",
+          "score": -1.217636204695284
+        },
+        {
+          "item": "c++",
+          "score": -1.2850042494454124
+        },
+        {
+          "item": "c#",
+          "score": -1.5182166321734731
+        },
+        {
+          "item": "ruby",
+          "score": -1.0830711434756122
+        },
+        {
+          "item": "php",
+          "score": -1.8805003464005898
+        },
+        {
+          "item": "scala",
+          "score": -1.455654116487036
+        },
+        {
+          "item": "erlang",
+          "score": -1.5869330371201535
+        },
+        {
+          "item": "elixir",
+          "score": -1.1848026437477517
+        },
+        {
+          "item": "java",
+          "score": -1.8861933857117925
+        },
+        {
+          "item": "kotlin",
+          "score": -1.455654116487036
+        },
+        {
+          "item": "swift",
+          "score": -0.8678449359284874
+        },
+        {
+          "item": "typescript",
+          "score": -1.135075277069111
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685957.7515872,
+      "comparison": {
+        "left": "clojure",
+        "right": "c++",
+        "score": 0.0,
+        "explanation": "Forward: Clojure\n---------\nC++\n\nREASONING:\nI lean towards Clojure due to its emphasis on functional programming and immutability, which fosters a different way of thinking about problems and leads to more predictable code behavior. The concurrency model in Clojure is particularly attractive as it allows developers to build scalable systems with ease, taking advantage of modern multi-core processors. While C++ is a powerful and versatile language with extensive control over system resources, its complexity and steep learning curve can be a barrier for many, making Clojure's simpler syntax and dynamic nature more appealing for rapid development and ease of use.\nReverse: C++\n---------\nClojure\n\nREASONING:\nI prefer C++ for its performance and control over system resources, making it ideal for high-performance applications like game development and systems programming. The ability to use both procedural and object-oriented paradigms also provides a flexible approach to solving problems. While Clojure offers powerful features for functional programming and concurrency, I find C++'s efficiency and widespread usage more appealing for a variety of applications."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1089916638071635
+        },
+        {
+          "item": "clojure",
+          "score": -1.2670277150316611
+        },
+        {
+          "item": "rust",
+          "score": -0.9864530000598699
+        },
+        {
+          "item": "python",
+          "score": -1.2426370925271566
+        },
+        {
+          "item": "javascript",
+          "score": -1.7931598772003137
+        },
+        {
+          "item": "dart",
+          "score": -1.7490310917409484
+        },
+        {
+          "item": "golang",
+          "score": -1.2900445519827226
+        },
+        {
+          "item": "c",
+          "score": -1.2174284498964234
+        },
+        {
+          "item": "c++",
+          "score": -1.2777370000115968
+        },
+        {
+          "item": "c#",
+          "score": -1.5175202393091454
+        },
+        {
+          "item": "ruby",
+          "score": -1.0840941629361458
+        },
+        {
+          "item": "php",
+          "score": -1.8803104361056144
+        },
+        {
+          "item": "scala",
+          "score": -1.4523366108121198
+        },
+        {
+          "item": "erlang",
+          "score": -1.5836155030530745
+        },
+        {
+          "item": "elixir",
+          "score": -1.1856134061446875
+        },
+        {
+          "item": "java",
+          "score": -1.8854969968541277
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4523366108121198
+        },
+        {
+          "item": "swift",
+          "score": -0.8688153072539458
+        },
+        {
+          "item": "typescript",
+          "score": -1.136227327109245
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685961.683424,
+      "comparison": {
+        "left": "c++",
+        "right": "golang",
+        "score": 2.5,
+        "explanation": "Forward: C++\n---------\nGolang\n\nREASONING:\nI prefer Golang for its simplicity and efficiency, particularly in building concurrent applications due to its goroutines and channels, which make it easy to write cleaner and more maintainable code. The strong emphasis on readability and its built-in tools for performance optimization are major advantages that align well with modern software development practices. Although C++ offers powerful features and greater control over system resources, its complexity and steeper learning curve can be daunting for many developers, making Golang a more appealing choice for rapid application development.\nReverse: Golang\n---------\nC++\n\nREASONING: \nI prefer Golang because of its simplicity and ease of use, which allows for rapid development and clean syntax. Its concurrency model is highly effective, making it well-suited for modern applications that require efficient handling of multiple tasks simultaneously. While C++ offers powerful features and performance advantages, the complexity associated with its syntax and memory management can be daunting for new developers, making Golang a more user-friendly choice overall."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1063677132147742
+        },
+        {
+          "item": "clojure",
+          "score": -1.2674165834489057
+        },
+        {
+          "item": "rust",
+          "score": -0.9843475741859746
+        },
+        {
+          "item": "python",
+          "score": -1.2417203189429944
+        },
+        {
+          "item": "javascript",
+          "score": -1.7933815226676233
+        },
+        {
+          "item": "dart",
+          "score": -1.7492527345580011
+        },
+        {
+          "item": "golang",
+          "score": -1.2845392422609836
+        },
+        {
+          "item": "c",
+          "score": -1.2186418618104768
+        },
+        {
+          "item": "c++",
+          "score": -1.292207563414305
+        },
+        {
+          "item": "c#",
+          "score": -1.5188325553261124
+        },
+        {
+          "item": "ruby",
+          "score": -1.0821347687877305
+        },
+        {
+          "item": "php",
+          "score": -1.8805321036221088
+        },
+        {
+          "item": "scala",
+          "score": -1.457809186242465
+        },
+        {
+          "item": "erlang",
+          "score": -1.5890880807705035
+        },
+        {
+          "item": "elixir",
+          "score": -1.183684604540759
+        },
+        {
+          "item": "java",
+          "score": -1.8868093106357782
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4578091862424651
+        },
+        {
+          "item": "swift",
+          "score": -0.8667921981552537
+        },
+        {
+          "item": "typescript",
+          "score": -1.1346296946057115
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685965.575658,
+      "comparison": {
+        "left": "c++",
+        "right": "scala",
+        "score": -2.5,
+        "explanation": "Forward: C++\n---------\nScala\n\nREASONING:\nI lean towards C++ for its versatility and performance, particularly in systems programming and applications where resource management is crucial. Its close-to-the-hardware capabilities allow for fine-tuned optimization, making it a preferred choice in game development and real-time simulations. On the other hand, while Scala offers impressive functional programming features and strong interoperability with Java, it may not match C++ in terms of performance-critical applications where low-level control is paramount.\nReverse: Scala\n---------\nC++\n\nREASONING:\nI would lean towards Scala due to its blend of functional and object-oriented programming paradigms, which allows for greater flexibility and concise code. The rich type system and compiled nature of Scala can contribute to fewer runtime errors and improved developer productivity. While C++ offers powerful low-level manipulation and performance benefits, Scala's modern features and integrated expression support make it more appealing for many contemporary software development tasks."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1102348470239205
+        },
+        {
+          "item": "clojure",
+          "score": -1.2723613166782248
+        },
+        {
+          "item": "rust",
+          "score": -0.9883475548828025
+        },
+        {
+          "item": "python",
+          "score": -1.2451536292484742
+        },
+        {
+          "item": "javascript",
+          "score": -1.7928464475401151
+        },
+        {
+          "item": "dart",
+          "score": -1.7487176582011952
+        },
+        {
+          "item": "golang",
+          "score": -1.2878603006723273
+        },
+        {
+          "item": "c",
+          "score": -1.223808312072532
+        },
+        {
+          "item": "c++",
+          "score": -1.3034553850637596
+        },
+        {
+          "item": "c#",
+          "score": -1.516081435469957
+        },
+        {
+          "item": "ruby",
+          "score": -1.086239930092223
+        },
+        {
+          "item": "php",
+          "score": -1.879997036808796
+        },
+        {
+          "item": "scala",
+          "score": -1.3877261274130739
+        },
+        {
+          "item": "erlang",
+          "score": -1.5753581961102503
+        },
+        {
+          "item": "elixir",
+          "score": -1.1875360908552919
+        },
+        {
+          "item": "java",
+          "score": -1.884058193329231
+        },
+        {
+          "item": "kotlin",
+          "score": -1.4440793229768947
+        },
+        {
+          "item": "swift",
+          "score": -0.8707229727507331
+        },
+        {
+          "item": "typescript",
+          "score": -1.1386665618670513
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685971.6813178,
+      "comparison": {
+        "left": "scala",
+        "right": "kotlin",
+        "score": 5.0,
+        "explanation": "Forward: Scala  \n---------  \nKotlin  \n\nREASONING: I lean towards Kotlin due to its modern syntax and design principles that prioritize developer productivity and safety, such as nullability features and extension functions. It seamlessly integrates with Java, making it a superb choice for Android development while providing a more concise and expressive way to write code. While I appreciate Scala's functional programming strengths and its powerful type system, Kotlin\u2019s simplicity and ease of use make it more appealing for everyday programming tasks.\nReverse: Kotlin\n---------\nScala\n\nREASONING:\nI prefer Kotlin due to its simplicity and modern syntax, which makes it more approachable for developers, especially those transitioning from Java. Kotlin emphasizes null safety and concise code, resulting in fewer runtime errors and a generally smoother development experience. While Scala offers powerful functional programming capabilities and excellent performance, its complexity can be off-putting for newcomers and may lead to longer learning curves."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1120933906126806
+        },
+        {
+          "item": "clojure",
+          "score": -1.2747421382402908
+        },
+        {
+          "item": "rust",
+          "score": -0.9902703814999279
+        },
+        {
+          "item": "python",
+          "score": -1.2468024535969802
+        },
+        {
+          "item": "javascript",
+          "score": -1.7925911889930917
+        },
+        {
+          "item": "dart",
+          "score": -1.7484623977535005
+        },
+        {
+          "item": "golang",
+          "score": -1.289454911109766
+        },
+        {
+          "item": "c",
+          "score": -1.2262968316941025
+        },
+        {
+          "item": "c++",
+          "score": -1.3089300554300094
+        },
+        {
+          "item": "c#",
+          "score": -1.5147740577627349
+        },
+        {
+          "item": "ruby",
+          "score": -1.0882136725104534
+        },
+        {
+          "item": "php",
+          "score": -1.8797417937219887
+        },
+        {
+          "item": "scala",
+          "score": -1.414965591111791
+        },
+        {
+          "item": "erlang",
+          "score": -1.5689529950673133
+        },
+        {
+          "item": "elixir",
+          "score": -1.189387064196195
+        },
+        {
+          "item": "java",
+          "score": -1.8827508148272498
+        },
+        {
+          "item": "kotlin",
+          "score": -1.3777219771562044
+        },
+        {
+          "item": "swift",
+          "score": -0.872612308747205
+        },
+        {
+          "item": "typescript",
+          "score": -1.1406072422357694
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685977.235998,
+      "comparison": {
+        "left": "c++",
+        "right": "kotlin",
+        "score": 0.0,
+        "explanation": "Forward: C++\n---------\nKotlin\n\nREASONING:\nI would lean towards Kotlin, primarily due to its modern design and focus on safety, which helps reduce common programming errors like null pointer exceptions. The seamless interoperability with Java also allows Kotlin to be a versatile choice for Android development, appealing to a broader range of developers. While C++ offers powerful performance and extensive control over system resources, it can be more complex and error-prone, making Kotlin a more user-friendly option for most use cases today.\nReverse: Kotlin\n---------\nC++\n\nREASONING:\nI prefer Kotlin for its modern syntax and the way it seamlessly integrates with existing Java frameworks, making it a versatile choice for Android development. It promotes safety features, such as null safety, which can significantly reduce runtime errors and enhance overall code reliability. While C++ offers powerful performance and is essential for systems programming, its steep learning curve and complexity can be daunting for many developers, making Kotlin a more appealing option for general application development today."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1140905246574555
+        },
+        {
+          "item": "clojure",
+          "score": -1.2773036988626898
+        },
+        {
+          "item": "rust",
+          "score": -0.9923369102070638
+        },
+        {
+          "item": "python",
+          "score": -1.248573340772563
+        },
+        {
+          "item": "javascript",
+          "score": -1.7923183189616014
+        },
+        {
+          "item": "dart",
+          "score": -1.748189528283037
+        },
+        {
+          "item": "golang",
+          "score": -1.291167348116181
+        },
+        {
+          "item": "c",
+          "score": -1.2289749577831464
+        },
+        {
+          "item": "c++",
+          "score": -1.3148643444920705
+        },
+        {
+          "item": "c#",
+          "score": -1.513379756647191
+        },
+        {
+          "item": "ruby",
+          "score": -1.0903351807458872
+        },
+        {
+          "item": "php",
+          "score": -1.879468919288409
+        },
+        {
+          "item": "scala",
+          "score": -1.4058749815960243
+        },
+        {
+          "item": "erlang",
+          "score": -1.562203639472013
+        },
+        {
+          "item": "elixir",
+          "score": -1.1913760284687964
+        },
+        {
+          "item": "java",
+          "score": -1.881356513643358
+        },
+        {
+          "item": "kotlin",
+          "score": -1.348901589733859
+        },
+        {
+          "item": "swift",
+          "score": -0.87464268133602
+        },
+        {
+          "item": "typescript",
+          "score": -1.142693048187508
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685982.232151,
+      "comparison": {
+        "left": "scala",
+        "right": "c#",
+        "score": -22.5,
+        "explanation": "Forward: Scala  \n-----  \nC#  \n\nREASONING:  \nI prefer Scala due to its ability to seamlessly integrate functional and object-oriented programming paradigms, which promotes more expressive and concise code. The strong type inference and immutability features in Scala also encourage safer and more maintainable codebases, especially for complex applications. While C# is a robust language with solid support for Windows applications and a large ecosystem, I find Scala's elegance and versatility more appealing for modern software development.\nReverse: C#  \n---------  \nScala  \n\nREASONING:  \nC# excels in its rich ecosystem, especially for Windows applications, and its strong support for object-oriented programming makes it a popular choice for enterprise solutions. On the other hand, Scala offers powerful functional programming features that can lead to concise and expressive code, especially for distributed systems using Apache Spark. While both languages have unique strengths, I appreciate the versatility and ease of use that C# provides for a broad range of applications, making it my preferred choice."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1143702116123542
+        },
+        {
+          "item": "clojure",
+          "score": -1.2760460638341093
+        },
+        {
+          "item": "rust",
+          "score": -0.992805621966547
+        },
+        {
+          "item": "python",
+          "score": -1.2571329795555894
+        },
+        {
+          "item": "javascript",
+          "score": -1.8401336590936697
+        },
+        {
+          "item": "dart",
+          "score": -1.7960048612087463
+        },
+        {
+          "item": "golang",
+          "score": -1.2887721263406344
+        },
+        {
+          "item": "c",
+          "score": -1.2279461885879346
+        },
+        {
+          "item": "c++",
+          "score": -1.296387964262816
+        },
+        {
+          "item": "c#",
+          "score": -1.5856089077511568
+        },
+        {
+          "item": "ruby",
+          "score": -1.0902670287179763
+        },
+        {
+          "item": "php",
+          "score": -1.9272843055465438
+        },
+        {
+          "item": "scala",
+          "score": -1.3405779889246079
+        },
+        {
+          "item": "erlang",
+          "score": -1.5459901706723125
+        },
+        {
+          "item": "elixir",
+          "score": -1.1936009075100744
+        },
+        {
+          "item": "java",
+          "score": -1.9535856748054456
+        },
+        {
+          "item": "kotlin",
+          "score": -1.3139745078824607
+        },
+        {
+          "item": "swift",
+          "score": -0.8759291815968601
+        },
+        {
+          "item": "typescript",
+          "score": -1.144162551985655
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685987.861353,
+      "comparison": {
+        "left": "c#",
+        "right": "dart",
+        "score": 0.0,
+        "explanation": "Forward: C#\n---------\nDart\n\nREASONING:\nI would choose C# due to its robust ecosystem, particularly for building Windows applications and game development with Unity, which makes it a highly versatile language. It also benefits from strong community support and extensive libraries, allowing for rapid development and problem-solving. Though Dart excels in building mobile applications with Flutter and offers modern features, C#'s established presence in diverse fields gives it the edge for a wider range of applications.\nReverse: Dart\n---------\nC#\n\nREASONING: I find C# to be more favorable due to its robust ecosystem and versatility in both game development and enterprise applications, particularly with its integration into the .NET framework. C# offers strong support for object-oriented programming and has extensive libraries and tools that enhance productivity. While Dart excels in mobile development, especially with Flutter, C# provides a wider range of opportunities for developers across different platforms and projects."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1164528776883107
+        },
+        {
+          "item": "clojure",
+          "score": -1.2789840968200827
+        },
+        {
+          "item": "rust",
+          "score": -0.994793319378457
+        },
+        {
+          "item": "python",
+          "score": -1.2612881189225882
+        },
+        {
+          "item": "javascript",
+          "score": -1.8064358482823384
+        },
+        {
+          "item": "dart",
+          "score": -1.6675492474089166
+        },
+        {
+          "item": "golang",
+          "score": -1.2918411480369276
+        },
+        {
+          "item": "c",
+          "score": -1.2307169244888585
+        },
+        {
+          "item": "c++",
+          "score": -1.3012344243196607
+        },
+        {
+          "item": "c#",
+          "score": -1.6006189416165089
+        },
+        {
+          "item": "ruby",
+          "score": -1.0925178556374988
+        },
+        {
+          "item": "php",
+          "score": -1.8935865432422316
+        },
+        {
+          "item": "scala",
+          "score": -1.3487091152668738
+        },
+        {
+          "item": "erlang",
+          "score": -1.5531063877514804
+        },
+        {
+          "item": "elixir",
+          "score": -1.194238534552006
+        },
+        {
+          "item": "java",
+          "score": -1.9685956631033403
+        },
+        {
+          "item": "kotlin",
+          "score": -1.3206106526147927
+        },
+        {
+          "item": "swift",
+          "score": -0.8772883608740202
+        },
+        {
+          "item": "typescript",
+          "score": -1.146439807491065
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685992.3130088,
+      "comparison": {
+        "left": "dart",
+        "right": "javascript",
+        "score": 10.0,
+        "explanation": "Forward: Dart\n---------\nJavascript\n\nREASONING:\nI would lean towards JavaScript due to its ubiquity and versatility, allowing developers to create dynamic web applications and enhance user experience seamlessly across different platforms. Dart, while beneficial for mobile and web development with its strong support for asynchronous programming, hasn't achieved the same level of widespread adoption as JavaScript, which has become an essential skill for many developers. Furthermore, the extensive ecosystem of libraries and frameworks available for JavaScript makes it a more attractive option for a wider range of projects and use cases.\nReverse: JavaScript\n---------\nDart\n\nREASONING:\nI lean towards JavaScript, as it is incredibly versatile and has become essential for web development, allowing developers to create dynamic and interactive web applications. Its vast ecosystem, with numerous libraries and frameworks, empowers a wide range of projects, from simple websites to complex web apps. While Dart has its advantages, particularly in mobile development with Flutter, JavaScript's ubiquity and the sheer volume of resources available make it the more appealing choice for broader programming needs."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1175571013025134
+        },
+        {
+          "item": "clojure",
+          "score": -1.280603591255055
+        },
+        {
+          "item": "rust",
+          "score": -0.9958404339588187
+        },
+        {
+          "item": "python",
+          "score": -1.263643604940401
+        },
+        {
+          "item": "javascript",
+          "score": -1.6587876647435928
+        },
+        {
+          "item": "dart",
+          "score": -1.724869281310766
+        },
+        {
+          "item": "golang",
+          "score": -1.2935396937331054
+        },
+        {
+          "item": "c",
+          "score": -1.2322355119659758
+        },
+        {
+          "item": "c++",
+          "score": -1.3040094365721904
+        },
+        {
+          "item": "c#",
+          "score": -1.609687747710779
+        },
+        {
+          "item": "ruby",
+          "score": -1.0937232505904981
+        },
+        {
+          "item": "php",
+          "score": -1.874509646266313
+        },
+        {
+          "item": "scala",
+          "score": -1.3534921584043194
+        },
+        {
+          "item": "erlang",
+          "score": -1.5572663659547046
+        },
+        {
+          "item": "elixir",
+          "score": -1.1944759546290828
+        },
+        {
+          "item": "java",
+          "score": -1.9776644559404803
+        },
+        {
+          "item": "kotlin",
+          "score": -1.3244767286995998
+        },
+        {
+          "item": "swift",
+          "score": -0.8779580233363652
+        },
+        {
+          "item": "typescript",
+          "score": -1.1476611083443629
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739685997.550415,
+      "comparison": {
+        "left": "c#",
+        "right": "javascript",
+        "score": 2.5,
+        "explanation": "Forward: C#\n---------\nJavaScript\n\nREASONING:\nI lean towards JavaScript due to its versatility and ubiquity in web development, making it essential for both front-end and back-end applications. With the rise of frameworks like React, Vue, and Node.js, JavaScript has become a cornerstone of modern development, allowing for the creation of dynamic, interactive user experiences. While C# offers strong performance and is excellent for enterprise applications, JavaScript's community support and ease of integration across platforms make it more appealing to me.\nReverse: JavaScript  \n---------  \nC#  \n\nREASONING:  \nI would lean toward JavaScript because of its pivotal role in web development and its versatility across both front-end and back-end environments. The ability to create interactive user experiences in real-time through JavaScript's frameworks, like React and Node.js, underscores its importance in modern software development. While C# is an excellent language known for its performance and strong typing, the widespread adoption and flexibility of JavaScript make it a more universally appealing choice."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1184104155285373
+        },
+        {
+          "item": "clojure",
+          "score": -1.2818280729869458
+        },
+        {
+          "item": "rust",
+          "score": -0.9966526577445823
+        },
+        {
+          "item": "python",
+          "score": -1.2653995670810732
+        },
+        {
+          "item": "javascript",
+          "score": -1.617995300990804
+        },
+        {
+          "item": "dart",
+          "score": -1.711297923489449
+        },
+        {
+          "item": "golang",
+          "score": -1.2948211859944663
+        },
+        {
+          "item": "c",
+          "score": -1.2333872469722826
+        },
+        {
+          "item": "c++",
+          "score": -1.3060690378096649
+        },
+        {
+          "item": "c#",
+          "score": -1.6163641550843055
+        },
+        {
+          "item": "ruby",
+          "score": -1.0946493822178467
+        },
+        {
+          "item": "php",
+          "score": -1.8613997511790983
+        },
+        {
+          "item": "scala",
+          "score": -1.3570121684495133
+        },
+        {
+          "item": "erlang",
+          "score": -1.5603319823479123
+        },
+        {
+          "item": "elixir",
+          "score": -1.19470658537619
+        },
+        {
+          "item": "java",
+          "score": -1.9843408380666985
+        },
+        {
+          "item": "kotlin",
+          "score": -1.3273283899030317
+        },
+        {
+          "item": "swift",
+          "score": -0.8784988987018704
+        },
+        {
+          "item": "typescript",
+          "score": -1.1485986912511812
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739686001.426844,
+      "comparison": {
+        "left": "php",
+        "right": "java",
+        "score": 20.0,
+        "explanation": "Forward: PHP  \n---------  \nJava  \n\nREASONING: I prefer Java because of its versatility and robustness, which have made it a staple in enterprise-level applications and Android development. While PHP is great for web development, it can sometimes be less structured, leading to potential maintainability issues in larger projects. Java's strong emphasis on object-oriented programming and its mature ecosystem support better overall application architecture and scalability.\nReverse: Java  \n---------  \nPHP  \n\nREASONING: I would lean towards Java, as it is a versatile and powerful programming language known for its portability and robustness, making it a popular choice for large-scale enterprise applications. The strong emphasis on object-oriented programming in Java promotes better code organization and reusability, which can lead to more maintainable software in the long run. While PHP is excellent for web development due to its simplicity and speed, Java's widespread use in various domains gives it an edge in terms of career opportunities and community support."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1217307032385335
+        },
+        {
+          "item": "clojure",
+          "score": -1.2839652394548564
+        },
+        {
+          "item": "rust",
+          "score": -1.0001040627351212
+        },
+        {
+          "item": "python",
+          "score": -1.2658464599267583
+        },
+        {
+          "item": "javascript",
+          "score": -1.6263810948267388
+        },
+        {
+          "item": "dart",
+          "score": -1.7203627734367792
+        },
+        {
+          "item": "golang",
+          "score": -1.2967768233134584
+        },
+        {
+          "item": "c",
+          "score": -1.2357561228469256
+        },
+        {
+          "item": "c++",
+          "score": -1.3055522494067653
+        },
+        {
+          "item": "c#",
+          "score": -1.6013721907025062
+        },
+        {
+          "item": "ruby",
+          "score": -1.097737384726736
+        },
+        {
+          "item": "php",
+          "score": -1.9109357226100647
+        },
+        {
+          "item": "scala",
+          "score": -1.3518808405817253
+        },
+        {
+          "item": "erlang",
+          "score": -1.5566328433331482
+        },
+        {
+          "item": "elixir",
+          "score": -1.2000166996105346
+        },
+        {
+          "item": "java",
+          "score": -1.7930329031727816
+        },
+        {
+          "item": "kotlin",
+          "score": -1.32430469883645
+        },
+        {
+          "item": "swift",
+          "score": -0.8828168359145147
+        },
+        {
+          "item": "typescript",
+          "score": -1.151650174253096
+        }
+      ],
+      "unsorted_items": []
+    },
+    {
+      "timestamp": 1739686005.580759,
+      "comparison": {
+        "left": "dart",
+        "right": "java",
+        "score": 0.0,
+        "explanation": "Forward: Dart  \n---------  \nJava  \n\nREASONING: I prefer Dart due to its modern features and strong support for building cross-platform applications, particularly with the Flutter framework, which allows for seamless development across mobile, web, and desktop. Dart's syntax is concise and easy to learn, making it attractive for developers who want to quickly prototype and iterate on their applications. While Java is a robust, time-tested language with a broad ecosystem and a major presence in enterprise environments, I find Dart's versatility and ease of use more appealing for contemporary development needs.\nReverse: Java  \n---------  \nDart  \n\nREASONING: I would lean toward Java due to its long-standing presence in the software development community and its robust ecosystem, which includes extensive libraries and frameworks that facilitate enterprise-level application development. Additionally, Java's platform independence, thanks to the Java Virtual Machine (JVM), allows applications to run on any device that supports it, enhancing its versatility and portability. Although Dart has gained popularity, particularly for mobile app development with Flutter, it has not yet reached the same level of widespread adoption and support as Java."
+      },
+      "current_rankings": [
+        {
+          "item": "haskell",
+          "score": -1.1217174906430836
+        },
+        {
+          "item": "clojure",
+          "score": -1.2839175867781625
+        },
+        {
+          "item": "rust",
+          "score": -1.000094672825887
+        },
+        {
+          "item": "python",
+          "score": -1.2657497714314427
+        },
+        {
+          "item": "javascript",
+          "score": -1.6314153358834163
+        },
+        {
+          "item": "dart",
+          "score": -1.7340851567834892
+        },
+        {
+          "item": "golang",
+          "score": -1.296723894986374
+        },
+        {
+          "item": "c",
+          "score": -1.2357152075473434
+        },
+        {
+          "item": "c++",
+          "score": -1.3054276917730305
+        },
+        {
+          "item": "c#",
+          "score": -1.6008365819606505
+        },
+        {
+          "item": "ruby",
+          "score": -1.0977174028050478
+        },
+        {
+          "item": "php",
+          "score": -1.9123463423321352
+        },
+        {
+          "item": "scala",
+          "score": -1.3516237109993532
+        },
+        {
+          "item": "erlang",
+          "score": -1.5564167043910342
+        },
+        {
+          "item": "elixir",
+          "score": -1.2000616282851817
+        },
+        {
+          "item": "java",
+          "score": -1.7728006905084626
+        },
+        {
+          "item": "kotlin",
+          "score": -1.3241079402068006
+        },
+        {
+          "item": "swift",
+          "score": -0.8828327394605254
+        },
+        {
+          "item": "typescript",
+          "score": -1.1516291284089857
+        }
+      ],
+      "unsorted_items": []
+    }
+  ],
+  "final_matrix": [
+    [
+      0.0,
+      0.0,
+      60.0,
+      0.0,
+      0.0,
+      0.0,
+      27.500000000000004,
+      0.0,
+      0.0,
+      0.0,
+      52.5,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      50.0
+    ],
+    [
+      0.0,
+      0.0,
+      60.0,
+      52.5,
+      0.0,
+      0.0,
+      57.49999999999999,
+      42.5,
+      50.0,
+      0.0,
+      65.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      60.0
+    ],
+    [
+      40.0,
+      40.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      42.5,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      40.0,
+      0.0,
+      0.0,
+      52.5,
+      30.0
+    ],
+    [
+      0.0,
+      47.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      50.0,
+      0.0,
+      40.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      52.5
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      40.0,
+      0.0,
+      0.0,
+      0.0,
+      47.5,
+      0.0,
+      44.99999999999999,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      60.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      0.0,
+      42.50000000000001,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      72.5,
+      42.5,
+      57.49999999999999,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      47.5,
+      0.0,
+      80.0,
+      0.0,
+      0.0,
+      25.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      57.49999999999999,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      52.5,
+      0.0,
+      45.0,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      52.5,
+      47.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      47.5,
+      42.50000000000001,
+      0.0,
+      0.0,
+      50.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      60.0,
+      52.5,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      42.5,
+      72.5,
+      45.0,
+      0.0,
+      30.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      47.5,
+      35.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      20.0,
+      55.00000000000001,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      57.49999999999999
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      55.00000000000001,
+      57.49999999999999,
+      0.0,
+      0.0,
+      0.0,
+      57.49999999999999,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      90.0,
+      70.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      52.5,
+      27.500000000000004,
+      0.0,
+      0.0,
+      0.0,
+      42.50000000000001,
+      0.0,
+      0.0,
+      55.00000000000001,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      75.0,
+      0.0,
+      57.49999999999999,
+      55.00000000000001,
+      0.0,
+      0.0,
+      57.49999999999999,
+      0.0,
+      0.0,
+      0.0,
+      57.49999999999999,
+      0.0,
+      0.0
+    ],
+    [
+      50.0,
+      0.0,
+      60.0,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      50.0,
+      0.0,
+      0.0,
+      50.0,
+      9.999999999999998,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      72.5,
+      55.00000000000001
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      70.0,
+      0.0,
+      30.000000000000004,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      44.99999999999999,
+      42.50000000000001,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      47.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      27.500000000000004,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      50.0,
+      40.0,
+      70.0,
+      47.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      42.50000000000001,
+      0.0,
+      0.0,
+      0.0,
+      44.99999999999999,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ]
+}

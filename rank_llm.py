@@ -8,9 +8,10 @@ import random
 from test_prompting import get_llm_comparison
 
 class Ranker:
-    def __init__(self, criteria, items):
+    def __init__(self, criteria, items, model_name):
         self.criteria = criteria
         self.items = items
+        self.model_name = model_name
         self.n = len(items)
         self.matrix = np.zeros((self.n, self.n))
         self.scores = np.ones(self.n) / self.n
@@ -56,7 +57,7 @@ class Ranker:
         
         return i, j
 
-    def run(self):
+    def run(self, output_file):
         """Run the full ranking process"""
         while True:
             # Get unsorted indices
@@ -78,7 +79,8 @@ class Ranker:
                 score1, explanation1 = get_llm_comparison(
                     self.items[left_idx],
                     self.items[right_idx],
-                    self.criteria
+                    self.criteria,
+                    model=self.model_name
                 )
                 print(f"Forward explanation: {explanation1}, score: {score1}")
                 
@@ -86,7 +88,8 @@ class Ranker:
                 score2, explanation2 = get_llm_comparison(
                     self.items[right_idx],
                     self.items[left_idx],
-                    self.criteria
+                    self.criteria,
+                    model=self.model_name
                 )
                 print(f"Reverse explanation: {explanation2}, score: {score2}")
                 
@@ -111,7 +114,7 @@ class Ranker:
                         "explanation": f"Forward: {explanation1}\nReverse: {explanation2}"
                     },
                     "current_rankings": [
-                        {"item": item, "score": float(score)}
+                        {"item": item, "score": float(np.log10(max(score, 1e-10)))}  # Apply log10, with minimum value to prevent -inf
                         for item, score in zip(self.items, self.scores)
                         if item not in [self.items[i] for i in unsorted_indices]
                     ],
@@ -119,7 +122,7 @@ class Ranker:
                 })
                 
                 # Save results after each comparison
-                self.save_results('ranking_results.json')
+                self.save_results(output_file)
                 
                 # Print progress
                 print(f"Compared: {self.items[left_idx]} vs {self.items[right_idx]}")
@@ -150,23 +153,27 @@ class Ranker:
         return weight_a, weight_b
 
 def main():
-    if len(sys.argv) != 2:
-        print("Usage: python rank_llm.py input.txt")
+    if len(sys.argv) != 3:
+        print("Usage: python rank_llm.py input.txt model_name")
         sys.exit(1)
     
     # Read input
-    with open(sys.argv[1]) as f:
+    input_file = sys.argv[1]
+    model_name = sys.argv[2]
+    safe_model_name = model_name.replace('/', '-')  # Sanitize only for filename
+    
+    with open(input_file) as f:
         lines = f.readlines()
         criteria = lines[0].strip()
         items = [line.strip() for line in lines[1:] if line.strip()]
     
     # Run ranking
-    ranker = Ranker(criteria, items)
-    ranker.run()
+    ranker = Ranker(criteria, items, model_name)
     
-    # Save results
-    output_file = 'ranking_results.json'
-    ranker.save_results(output_file)
+    # Create output filename using sanitized model name
+    output_file = f"{input_file.rsplit('.', 1)[0]}_{safe_model_name}.json"
+    ranker.run(output_file)
+    
     print(f"\nResults saved to {output_file}")
 
 if __name__ == "__main__":

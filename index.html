@@ -83,14 +83,15 @@
                         .then(files => files.filter(f => f.endsWith('.json')))
             });
 
-            // Query for selected file data
-            const { data, isLoading, isError } = useQuery({
-                queryKey: ['fileData', selectedFile],
-                queryFn: () => 
-                    fetch(selectedFile).then(res => res.json()),
-                enabled: !!selectedFile,
-            });
+            // Update URL when file changes
+            useEffect(() => {
+                if (selectedFile) {
+                    const newUrl = `${window.location.pathname}?file=${selectedFile}`;
+                    window.history.pushState({}, '', newUrl);
+                }
+            }, [selectedFile]);
 
+            // Read URL parameter on mount
             useEffect(() => {
                 const params = new URLSearchParams(window.location.search);
                 const fileParam = params.get('file');
@@ -98,6 +99,42 @@
                     setSelectedFile(fileParam);
                 }
             }, [files]);
+
+            // Handle browser back/forward buttons
+            useEffect(() => {
+                const handlePopState = () => {
+                    const params = new URLSearchParams(window.location.search);
+                    const fileParam = params.get('file');
+                    if (fileParam && files.includes(fileParam)) {
+                        setSelectedFile(fileParam);
+                    } else {
+                        setSelectedFile('');
+                    }
+                };
+
+                window.addEventListener('popstate', handlePopState);
+                return () => window.removeEventListener('popstate', handlePopState);
+            }, [files]);
+
+            // Query for selected file data
+            const { data, isLoading, isError } = useQuery({
+                queryKey: ['fileData', selectedFile],
+                queryFn: () => 
+                    fetch(selectedFile).then(res => res.json()),
+                enabled: !!selectedFile,
+                onSuccess: (newData) => {
+                    // Only reset to beginning if this is a new file
+                    if (!data) {
+                        setCurrentStep(0);  // Start at beginning instead of end
+                        setIsPlaying(true);
+                    } else if (currentStep >= data.history.length - 1) {
+                        // If we're at the end, move to the new end
+                        setCurrentStep(newData.history.length - 1);
+                    }
+                },
+                refetchInterval: 5000,
+                refetchIntervalInBackground: true
+            });
 
             // Chart effect
             useEffect(() => {
@@ -130,6 +167,9 @@
                             }
                         }
                     });
+
+                    // Call updateChart after initialization
+                    updateChart();
                 }
 
                 return () => {
@@ -139,9 +179,14 @@
                 };
             }, [data]);
 
+            // Also add an effect to update chart when currentStep changes
+            useEffect(() => {
+                updateChart();
+            }, [currentStep]);
+
             // Playback effect
             useEffect(() => {
-                if (isPlaying && data && currentStep < data.history.length) {
+                if (isPlaying && data && currentStep < data.history.length - 1) {
                     const timer = setTimeout(() => {
                         setCurrentStep(step => step + 1);
                         updateChart();
@@ -153,13 +198,19 @@
             const updateChart = () => {
                 if (!data || !chartInstance.current) return;
                 
-                const step = data.history[currentStep];
                 const chart = chartInstance.current;
                 
-                chart.data.labels.push(currentStep + 1);
+                // Generate labels from 1 to currentStep + 1
+                chart.data.labels = Array.from({length: currentStep + 1}, (_, i) => i + 1);
+                
+                // Update each dataset with all points up to currentStep
                 data.items.forEach((item, i) => {
-                    const ranking = step.current_rankings.find(r => r.item === item);
-                    chart.data.datasets[i].data.push(ranking ? ranking.score : null);
+                    chart.data.datasets[i].data = data.history
+                        .slice(0, currentStep + 1)
+                        .map(step => {
+                            const ranking = step.current_rankings.find(r => r.item === item);
+                            return ranking ? ranking.score : null;
+                        });
                 });
                 
                 chart.update();
@@ -226,15 +277,17 @@
                                 <span>{currentStep} / {data.history.length - 1}</span>
                             </div>
                         )}
+                        <div>
                         <input 
                             type="range" 
-                            min="0.25" 
-                            max="4" 
-                            step="0.25" 
-                            value={playbackSpeed}
-                            onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
-                        />
-                        <span>{playbackSpeed}x</span>
+                                min="0.25" 
+                                max="4" 
+                                step="0.25" 
+                                value={playbackSpeed}
+                                onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
+                            />
+                            <span>{playbackSpeed}x</span>
+                        </div>
                     </div>
 
                     <div className="chart-container">
