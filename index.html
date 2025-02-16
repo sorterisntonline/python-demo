@@ -23,6 +23,19 @@
             width: 100%;
             height: 400px;
             margin: 20px 0;
+            display: flex;
+            gap: 20px;
+        }
+        .chart-wrapper {
+            flex: 3;
+            position: relative;
+        }
+        .rankings-legend {
+            flex: 1;
+            padding: 20px;
+            border-left: 1px solid #ccc;
+            overflow-y: auto;
+            max-height: 400px;
         }
         .content {
             display: flex;
@@ -184,24 +197,12 @@
                             },
                             plugins: {
                                 legend: {
-                                    position: 'right',
-                                    labels: {
-                                        sort: (a, b) => {
-                                            // Get current rankings
-                                            const currentHistory = data.history[currentStep];
-                                            if (!currentHistory) return 0;
-                                            
-                                            // Find scores for the items
-                                            const rankingA = currentHistory.current_rankings.find(r => r.item === a.text);
-                                            const rankingB = currentHistory.current_rankings.find(r => r.item === b.text);
-                                            const scoreA = rankingA ? rankingA.score : 0;
-                                            const scoreB = rankingB ? rankingB.score : 0;
-                                            
-                                            // Sort in descending order
-                                            return scoreB - scoreA;
-                                        }
-                                    }
+                                    display: false
                                 }
+                            },
+                            hover: {
+                                mode: 'dataset',
+                                intersect: false
                             }
                         }
                     });
@@ -329,12 +330,11 @@
                     </div>
 
                     <div className="chart-container">
-                        <canvas ref={chartRef}></canvas>
-                    </div>
-
-                    <div className="content">
-                        <div className="rankings">
-                            <h2>Current Rankings</h2>
+                        <div className="chart-wrapper">
+                            <canvas ref={chartRef}></canvas>
+                        </div>
+                        <div className="rankings-legend">
+                            <h3>Current Rankings</h3>
                             {currentHistory && currentHistory.current_rankings
                                 .sort((a, b) => b.score - a.score)
                                 .map((r, i) => (
@@ -349,7 +349,11 @@
                                     <div key={item}>• {item}</div>
                                 ))
                             }
-                            
+                        </div>
+                    </div>
+
+                    <div className="content">
+                        <div className="rankings">
                             <h3>Comparison Matrix</h3>
                             {data && data.final_matrix && (
                                 <table style={{ borderCollapse: 'collapse', fontSize: '0.8em' }}>
