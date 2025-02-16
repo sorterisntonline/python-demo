@@ -6,6 +6,7 @@ import json
 import time
 import random
 from test_prompting import get_llm_comparison
+import os
 
 class Ranker:
     def __init__(self, criteria, items, model_name):
@@ -136,11 +137,31 @@ class Ranker:
 
     def save_results(self, output_file):
         """Save the ranking history to JSON"""
+        # Create detailed matrix with individual comparisons
+        detailed_matrix = []
+        for i in range(self.n):
+            row = []
+            for j in range(self.n):
+                comparison = {
+                    "weight": float(self.matrix[i,j]),
+                    "details": None
+                }
+                # Look through history to find this comparison's details
+                for step in self.history:
+                    if (step["comparison"]["left"] == self.items[i] and 
+                        step["comparison"]["right"] == self.items[j]):
+                        comparison["details"] = {
+                            "score": step["comparison"]["score"],
+                            "explanation": step["comparison"]["explanation"]
+                        }
+                row.append(comparison)
+            detailed_matrix.append(row)
+
         results = {
             "criteria": self.criteria,
             "items": self.items,
             "history": self.history,
-            "final_matrix": self.matrix.tolist()
+            "final_matrix": detailed_matrix
         }
         with open(output_file, 'w') as f:
             json.dump(results, f, indent=2)
@@ -171,7 +192,15 @@ def main():
     ranker = Ranker(criteria, items, model_name)
     
     # Create output filename using sanitized model name
-    output_file = f"{input_file.rsplit('.', 1)[0]}_{safe_model_name}.json"
+    base_output_file = f"{input_file.rsplit('.', 1)[0]}_{safe_model_name}.json"
+    output_file = base_output_file
+    
+    # Add numbered suffix if file exists
+    trial_num = 1
+    while os.path.exists(output_file):
+        output_file = f"{base_output_file.rsplit('.', 1)[0]}-{trial_num}.json"
+        trial_num += 1
+    
     ranker.run(output_file)
     
     print(f"\nResults saved to {output_file}")

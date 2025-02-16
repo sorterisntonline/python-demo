@@ -9,7 +9,7 @@ def home():
 
 @app.route('/list-files')
 def list_files():
-    files = [f for f in os.listdir('.') if os.path.isfile(f)]
+    files = sorted([f for f in os.listdir('.') if os.path.isfile(f)])
     return jsonify(files)
 
 @app.route('/<path:filename>')

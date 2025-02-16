@@ -54,6 +54,25 @@
             cursor: pointer;
         }
         .loading { text-align: center; padding: 2rem; }
+        .dialog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .dialog-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+        }
     </style>
 </head>
 
@@ -73,6 +92,7 @@
             const [playbackSpeed, setPlaybackSpeed] = useState(1);
             const chartRef = useRef(null);
             const chartInstance = useRef(null);
+            const [dialogData, setDialogData] = useState(null);
 
             // Query for file list
             const { data: files = [] } = useQuery({
@@ -311,26 +331,73 @@
                                     <div key={item}>• {item}</div>
                                 ))
                             }
-                        </div>
-                        
-                        <div className="history">
-                            <h2>Comparison History</h2>
-                            {data && data.history && 
-                                data.history
-                                    .slice(0, currentStep + 1)
-                                    .reverse()
-                                    .map((step, i) => (
-                                        <div key={i} className="comparison">
-                                            <strong>
-                                                {step.comparison.left} → {step.comparison.right} → 
-                                                {step.comparison.score >= 0 ? '+' : ''}{step.comparison.score}
-                                            </strong>
-                                            <p>{step.comparison.explanation}</p>
-                                        </div>
-                                    ))
-                            }
+                            
+                            <h3>Comparison Matrix</h3>
+                            {data && data.final_matrix && (
+                                <table style={{ borderCollapse: 'collapse', fontSize: '0.8em' }}>
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            {data.items.map(item => (
+                                                <th key={item} style={{ padding: '4px' }}>{item}</th>
+                                            ))}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {data.items.map((row_item, i) => (
+                                            <tr key={row_item}>
+                                                <td style={{ padding: '4px' }}>{row_item}</td>
+                                                {data.final_matrix[i].map((cell, j) => {
+                                                    const mirrorCell = data.final_matrix[j][i];
+                                                    const details = cell.details || (mirrorCell && mirrorCell.details);
+                                                    
+                                                    // Calculate color based on weight
+                                                    let backgroundColor = 'white';
+                                                    if (cell.weight > 0) {
+                                                        if (cell.weight < 50) {
+                                                            const intensity = Math.floor((cell.weight / 50) * 255);
+                                                            backgroundColor = `rgb(255, ${intensity}, ${intensity})`;
+                                                        } else {
+                                                            const intensity = Math.floor(((100 - cell.weight) / 50) * 255);
+                                                            backgroundColor = `rgb(${intensity}, 255, ${intensity})`;
+                                                        }
+                                                    }
+                                                    
+                                                    return (
+                                                        <td key={j} style={{ 
+                                                            padding: '4px', 
+                                                            border: '1px solid #ccc',
+                                                            cursor: details ? 'pointer' : 'default',
+                                                            backgroundColor,
+                                                            color: 'inherit'
+                                                        }}
+                                                        onClick={() => {
+                                                            if (details) {
+                                                                setDialogData(details);
+                                                            }
+                                                        }}>
+                                                            {i === j ? '×' : cell.weight > 0 ? cell.weight.toFixed(1) : ''}
+                                                        </td>
+                                                    );
+                                                })}
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            )}
                         </div>
                     </div>
+
+                    {dialogData && (
+                        <div className="dialog-overlay" onClick={() => setDialogData(null)}>
+                            <div className="dialog-content" onClick={e => e.stopPropagation()}>
+                                <h3>Comparison Details</h3>
+                                <p><strong>Score: </strong>{dialogData.score}</p>
+                                <p>{dialogData.explanation}</p>
+                                <button onClick={() => setDialogData(null)}>Close</button>
+                            </div>
+                        </div>
+                    )}
                 </div>
             );
         }
