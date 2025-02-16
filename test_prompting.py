@@ -4,7 +4,7 @@ import requests
 import json
 from typing import Tuple
 
-def get_llm_comparison(item_a: str, item_b: str, criteria: str, model: str = "gpt-4") -> Tuple[int, str]:
+def get_llm_comparison(item_a: str, item_b: str, criteria: str, model: str = "anthropic/claude-3.5-sonnet") -> Tuple[int, str]:
     """
     Get LLM comparison between two items
     Returns (score, explanation) where score is between -50 and +50
@@ -24,14 +24,14 @@ A: {item_a}
 B: {item_b}
 
 Please compare these items by:
-1. Explain your reasoning in one sentence
-2. Finally, provide a score from -50 (strongly favor A) to +50 (strongly favor B)
+1. Explain your reasoning in three sentences
+2. Finally, provide a SCORE: from -50 (strongly favor A) to +50 (strongly favor B)
 
 Your response should be structured like this example:
 A: Soccer
 B: Football
 REASONING:
-Football is a better spectator sport, because it builds tension better than soccer.
+I'd have to go with soccer, as I'm captivated by the continuous flow of play and the way it demands such precise footwork and spatial awareness. There's something mesmerizing about watching skilled players weave through defenses and execute perfectly timed passes without using their hands. While I respect the strategic complexity of American football, the global nature of soccer and its accessibility to players of all backgrounds really resonates with me.
 SCORE: +30
 
 Your response:"""
@@ -62,7 +62,7 @@ Your response:"""
     text = response.json()['choices'][0]['message']['content']
     
     # Find last number with SCORE: prefix
-    score_match = re.search(r'SCORE:\s*([+-]?\d+)\s*$', text)
+    score_match = re.search(r'SCORE:\s*([+-]?\d+)(?:\s|$)', text)
     if not score_match:
         raise ValueError(f"Could not find score in response: {text}")
     

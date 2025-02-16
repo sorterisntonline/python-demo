@@ -1,10 +1,17 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <title>Ranking Replay</title>
+    
+    <!-- External Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
+    <script src="https://unpkg.com/@tanstack/react-query@4/build/umd/index.production.js"></script>
+    
+    <!-- Styles -->
     <style>
         .container {
             display: flex;
@@ -46,213 +53,245 @@
             font-size: 20px;
             cursor: pointer;
         }
+        .loading { text-align: center; padding: 2rem; }
     </style>
 </head>
+
 <body>
-    <div class="container">
-        <div class="controls">
-            <button id="playPauseBtn">⏵</button>
-            <input type="range" id="speedSlider" min="0.25" max="4" step="0.25" value="1">
-            <span id="speedLabel">1x</span>
-            <input type="range" id="timeSlider" min="0" value="0">
-            <span id="stepLabel">0 / 0</span>
-        </div>
-        <div class="chart-container">
-            <canvas id="rankingChart"></canvas>
-        </div>
-        <div class="content">
-            <div class="rankings">
-                <h2>Current Rankings</h2>
-                <div id="rankings-list"></div>
-                <h3>Unsorted Items</h3>
-                <div id="unsorted-list"></div>
-            </div>
-            <div class="history">
-                <h2>Comparison History</h2>
-                <div id="history-list"></div>
-            </div>
-        </div>
-    </div>
-    
-    <script>
-        async function loadAndDisplayRankings() {
-            const response = await fetch('ranking_results.json');
-            const data = await response.json();
-            
-            // Prepare data for chart
-            const chartData = {
-                labels: [],
-                datasets: data.items.map((item, i) => ({
-                    label: item,
-                    data: [],
-                    borderColor: `hsl(${(i * 360) / data.items.length}, 70%, 50%)`,
-                    tension: 0.4
-                }))
-            };
+    <div id="root"></div>
 
-            // Create chart
-            const ctx = document.getElementById('rankingChart').getContext('2d');
-            const chart = new Chart(ctx, {
-                type: 'line',
-                data: chartData,
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    animation: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            zoom: {
-                                wheel: {
-                                    enabled: true
-                                },
-                                pinch: {
-                                    enabled: true
-                                },
-                                mode: 'y'
-                            },
-                            pan: {
-                                enabled: true,
-                                mode: 'y'
-                            }
-                        },
-                        x: {
-                            zoom: {
-                                wheel: {
-                                    enabled: true
-                                },
-                                pinch: {
-                                    enabled: true
-                                },
-                                mode: 'y'
-                            },
-                            pan: {
-                                enabled: true,
-                                mode: 'y'
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            position: 'right'
-                        },
-                        zoom: {
-                            zoom: {
-                                wheel: {
-                                    enabled: true
-                                },
-                                pinch: {
-                                    enabled: true
-                                },
-                                mode: 'y'
-                            },
-                            pan: {
-                                enabled: true,
-                                mode: 'y'
-                            }
-                        }
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { QueryClient, QueryClientProvider, useQuery } = ReactQuery;
+
+        const queryClient = new QueryClient();
+
+        function RankingApp() {
+            const [selectedFile, setSelectedFile] = useState('');
+            const [currentStep, setCurrentStep] = useState(0);
+            const [isPlaying, setIsPlaying] = useState(false);
+            const [playbackSpeed, setPlaybackSpeed] = useState(1);
+            const chartRef = useRef(null);
+            const chartInstance = useRef(null);
+
+            // Query for file list
+            const { data: files = [] } = useQuery({
+                queryKey: ['files'],
+                queryFn: () => 
+                    fetch('/list-files')
+                        .then(res => res.json())
+                        .then(files => files.filter(f => f.endsWith('.json')))
+            });
+
+            // Query for selected file data
+            const { data, isLoading, isError } = useQuery({
+                queryKey: ['fileData', selectedFile],
+                queryFn: () => 
+                    fetch(selectedFile).then(res => res.json()),
+                enabled: !!selectedFile,
+            });
+
+            useEffect(() => {
+                const params = new URLSearchParams(window.location.search);
+                const fileParam = params.get('file');
+                if (fileParam && files.includes(fileParam)) {
+                    setSelectedFile(fileParam);
+                }
+            }, [files]);
+
+            // Chart effect
+            useEffect(() => {
+                if (data && data.items && chartRef.current) {
+                    if (chartInstance.current) {
+                        chartInstance.current.destroy();
                     }
+
+                    const ctx = chartRef.current.getContext('2d');
+                    chartInstance.current = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: [],
+                            datasets: data.items.map((item, i) => ({
+                                label: item,
+                                data: [],
+                                borderColor: `hsl(${(i * 360) / data.items.length}, 70%, 50%)`,
+                                tension: 0.4
+                            }))
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            animation: false,
+                            scales: {
+                                y: { beginAtZero: true }
+                            },
+                            plugins: {
+                                legend: { position: 'right' }
+                            }
+                        }
+                    });
                 }
-            });
 
-            let currentStep = 0;
-            
-            let isPlaying = true;
-            let playbackSpeed = 1;
-            const playPauseBtn = document.getElementById('playPauseBtn');
-            const speedSlider = document.getElementById('speedSlider');
-            const timeSlider = document.getElementById('timeSlider');
-            const speedLabel = document.getElementById('speedLabel');
-            const stepLabel = document.getElementById('stepLabel');
+                return () => {
+                    if (chartInstance.current) {
+                        chartInstance.current.destroy();
+                    }
+                };
+            }, [data]);
 
-            // Set max value for time slider
-            timeSlider.max = data.history.length - 1;
-            stepLabel.textContent = `0 / ${data.history.length - 1}`;
-
-            playPauseBtn.addEventListener('click', () => {
-                isPlaying = !isPlaying;
-                playPauseBtn.textContent = isPlaying ? '⏸' : '⏵';
-                if (isPlaying && currentStep < data.history.length) {
-                    updateDisplay();
+            // Playback effect
+            useEffect(() => {
+                if (isPlaying && data && currentStep < data.history.length) {
+                    const timer = setTimeout(() => {
+                        setCurrentStep(step => step + 1);
+                        updateChart();
+                    }, 1000 / playbackSpeed);
+                    return () => clearTimeout(timer);
                 }
-            });
+            }, [isPlaying, currentStep, data, playbackSpeed]);
 
-            speedSlider.addEventListener('input', (e) => {
-                playbackSpeed = parseFloat(e.target.value);
-                speedLabel.textContent = `${playbackSpeed}x`;
-            });
-
-            timeSlider.addEventListener('input', (e) => {
-                const newStep = parseInt(e.target.value);
-                // Clear existing display
-                document.getElementById('rankings-list').innerHTML = '';
-                document.getElementById('unsorted-list').innerHTML = '';
-                document.getElementById('history-list').innerHTML = '';
-                chartData.labels = [];
-                chartData.datasets.forEach(dataset => dataset.data = []);
-                
-                // Replay up to new step
-                currentStep = 0;
-                while (currentStep <= newStep) {
-                    const step = data.history[currentStep];
-                    updateDisplayStep(step);
-                    currentStep++;
-                }
-                chart.update();
-            });
-
-            function updateDisplayStep(step) {
-                // Move display logic here
-                const rankingsHtml = step.current_rankings
-                    .map((r, i) => `${i+1}. ${r.item} (${r.score.toFixed(4)})`)
-                    .join('<br>');
-                document.getElementById('rankings-list').innerHTML = rankingsHtml;
-                
-                const unsortedHtml = step.unsorted_items
-                    .map(item => `• ${item}`)
-                    .join('<br>');
-                document.getElementById('unsorted-list').innerHTML = unsortedHtml;
-                
-                const comp = step.comparison;
-                const historyDiv = document.createElement('div');
-                historyDiv.className = 'comparison';
-                historyDiv.innerHTML = `
-                    <strong>${comp.left} vs ${comp.right} → ${comp.score >= 0 ? '+' : ''}${comp.score}</strong>
-                    <br>
-                    <p>${comp.explanation}</p>
-                `;
-                document.getElementById('history-list').prepend(historyDiv);
-                
-                chartData.labels.push(currentStep + 1);
-                data.items.forEach((item, i) => {
-                    const ranking = step.current_rankings.find(r => r.item === item);
-                    chartData.datasets[i].data.push(ranking ? ranking.score : null);
-                });
-            }
-
-            function updateDisplay() {
-                if (currentStep >= data.history.length || !isPlaying) return;
+            const updateChart = () => {
+                if (!data || !chartInstance.current) return;
                 
                 const step = data.history[currentStep];
-                updateDisplayStep(step);
+                const chart = chartInstance.current;
+                
+                chart.data.labels.push(currentStep + 1);
+                data.items.forEach((item, i) => {
+                    const ranking = step.current_rankings.find(r => r.item === item);
+                    chart.data.datasets[i].data.push(ranking ? ranking.score : null);
+                });
+                
                 chart.update();
-                
-                timeSlider.value = currentStep;
-                stepLabel.textContent = `${currentStep} / ${data.history.length - 1}`;
-                
-                currentStep++;
-                if (currentStep < data.history.length) {
-                    setTimeout(updateDisplay, 1000 / playbackSpeed);
-                } else {
-                    isPlaying = false;
-                    playPauseBtn.textContent = '⏵';
-                }
+            };
+
+            // File selector only if no file selected
+            if (!selectedFile) {
+                return (
+                    <div className="container">
+                        <div className="controls">
+                            <select 
+                                value={selectedFile} 
+                                onChange={(e) => setSelectedFile(e.target.value)}
+                            >
+                                <option value="">Select a file...</option>
+                                {files.map((file) => (
+                                    <option key={file} value={file}>{file}</option>
+                                ))}
+                            </select>
+                        </div>
+                    </div>
+                );
             }
-            
-            updateDisplay();
+
+            // Loading state
+            if (isLoading) {
+                return <div className="loading">Loading...</div>;
+            }
+
+            // Error state
+            if (isError) {
+                return <div className="loading">Error loading data</div>;
+            }
+
+            const currentHistory = data && data.history ? data.history[currentStep] : null;
+
+            return (
+                <div className="container">
+                    <div className="controls">
+                        <select 
+                            value={selectedFile} 
+                            onChange={(e) => setSelectedFile(e.target.value)}
+                        >
+                            <option value="">Select a file...</option>
+                            {files.map((file) => (
+                                <option key={file} value={file}>{file}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="controls">
+                        <button onClick={() => setIsPlaying(!isPlaying)}>
+                            {isPlaying ? '⏸' : '⏵'}
+                        </button>
+                        {data && data.history && (
+                            <div>
+                                <input 
+                                    type="range" 
+                                    min="0" 
+                                    max={data.history.length - 1}
+                                    value={currentStep}
+                                    onChange={(e) => setCurrentStep(Number(e.target.value))}
+                                />
+                                <span>{currentStep} / {data.history.length - 1}</span>
+                            </div>
+                        )}
+                        <input 
+                            type="range" 
+                            min="0.25" 
+                            max="4" 
+                            step="0.25" 
+                            value={playbackSpeed}
+                            onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
+                        />
+                        <span>{playbackSpeed}x</span>
+                    </div>
+
+                    <div className="chart-container">
+                        <canvas ref={chartRef}></canvas>
+                    </div>
+
+                    <div className="content">
+                        <div className="rankings">
+                            <h2>Current Rankings</h2>
+                            {currentHistory && currentHistory.current_rankings
+                                .sort((a, b) => b.score - a.score)
+                                .map((r, i) => (
+                                    <div key={r.item}>
+                                        {i+1}. {r.item} ({r.score.toFixed(4)})
+                                    </div>
+                                ))
+                            }
+                            <h3>Unsorted Items</h3>
+                            {currentHistory && currentHistory.unsorted_items && 
+                                currentHistory.unsorted_items.map(item => (
+                                    <div key={item}>• {item}</div>
+                                ))
+                            }
+                        </div>
+                        
+                        <div className="history">
+                            <h2>Comparison History</h2>
+                            {data && data.history && 
+                                data.history
+                                    .slice(0, currentStep + 1)
+                                    .reverse()
+                                    .map((step, i) => (
+                                        <div key={i} className="comparison">
+                                            <strong>
+                                                {step.comparison.left} → {step.comparison.right} → 
+                                                {step.comparison.score >= 0 ? '+' : ''}{step.comparison.score}
+                                            </strong>
+                                            <p>{step.comparison.explanation}</p>
+                                        </div>
+                                    ))
+                            }
+                        </div>
+                    </div>
+                </div>
+            );
         }
-        
-        loadAndDisplayRankings();
+
+        function App() {
+            return (
+                <QueryClientProvider client={queryClient}>
+                    <RankingApp />
+                </QueryClientProvider>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
     </script>
 </body>
 </html>

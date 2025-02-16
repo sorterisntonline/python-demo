@@ -73,15 +73,28 @@ class Ranker:
 
             left_idx, right_idx = pair
             try:
-                # Get LLM comparison
-                score, explanation = get_llm_comparison(
+                # Get LLM comparison in both orders
+                print("\nComparing forward:", self.items[left_idx], "vs", self.items[right_idx])
+                score1, explanation1 = get_llm_comparison(
                     self.items[left_idx],
                     self.items[right_idx],
                     self.criteria
                 )
+                print(f"Forward explanation: {explanation1}, score: {score1}")
+                
+                print("\nComparing reverse:", self.items[right_idx], "vs", self.items[left_idx])
+                score2, explanation2 = get_llm_comparison(
+                    self.items[right_idx],
+                    self.items[left_idx],
+                    self.criteria
+                )
+                print(f"Reverse explanation: {explanation2}, score: {score2}")
+                
+                # Average the scores (inverting the second score)
+                final_score = (score1 - score2) / 2
                 
                 # Update comparison matrix
-                weight_i, weight_j = self.convert_score_to_weights(score)
+                weight_i, weight_j = self.convert_score_to_weights(final_score)
                 self.matrix[left_idx, right_idx] += weight_i
                 self.matrix[right_idx, left_idx] += weight_j
                 
@@ -94,8 +107,8 @@ class Ranker:
                     "comparison": {
                         "left": self.items[left_idx],
                         "right": self.items[right_idx],
-                        "score": score,
-                        "explanation": explanation
+                        "score": final_score,
+                        "explanation": f"Forward: {explanation1}\nReverse: {explanation2}"
                     },
                     "current_rankings": [
                         {"item": item, "score": float(score)}
@@ -105,8 +118,14 @@ class Ranker:
                     "unsorted_items": [self.items[i] for i in unsorted_indices]
                 })
                 
+                # Save results after each comparison
+                self.save_results('ranking_results.json')
+                
                 # Print progress
-                print(f"Compared: {self.items[left_idx]} vs {self.items[right_idx]} → {score:+d}")
+                print(f"Compared: {self.items[left_idx]} vs {self.items[right_idx]}")
+                print(f"  Forward score: {score1:+d}")
+                print(f"  Reverse score: {-score2:+d}")
+                print(f"  Final score: {final_score:+.1f}")
                 
             except Exception as e:
                 print(f"Error: {str(e)}")
