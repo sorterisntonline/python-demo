@@ -153,7 +153,7 @@
             const { data, isLoading, isError } = useQuery({
                 queryKey: ['fileData', selectedFile],
                 queryFn: () => 
-                    fetch(selectedFile).then(res => res.json()),
+                    fetch(`/static/${selectedFile}`).then(res => res.json()),
                 enabled: !!selectedFile,
                 onSuccess: (newData) => {
                     // Only reset to beginning if this is a new file
