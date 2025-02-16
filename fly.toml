@@ -11,7 +11,7 @@ primary_region = 'bos'
 
 [env]
   PORT = "8080"
-  FLASK_APP = "app.py"
+  FLASK_APP = "server.py"
   FLASK_ENV = "production"
 
 
