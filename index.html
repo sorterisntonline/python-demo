@@ -2,11 +2,21 @@
 <html>
 <head>
     <title>Ranking Replay</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         .container {
             display: flex;
+            flex-direction: column;
             max-width: 1200px;
             margin: 0 auto;
+        }
+        .chart-container {
+            width: 100%;
+            height: 400px;
+            margin: 20px 0;
+        }
+        .content {
+            display: flex;
         }
         .rankings, .history {
             flex: 1;
@@ -23,15 +33,20 @@
 </head>
 <body>
     <div class="container">
-        <div class="rankings">
-            <h2>Current Rankings</h2>
-            <div id="rankings-list"></div>
-            <h3>Unsorted Items</h3>
-            <div id="unsorted-list"></div>
+        <div class="chart-container">
+            <canvas id="rankingChart"></canvas>
         </div>
-        <div class="history">
-            <h2>Comparison History</h2>
-            <div id="history-list"></div>
+        <div class="content">
+            <div class="rankings">
+                <h2>Current Rankings</h2>
+                <div id="rankings-list"></div>
+                <h3>Unsorted Items</h3>
+                <div id="unsorted-list"></div>
+            </div>
+            <div class="history">
+                <h2>Comparison History</h2>
+                <div id="history-list"></div>
+            </div>
         </div>
     </div>
     
@@ -40,6 +55,39 @@
             const response = await fetch('ranking_results.json');
             const data = await response.json();
             
+            // Prepare data for chart
+            const chartData = {
+                labels: [],
+                datasets: data.items.map((item, i) => ({
+                    label: item,
+                    data: [],
+                    borderColor: `hsl(${(i * 360) / data.items.length}, 70%, 50%)`,
+                    tension: 0.4
+                }))
+            };
+
+            // Create chart
+            const ctx = document.getElementById('rankingChart').getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'line',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        }
+                    }
+                }
+            });
+
             let currentStep = 0;
             
             function updateDisplay() {
@@ -69,6 +117,14 @@
                     <p>${comp.explanation}</p>
                 `;
                 document.getElementById('history-list').prepend(historyDiv);
+                
+                // Update chart
+                chartData.labels.push(currentStep + 1);
+                data.items.forEach((item, i) => {
+                    const ranking = step.current_rankings.find(r => r.item === item);
+                    chartData.datasets[i].data.push(ranking ? ranking.score : null);
+                });
+                chart.update();
                 
                 currentStep++;
                 if (currentStep < data.history.length) {
