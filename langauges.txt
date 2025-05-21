@@ -1,0 +1,24 @@
+which programming language do you like more?
+haskell
+clojure
+rust
+python
+javascript
+dart
+golang
+c
+c++
+c#
+ruby
+php
+scala
+erlang
+elixir
+java
+kotlin
+swift
+typescript
+lua
+ocaml
+perl
+R
