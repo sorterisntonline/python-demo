@@ -193,7 +193,8 @@ def main():
     
     # Create output filename using sanitized model name
     base_output_file = f"{input_file.rsplit('.', 1)[0]}_{safe_model_name}.json"
-    output_file = base_output_file
+    output_file = 'static/' + base_output_file
+    print('outputting to: ', output_file)
     
     # Add numbered suffix if file exists
     trial_num = 1
