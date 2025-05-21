@@ -3,6 +3,9 @@ import re
 import requests
 import json
 from typing import Tuple
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def get_llm_comparison(item_a: str, item_b: str, criteria: str, model: str = "anthropic/claude-3.5-sonnet") -> Tuple[int, str]:
     """
