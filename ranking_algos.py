@@ -1,179 +1,124 @@
 import numpy as np
+import scipy, random, itertools, sys
 
-# not quite actually rank centrality, but works very well
-def rank_centrality(comparison_matrix, max_iter=100, tol=1e-8):
+# For analysis purposes we track the number of iterations until convergence.
+global total_iters
+total_iters = 0
+
+def rank_centrality(A, tol=1e-8, max_iters=100000):
     """
-    Implements the Rank-Centrality algorithm for pairwise comparisons.
+    Implements the rank centrality algorithm for pairwise comparisons.  The
+    argument "A" is an n x n matrix such that A_ij / (A_ij + A_ji) represents
+    the probability that item j is preferred to item i.  For example in a
+    tournament, A_ij could be the number of times that player j beat player i.
+    The matrix may be sparse (i.e. some (i,j) pairs may have no comparisons)
+    but the graph induced by non-zero arcs must be fully connected.
     
-    Args:
-        comparison_matrix: n x n matrix where entry (i,j) represents number of times i won against j
-        max_iter: maximum number of power iterations
-        tol: convergence tolerance
-    
-    Returns:
-        scores: list of normalized ranking scores (elo) for each item indexed by place in alphabet
+    Returns a vector "scores" of length n such that scores[i] is proportional
+    to the global preference for item i.  Its entries sum approximately to 1,
+    i.e. it is a probability distribution over the n items.
+
+    tol: iteration stops when sum(abs(scores - prev_scores)) < tol
+    max_iters: the algorithm also stops after this many iterations
     """
-    n = len(comparison_matrix)
-    # Calculate d_max: maximum number of comparisons for any item
-    d_max = 0
+    # Compute a normalized matrix W such that the probabilities for each (i, j)
+    # pair sum to 1.
+    n = A.shape[0]
+    W = np.zeros((n, n))
+    for (i, j) in itertools.product(range(n), range(n)):
+        if A[i, j]: W[i, j] = A[i, j] / (A[i, j] + A[j, i])
+    
+    # Compute a transition matrix P whose non-diagonal entries are proportional
+    # to W but where every row sums to exactly 1.  To do this, we first compute
+    # the maximum sum of any row of W excluding the diagonal entry.
+    w_max = max(sum(W[i, j] for j in range(n) if j != i) for i in range(n))
+
+    # Now define the transition matrix P by dividing all non-diagonal entries
+    # by w_max and setting the diagonal entry to one minus the sum of the
+    # non-diagonal entries.  Note that w_max has been chosen to make the
+    # diagonal entries as small as possible while ensuring that no value is
+    # negative.  This maximizes the convergence rate in the loop below.
+    P = W / w_max
     for i in range(n):
-        d_i = sum(comparison_matrix[i][j] + comparison_matrix[j][i] for j in range(n) if i != j)
-        d_max = max(d_max, d_i)
+        P[i, i] = 1 - sum(P[i, k] for k in range(n) if k != i)
+
+    # If n is large enough, it is more efficient in the loop below to use
+    # a sparse representation for the matrix P.
+    if n >= 250: P = scipy.sparse.csr_array(P)
     
-    # Create probability transition matrix
-    P = np.zeros((n, n))
-    
-    for i in range(n):
-        for j in range(n):
-            if i != j:
-                # Direct implementation of P[i,j] = (1/dmax)A[i,j]
-                P[i][j] = comparison_matrix[i][j] / d_max
-            else:
-                # P[i,i] = 1 - (1/dmax)∑(k!=i)A[k,i]
-                P[i][i] = 1 - sum(comparison_matrix[k][i] for k in range(n) if k != i) / d_max
-    
-    # Initialize score vector
-    scores = np.ones(n) / n
-    prev_scores = scores.copy()
-    
-    # Power iteration
-    for _ in range(max_iter):
-        scores = P @ scores
-        scores = scores / np.sum(scores)  # Normalize
-        
-        # Check convergence
-        if np.max(np.abs(scores - prev_scores)) < tol:
-            break
-            
-        prev_scores = scores.copy()
-    
+    # Finally, compute the stationary distribution of the Markov chain defined
+    # by the transition matrix P.  We start with an arbitrary distribution
+    # "scores" and iterate by applying the transition matrix repeatedly.
+    prev_scores = np.ones(n) / n
+    for iter in range(max_iters):
+        scores = prev_scores @ P
+        if np.sum(np.abs(scores - prev_scores)) < tol: break
+        prev_scores = scores
+
+    global total_iters
+    total_iters += iter + 1
     return scores
 
+def add_comparison(i, j, A):
+    """
+    Adds a comparison between nodes i and j to the comparison matrix A by
+    updating the weights A_ij and A_ji approriately.
+    
+    Nodes are preferred in proportion to their numerical value plus one.  So
+    for example, node 4 is preferred to node 6 with probability 5/(5+7)
+    whereas node 6 is preferred to node 4 with probability 7/(7+5).
+    """
+    # Weight nodes according to the node value plus one.  Zero node weights
+    # should be avoided since arcs to such nodes will never be followed in a
+    # random walk and hence do not contribute towards the graph connectivity.
+    w = (j + 1) / (i + j + 2)
+    A[i, j] += w
+    A[j, i] += 1 - w
 
-# exactly what we have in rust right now
-def rank_centrality_v2(comparison_matrix, max_iter=100):
+def make_comparison_matrix(n, extra_comparisons=0):
     """
-    Alternative ranking implementation that works with raw weights directly.
+    Generates a comparison matrix containing n - 1 random comparisons that
+    form a spanning tree (thus ensuring graph connectivity), plus an additional
+    "extra_comparisons" random comparisons.  A given pair of nodes may be
+    compared more than once, in which case the comparison data is summed.
     
-    Args:
-        comparison_matrix: n x n matrix where entry (i,j) is raw weight (0-100)
-        max_iter: number of iterations to run
-    
-    Returns:
-        scores: list of ranking scores (elo) for each item indexed by place in alphabet
+    Returns an n x n matrix "A" where A_ij / (A_ij + A_ji) represents the
+    fraction of times that node i was preferred to node j
     """
-    n = len(comparison_matrix)
-    
-    # Calculate out-degrees and max_out_degree
-    out_degs = np.sum(comparison_matrix, axis=1)
-    max_out_deg = np.max(out_degs)
-    
-    # Initialize scores
-    scores = np.ones(n, dtype=np.float32)
-    
-    # Perform iterations
-    for _ in range(max_iter):
-        new_scores = np.zeros(n, dtype=np.float32)
-        
-        for i in range(n):
-            out_degree = out_degs[i]
-            self_loop = max_out_deg - out_degree
-            total_deg = max_out_deg
-            
-            current_score = scores[i]
-            
-            # Distribute score to neighbors
-            for j in range(n):
-                w_ij = comparison_matrix[i, j]
-                if j == i or w_ij == 0:
-                    continue
-                new_scores[j] += current_score * (w_ij / total_deg)
-            
-            # Self-loop: keep some score
-            new_scores[i] += current_score * (self_loop / total_deg)
-        
-        scores = new_scores
-    
-    return scores
+    # First build a random spanning tree.
+    result = np.zeros((n, n))
+    perm = random.sample(range(n), n)
+    for k in range(1, n):
+        i = random.choice(perm[:k])
+        j = perm[k]
+        add_comparison(i, j, result)
 
-# pagreank idea that claude had
-def rank_pagerank(comparison_matrix, damping=0.85, max_iter=100, tol=1e-8):
-    """
-    PageRank-inspired ranking algorithm that uses weighted edges.
-    
-    Args:
-        comparison_matrix: n x n matrix where entry (i,j) represents weight (0-100)
-        damping: damping factor (typically 0.85)
-        max_iter: maximum iterations
-        tol: convergence tolerance
-    
-    Returns:
-        scores: list of ranking scores (elo) for each item indexed by place in alphabet
-    """
-    n = len(comparison_matrix)
-    
-    # Normalize the matrix by column sums
-    col_sums = comparison_matrix.sum(axis=0)
-    col_sums[col_sums == 0] = 1  # Avoid division by zero
-    M = comparison_matrix / col_sums[np.newaxis, :]
-    
-    # Initialize scores
-    scores = np.ones(n) / n
-    
-    for _ in range(max_iter):
-        prev_scores = scores.copy()
-        
-        # PageRank calculation with damping factor
-        scores = (1 - damping) / n + damping * M @ scores
-        
-        # Check convergence
-        if np.max(np.abs(scores - prev_scores)) < tol:
-            break
-    
-    return scores
+    # Then add any extra comparisons requested.
+    for _ in range(extra_comparisons):
+        i = random.randrange(n)
+        j = (i + 1 + random.randrange(n - 1)) % n
+        add_comparison(i, j, result)
 
-# another attempt at an idea that claude had
-def rank_hybrid(comparison_matrix, alpha=0.5, damping=0.85, max_iter=100, tol=1e-8):
-    """
-    Hybrid ranking algorithm that combines direct pairwise comparisons with PageRank's global influence.
+    return result
+
+def run_test(n, extra_comparisons):
+    scores = rank_centrality(make_comparison_matrix(n, extra_comparisons))
     
-    Args:
-        comparison_matrix: n x n matrix where entry (i,j) represents weight (0-100)
-        alpha: weight between direct comparisons (0) and PageRank scores (1)
-        damping: damping factor for PageRank component
-        max_iter: maximum iterations
-        tol: convergence tolerance
+    # Sort by score, high to low, and print results.
+    for i in sorted(range(n), key=lambda i : scores[i], reverse=True):
+        # The scaled score of item i is expected to be i + 1.
+        scaled_score = scores[i] * n * (n + 1) / 2
+        print(f'{i}: {scores[i]:.4f} ({scaled_score:.4f})')
     
-    Returns:
-        scores: list of ranking scores (elo) for each item indexed by place in alphabet
-    """
-    n = len(comparison_matrix)
-    
-    # Direct comparison component
-    direct_scores = np.sum(comparison_matrix, axis=1)
-    direct_scores = direct_scores / np.sum(direct_scores)  # Normalize
-    
-    # PageRank component
-    col_sums = comparison_matrix.sum(axis=0)
-    col_sums[col_sums == 0] = 1  # Avoid division by zero
-    M = comparison_matrix / col_sums[np.newaxis, :]
-    
-    # Initialize scores
-    scores = np.ones(n) / n
-    
-    # Iterative refinement
-    for _ in range(max_iter):
-        prev_scores = scores.copy()
-        
-        # PageRank update
-        pr_scores = (1 - damping) / n + damping * M @ scores
-        
-        # Combine both components
-        scores = (1 - alpha) * direct_scores + alpha * pr_scores
-        scores = scores / np.sum(scores)  # Normalize
-        
-        # Check convergence
-        if np.max(np.abs(scores - prev_scores)) < tol:
-            break
-    
-    return scores
+# Example usage
+if __name__ == '__main__':
+    if not len(sys.argv) in range(2, 5):
+        print(f'Usage: {sys.argv[0]} num_items [extra_comparisons [iters]]')
+        sys.exit(-1)
+
+    n = int(sys.argv[1])
+    extra_comparisons = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+    iters = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    for _ in range(iters):
+        run_test(n, extra_comparisons)
+    print(f'Total iterations: {total_iters}')

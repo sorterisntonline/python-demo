@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import numpy as np
-from rank_eric import rank_flow
+from ranking_algos import rank_centrality
 import sys
 import json
 import time
@@ -103,7 +103,7 @@ class Ranker:
                 self.matrix[right_idx, left_idx] += weight_j
                 
                 # Calculate new rankings
-                self.scores = rank_flow(self.matrix)
+                self.scores = rank_centrality(self.matrix)
                 
                 # Store this step in history
                 self.history.append({
